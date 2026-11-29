@@ -1,0 +1,17 @@
+{
+  "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "vendor": "Google Inc. (Intel)",
+  "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "hardwareRequested": true,
+  "drawCalls": 82,
+  "triangles": 129460,
+  "samples": 111,
+  "averageMs": 18.46846846846847,
+  "averageFps": 54.146341463414636,
+  "p95Ms": 16.799999999999272,
+  "dpr": 1
+}
