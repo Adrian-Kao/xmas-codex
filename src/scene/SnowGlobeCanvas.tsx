@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { RotateCcw, Snowflake, TriangleAlert } from 'lucide-react';
 import { GlobeEngine } from './GlobeEngine';
+import { installEngineProbe } from './benchmark/installEngineProbe';
 import type { GameModeId } from '../data/gameModes';
 
-declare global { interface Window { __globe?: { diagnostics: () => ReturnType<GlobeEngine['diagnostics']> } } }
+declare global { interface Window { __globe?: { diagnostics: () => ReturnType<GlobeEngine['diagnostics']>; checkPickingParity: GlobeEngine['checkPickingParity'] } } }
 export interface GlobeCommands { step: (direction: number) => void; focusMode: (id: GameModeId) => void }
 interface Props { commandsRef: React.RefObject<GlobeCommands | null>; onSelect: (id: GameModeId) => void; onExplore: () => void; onFallback: () => void; selected: GameModeId | null }
 
@@ -22,8 +23,9 @@ export function SnowGlobeCanvas({ commandsRef, onSelect, onExplore, onFallback, 
         onSelect: id => callbacks.current.onSelect(id), onExplore: () => callbacks.current.onExplore(),
       });
       engine.current = instance;
+      if (import.meta.env.MODE === 'benchmark') installEngineProbe(instance, canvas.current);
       commandsRef.current = { step: dir => instance!.step(dir), focusMode: id => instance!.focusMode(id) };
-      if (import.meta.env.DEV || import.meta.env.MODE === 'test') window.__globe = { diagnostics: () => instance!.diagnostics() };
+      if (import.meta.env.DEV || import.meta.env.MODE === 'test' || import.meta.env.MODE === 'benchmark') window.__globe = { diagnostics: () => instance!.diagnostics(), checkPickingParity: points => instance!.checkPickingParity(points) };
     } catch { queueMicrotask(() => { if (active) { setError('此裝置目前無法開啟 3D 雪景球。你仍能透過文字選單，找到喜歡的玩法。'); setStatus('error'); } }); }
     return () => { active = false; instance?.dispose(); engine.current = null; commandsRef.current = null; delete window.__globe; };
   }, [attempt, commandsRef]);

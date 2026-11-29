@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "url": "http://127.0.0.1:4173/",
+  "title": "GiftExchange — 把心意，藏進一場驚喜",
+  "expectedModule": "/assets/index-BqoAYEh5.js",
+  "debugExposed": false,
+  "benchmarkExposed": false,
+  "selected": "heaven-hell",
+  "consoleErrors": [],
+  "time": "2026-11-29T16:28:04.828Z"
+}

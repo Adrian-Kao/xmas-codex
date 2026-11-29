@@ -1,0 +1,56 @@
+{
+  "baseCommit": "7d9b34bcef98e68efe5dbba987000116eb74f695",
+  "referenceCommit": "b75ffaaaf34b306c4fb2797c52858009432ded66",
+  "workingTreeChanges": true,
+  "normalization": "LF before SHA-256",
+  "files": [
+    {
+      "path": "src/scene/models.ts",
+      "baseSha256": "2ddb5e56192e9187b4127b0220449525908010e7e541996d9796bd20b6f759ca",
+      "currentSha256": "2ddb5e56192e9187b4127b0220449525908010e7e541996d9796bd20b6f759ca",
+      "unchanged": true
+    },
+    {
+      "path": "src/App.tsx",
+      "baseSha256": "20c5a43e888c45a54b9368d036d56230121161da92ca9fa73615d091ded9c641",
+      "currentSha256": "20c5a43e888c45a54b9368d036d56230121161da92ca9fa73615d091ded9c641",
+      "unchanged": true
+    },
+    {
+      "path": "src/styles.css",
+      "baseSha256": "c89cfe0d01be6c0ed58984f8df6ef2914017f22a974dddb387ec39316d77640a",
+      "currentSha256": "c89cfe0d01be6c0ed58984f8df6ef2914017f22a974dddb387ec39316d77640a",
+      "unchanged": true
+    },
+    {
+      "path": "src/data/gameModes.ts",
+      "baseSha256": "074a44267f250b2f85407232498c38cb06f66cef2bc59b38a1a26d62cfd71aa5",
+      "currentSha256": "074a44267f250b2f85407232498c38cb06f66cef2bc59b38a1a26d62cfd71aa5",
+      "unchanged": true
+    },
+    {
+      "path": "src/scene/GlobeEngine.ts",
+      "baseSha256": "94eaf830a9cf31dc771450a2f1aa36f407002359e25405722976a2904050cba3",
+      "currentSha256": "83b872704aee970c506b4b04332865f6820e4a19835cd17e444938560a2ae473",
+      "unchanged": false
+    },
+    {
+      "path": "src/scene/interaction/ScenePicker.ts",
+      "baseSha256": null,
+      "currentSha256": "9d781b33a42d521207783ea31cd9ae73480bb8e25be95119a7c3b432c3a86f6c",
+      "unchanged": false
+    },
+    {
+      "path": "src/scene/interaction/RotationController.ts",
+      "baseSha256": null,
+      "currentSha256": "5872bf22774f2e97149bd86b6019505bd5d3612a07e07cad4f3215ea5dcaa779",
+      "unchanged": false
+    },
+    {
+      "path": "src/scene/interaction/rotationConfig.ts",
+      "baseSha256": null,
+      "currentSha256": "8e94e4f90aa203b03bdab094e29c802b1ccbda4926648408a0a1218135e8d18e",
+      "unchanged": false
+    }
+  ]
+}

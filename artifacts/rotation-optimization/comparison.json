@@ -1,0 +1,3912 @@
+{
+  "aggregation": "Median of five separate trial summaries; all individual trials and raw samples remain in their source JSON",
+  "rows": [
+    {
+      "configuration": "baseline-codex",
+      "scenario": "idle",
+      "trials": 5,
+      "fps": 60.00240009600389,
+      "p50Ms": 16.69999999999709,
+      "p95Ms": 16.70000000001164,
+      "p99Ms": 16.80000000000291,
+      "onePercentLowFps": 59.523809523799216,
+      "long33Percent": 0,
+      "long50Percent": 0,
+      "inputToFrameP95Ms": null,
+      "trackingP95Radians": null,
+      "releaseRadians": null,
+      "stopMs": null,
+      "timeTo90Ms": null,
+      "reverseP95Ms": null,
+      "cpuOcclusionMeanMs": 0,
+      "cpuOcclusionP95Ms": 0,
+      "cpuFrameMeanMs": 1.5923076923375943,
+      "cpuRenderP95Ms": 2.5999999940395355,
+      "gpuP50Ms": 5.210468,
+      "gpuP95Ms": 8.744635,
+      "cpuMatrixMeanMs": 0.09833333278695743,
+      "cpuRotationMeanMs": 0.002000000129143397,
+      "cpuSnowMeanMs": 0.02066666672627131,
+      "cpuHitMeanMs": 0,
+      "calls": null,
+      "triangles": null,
+      "allTrialFps": [
+        60.00240009600385,
+        60.00240009600389,
+        60.002400096003804,
+        60.00280949609691,
+        60.00240009600398
+      ],
+      "allTrialP95Ms": [
+        16.700000000000728,
+        16.799999999995634,
+        16.79999999998836,
+        16.70000000001164,
+        16.70000000001164
+      ],
+      "occlusionWorkDuringDrag": 0,
+      "environment": [
+        {
+          "mobile": false,
+          "webgpuAdapter": {
+            "vendor": "intel",
+            "architecture": "gen-12lp",
+            "device": "",
+            "description": ""
+          },
+          "backend": "webgl",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+          "deviceDpr": 1,
+          "actualDpr": 0.999584429976451,
+          "canvasCss": {
+            "width": 902.375,
+            "height": 623
+          },
+          "drawingBuffer": {
+            "width": 902,
+            "height": 623
+          },
+          "meshes": 88,
+          "materials": 55,
+          "calls": 82,
+          "triangles": 129460,
+          "gpu": {
+            "vendor": "Google Inc. (Intel)",
+            "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          },
+          "gpuTimingAvailable": true,
+          "secureContext": true
+        }
+      ]
+    },
+    {
+      "configuration": "baseline-codex",
+      "scenario": "drag",
+      "trials": 5,
+      "fps": 10.05809416457123,
+      "p50Ms": 116.60000000000582,
+      "p95Ms": 150,
+      "p99Ms": 166.6999999999971,
+      "onePercentLowFps": 5.99880023995159,
+      "long33Percent": 80.3921568627451,
+      "long50Percent": 80.3921568627451,
+      "inputToFrameP95Ms": 148.19999998807907,
+      "trackingP95Radians": 0.1685148850048872,
+      "releaseRadians": -0.11660527579810598,
+      "stopMs": null,
+      "timeTo90Ms": null,
+      "reverseP95Ms": null,
+      "cpuOcclusionMeanMs": 95.88275861997029,
+      "cpuOcclusionP95Ms": 142.59999999403954,
+      "cpuFrameMeanMs": 97.58103448281,
+      "cpuRenderP95Ms": 2.2000000029802322,
+      "gpuP50Ms": 7.547604,
+      "gpuP95Ms": 9.75151,
+      "cpuMatrixMeanMs": 0.11176470301899255,
+      "cpuRotationMeanMs": 0,
+      "cpuSnowMeanMs": 0.013725489962334726,
+      "cpuHitMeanMs": 0.3051724135875702,
+      "calls": null,
+      "triangles": null,
+      "allTrialFps": [
+        8.764389610827395,
+        10.05809416457123,
+        8.7681595461188,
+        10.29628446148656,
+        10.266031824698661
+      ],
+      "allTrialP95Ms": [
+        183.20000000000073,
+        150,
+        183.3000000000029,
+        150,
+        150
+      ],
+      "occlusionWorkDuringDrag": 207,
+      "environment": [
+        {
+          "mobile": false,
+          "webgpuAdapter": {
+            "vendor": "intel",
+            "architecture": "gen-12lp",
+            "device": "",
+            "description": ""
+          },
+          "backend": "webgl",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+          "deviceDpr": 1,
+          "actualDpr": 0.999584429976451,
+          "canvasCss": {
+            "width": 902.375,
+            "height": 623
+          },
+          "drawingBuffer": {
+            "width": 902,
+            "height": 623
+          },
+          "meshes": 88,
+          "materials": 55,
+          "calls": 82,
+          "triangles": 129460,
+          "gpu": {
+            "vendor": "Google Inc. (Intel)",
+            "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          },
+          "gpuTimingAvailable": true,
+          "secureContext": true
+        }
+      ]
+    },
+    {
+      "configuration": "baseline-codex",
+      "scenario": "swipe",
+      "trials": 5,
+      "fps": 14.44883706929424,
+      "p50Ms": 16.700000000004366,
+      "p95Ms": 133.40000000000873,
+      "p99Ms": 150.10000000000582,
+      "onePercentLowFps": 5.995203836930351,
+      "long33Percent": 47.22222222222222,
+      "long50Percent": 47.22222222222222,
+      "inputToFrameP95Ms": 117.40000000596046,
+      "trackingP95Radians": 0.4740039692623448,
+      "releaseRadians": -0.9631055887496047,
+      "stopMs": 1982.8999999940424,
+      "timeTo90Ms": 559.5999999940395,
+      "reverseP95Ms": null,
+      "cpuOcclusionMeanMs": 57.48888888851636,
+      "cpuOcclusionP95Ms": 142.40000000596046,
+      "cpuFrameMeanMs": 59.09999999983443,
+      "cpuRenderP95Ms": 2.3999999910593033,
+      "gpuP50Ms": 5.60651,
+      "gpuP95Ms": 8.766197,
+      "cpuMatrixMeanMs": 0.0972222230500645,
+      "cpuRotationMeanMs": 0.0010309278504135682,
+      "cpuSnowMeanMs": 0.016279069576845613,
+      "cpuHitMeanMs": 0.14861111115250322,
+      "calls": null,
+      "triangles": null,
+      "allTrialFps": [
+        10.600424016960671,
+        14.400576023040934,
+        34.51597367153638,
+        14.44883706929424,
+        38.800776015520356
+      ],
+      "allTrialP95Ms": [
+        166.59999999999854,
+        150,
+        116.69999999999709,
+        133.40000000000873,
+        100
+      ],
+      "occlusionWorkDuringDrag": 15,
+      "environment": [
+        {
+          "mobile": false,
+          "webgpuAdapter": {
+            "vendor": "intel",
+            "architecture": "gen-12lp",
+            "device": "",
+            "description": ""
+          },
+          "backend": "webgl",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+          "deviceDpr": 1,
+          "actualDpr": 0.999584429976451,
+          "canvasCss": {
+            "width": 902.375,
+            "height": 623
+          },
+          "drawingBuffer": {
+            "width": 902,
+            "height": 623
+          },
+          "meshes": 88,
+          "materials": 55,
+          "calls": 82,
+          "triangles": 129460,
+          "gpu": {
+            "vendor": "Google Inc. (Intel)",
+            "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          },
+          "gpuTimingAvailable": true,
+          "secureContext": true
+        }
+      ]
+    },
+    {
+      "configuration": "baseline-codex",
+      "scenario": "reverse",
+      "trials": 5,
+      "fps": 9.932902231862307,
+      "p50Ms": 116.60000000000582,
+      "p95Ms": 133.40000000000146,
+      "p99Ms": 150,
+      "onePercentLowFps": 6.002400960383944,
+      "long33Percent": 82,
+      "long50Percent": 82,
+      "inputToFrameP95Ms": 140.59999999403954,
+      "trackingP95Radians": 0.3212275519287155,
+      "releaseRadians": -0.1963316998470792,
+      "stopMs": null,
+      "timeTo90Ms": 122.80000000298605,
+      "reverseP95Ms": 103.10000000297441,
+      "cpuOcclusionMeanMs": 94.76122448882278,
+      "cpuOcclusionP95Ms": 135.50000001490116,
+      "cpuFrameMeanMs": 96.49183673426813,
+      "cpuRenderP95Ms": 2.2000000029802322,
+      "gpuP50Ms": 6.32854,
+      "gpuP95Ms": 9.597708,
+      "cpuMatrixMeanMs": 0.10199999928474426,
+      "cpuRotationMeanMs": 0,
+      "cpuSnowMeanMs": 0.014000000059604644,
+      "cpuHitMeanMs": 0.5734693879375652,
+      "calls": null,
+      "triangles": null,
+      "allTrialFps": [
+        7.625622090223155,
+        10.101214165942743,
+        9.866301546391735,
+        9.932902231862307,
+        10.033713276609385
+      ],
+      "allTrialP95Ms": [
+        200,
+        133.40000000000146,
+        133.3000000000029,
+        133.39999999999418,
+        149.89999999999418
+      ],
+      "occlusionWorkDuringDrag": 170,
+      "environment": [
+        {
+          "mobile": false,
+          "webgpuAdapter": {
+            "vendor": "intel",
+            "architecture": "gen-12lp",
+            "device": "",
+            "description": ""
+          },
+          "backend": "webgl",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+          "deviceDpr": 1,
+          "actualDpr": 0.999584429976451,
+          "canvasCss": {
+            "width": 902.375,
+            "height": 623
+          },
+          "drawingBuffer": {
+            "width": 902,
+            "height": 623
+          },
+          "meshes": 88,
+          "materials": 55,
+          "calls": 82,
+          "triangles": 129460,
+          "gpu": {
+            "vendor": "Google Inc. (Intel)",
+            "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          },
+          "gpuTimingAvailable": true,
+          "secureContext": true
+        }
+      ]
+    },
+    {
+      "configuration": "baseline-codex",
+      "scenario": "hover",
+      "trials": 5,
+      "fps": 8.428488290421615,
+      "p50Ms": 116.70000000001164,
+      "p95Ms": 150,
+      "p99Ms": 150.09999999999127,
+      "onePercentLowFps": 6.002400960383944,
+      "long33Percent": 94.11764705882354,
+      "long50Percent": 94.11764705882354,
+      "inputToFrameP95Ms": null,
+      "trackingP95Radians": null,
+      "releaseRadians": 0,
+      "stopMs": 130.8999999970256,
+      "timeTo90Ms": 130.8999999970256,
+      "reverseP95Ms": null,
+      "cpuOcclusionMeanMs": 103.88333333425578,
+      "cpuOcclusionP95Ms": 128.50000001490116,
+      "cpuFrameMeanMs": 102.89761904839959,
+      "cpuRenderP95Ms": 1.6000000089406967,
+      "gpuP50Ms": 6.98026,
+      "gpuP95Ms": 7.857031,
+      "cpuMatrixMeanMs": 0.10731707295266593,
+      "cpuRotationMeanMs": 0.002272727137262171,
+      "cpuSnowMeanMs": 0.011904762969130562,
+      "cpuHitMeanMs": 9.860975610046852,
+      "calls": null,
+      "triangles": null,
+      "allTrialFps": [
+        7.059067787812728,
+        8.453956864200594,
+        8.800352014080557,
+        8.428488290421615,
+        8.428319152351882
+      ],
+      "allTrialP95Ms": [
+        216.59999999999854,
+        150,
+        149.90000000000873,
+        150,
+        149.89999999999418
+      ],
+      "occlusionWorkDuringDrag": 0,
+      "environment": [
+        {
+          "mobile": false,
+          "webgpuAdapter": {
+            "vendor": "intel",
+            "architecture": "gen-12lp",
+            "device": "",
+            "description": ""
+          },
+          "backend": "webgl",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+          "deviceDpr": 1,
+          "actualDpr": 0.999584429976451,
+          "canvasCss": {
+            "width": 902.375,
+            "height": 623
+          },
+          "drawingBuffer": {
+            "width": 902,
+            "height": 623
+          },
+          "meshes": 88,
+          "materials": 55,
+          "calls": 82,
+          "triangles": 129460,
+          "gpu": {
+            "vendor": "Google Inc. (Intel)",
+            "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          },
+          "gpuTimingAvailable": true,
+          "secureContext": true
+        }
+      ]
+    },
+    {
+      "configuration": "baseline-codex",
+      "scenario": "touch",
+      "trials": 5,
+      "fps": 29.801192047681887,
+      "p50Ms": 16.700000000000728,
+      "p95Ms": 133.29999999999927,
+      "p99Ms": 150,
+      "onePercentLowFps": 6.317119393556567,
+      "long33Percent": 14.965986394557824,
+      "long50Percent": 14.965986394557824,
+      "inputToFrameP95Ms": 133.3999999910593,
+      "trackingP95Radians": 0.16463551870864002,
+      "releaseRadians": 0,
+      "stopMs": 7.200000005963375,
+      "timeTo90Ms": 7.200000005963375,
+      "reverseP95Ms": null,
+      "cpuOcclusionMeanMs": 19.01744966468955,
+      "cpuOcclusionP95Ms": 130.30000001192093,
+      "cpuFrameMeanMs": 19.919463086648275,
+      "cpuRenderP95Ms": 2.4000000059604645,
+      "gpuP50Ms": 4.409687,
+      "gpuP95Ms": 7.124322,
+      "cpuMatrixMeanMs": 0.10402684503753713,
+      "cpuRotationMeanMs": 0.0026845635983767926,
+      "cpuSnowMeanMs": 0.012658227753790118,
+      "cpuHitMeanMs": 0.10067114093959731,
+      "calls": null,
+      "triangles": null,
+      "allTrialFps": [
+        31.601264050562015,
+        29.401176047041886,
+        29.801192047681887,
+        30.801232049281975,
+        29.800596011920252
+      ],
+      "allTrialP95Ms": [
+        133.39999999999964,
+        133.29999999999927,
+        133.29999999999927,
+        133.29999999999927,
+        133.29999999999927
+      ],
+      "occlusionWorkDuringDrag": 58,
+      "environment": [
+        {
+          "mobile": true,
+          "webgpuAdapter": {
+            "vendor": "intel",
+            "architecture": "gen-12lp",
+            "device": "",
+            "description": ""
+          },
+          "backend": "webgl",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+          "deviceDpr": 1,
+          "actualDpr": 1,
+          "canvasCss": {
+            "width": 390,
+            "height": 380
+          },
+          "drawingBuffer": {
+            "width": 390,
+            "height": 380
+          },
+          "meshes": 88,
+          "materials": 55,
+          "calls": 84,
+          "triangles": 129716,
+          "gpu": {
+            "vendor": "Google Inc. (Intel)",
+            "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          },
+          "gpuTimingAvailable": true,
+          "secureContext": true
+        }
+      ]
+    },
+    {
+      "configuration": "baseline-antigravity",
+      "scenario": "idle",
+      "trials": 5,
+      "fps": 60.00160539412421,
+      "p50Ms": 16.69999999999709,
+      "p95Ms": 16.70000000001164,
+      "p99Ms": 16.80000000000291,
+      "onePercentLowFps": 59.523809523799216,
+      "long33Percent": 0,
+      "long50Percent": 0,
+      "inputToFrameP95Ms": null,
+      "trackingP95Radians": null,
+      "releaseRadians": null,
+      "stopMs": null,
+      "timeTo90Ms": null,
+      "reverseP95Ms": null,
+      "cpuOcclusionMeanMs": 0.7650000001490116,
+      "cpuOcclusionP95Ms": 1.4000000059604645,
+      "cpuFrameMeanMs": 4.9940000001589455,
+      "cpuRenderP95Ms": 6.199999988079071,
+      "gpuP50Ms": 3.893906,
+      "gpuP95Ms": 8.056041,
+      "cpuMatrixMeanMs": 0.18499999945362408,
+      "cpuRotationMeanMs": 0.002006688993112698,
+      "cpuSnowMeanMs": 0.06400000035762787,
+      "cpuHitMeanMs": 0,
+      "calls": null,
+      "triangles": null,
+      "allTrialFps": [
+        57.80346820809247,
+        60.00160539412421,
+        60.002400096003804,
+        59.40237609504376,
+        60.002400096003804
+      ],
+      "allTrialP95Ms": [
+        16.799999999999272,
+        16.700000000004366,
+        16.70000000001164,
+        16.70000000001164,
+        16.70000000001164
+      ],
+      "occlusionWorkDuringDrag": 0,
+      "environment": [
+        {
+          "mobile": false,
+          "webgpuAdapter": {
+            "vendor": "intel",
+            "architecture": "gen-12lp",
+            "device": "",
+            "description": ""
+          },
+          "backend": "webgl",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+          "deviceDpr": 1,
+          "actualDpr": 1,
+          "canvasCss": {
+            "width": 656,
+            "height": 702
+          },
+          "drawingBuffer": {
+            "width": 656,
+            "height": 702
+          },
+          "meshes": 214,
+          "materials": 39,
+          "calls": 227,
+          "triangles": 34536,
+          "gpu": {
+            "vendor": "Google Inc. (Intel)",
+            "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          },
+          "gpuTimingAvailable": true,
+          "secureContext": true
+        }
+      ]
+    },
+    {
+      "configuration": "baseline-antigravity",
+      "scenario": "drag",
+      "trials": 5,
+      "fps": 60.00312719881165,
+      "p50Ms": 16.69999999999709,
+      "p95Ms": 16.70000000001164,
+      "p99Ms": 16.80000000000291,
+      "onePercentLowFps": 59.523809523799216,
+      "long33Percent": 0,
+      "long50Percent": 0,
+      "inputToFrameP95Ms": 9.200000002980232,
+      "trackingP95Radians": 0.13930186768950126,
+      "releaseRadians": 0,
+      "stopMs": null,
+      "timeTo90Ms": null,
+      "reverseP95Ms": null,
+      "cpuOcclusionMeanMs": 1.1375000004803664,
+      "cpuOcclusionP95Ms": 2,
+      "cpuFrameMeanMs": 5.777302631863246,
+      "cpuRenderP95Ms": 6.799999997019768,
+      "gpuP50Ms": 5.675156,
+      "gpuP95Ms": 8.145885,
+      "cpuMatrixMeanMs": 0.18914473669505433,
+      "cpuRotationMeanMs": 0.0013157894932910015,
+      "cpuSnowMeanMs": 0.06940789457018438,
+      "cpuHitMeanMs": 0.0009868420954597624,
+      "calls": null,
+      "triangles": null,
+      "allTrialFps": [
+        60.00312719881165,
+        60.00315806095056,
+        60.00315806095064,
+        57.436099871706304,
+        60.00197374913649
+      ],
+      "allTrialP95Ms": [
+        16.799999999999272,
+        16.700000000004366,
+        16.70000000001164,
+        16.80000000000291,
+        16.70000000001164
+      ],
+      "occlusionWorkDuringDrag": 1460,
+      "environment": [
+        {
+          "mobile": false,
+          "webgpuAdapter": {
+            "vendor": "intel",
+            "architecture": "gen-12lp",
+            "device": "",
+            "description": ""
+          },
+          "backend": "webgl",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+          "deviceDpr": 1,
+          "actualDpr": 1,
+          "canvasCss": {
+            "width": 656,
+            "height": 702
+          },
+          "drawingBuffer": {
+            "width": 656,
+            "height": 702
+          },
+          "meshes": 214,
+          "materials": 39,
+          "calls": 227,
+          "triangles": 34536,
+          "gpu": {
+            "vendor": "Google Inc. (Intel)",
+            "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          },
+          "gpuTimingAvailable": true,
+          "secureContext": true
+        }
+      ]
+    },
+    {
+      "configuration": "baseline-antigravity",
+      "scenario": "swipe",
+      "trials": 5,
+      "fps": 59.60145291083861,
+      "p50Ms": 16.69999999999709,
+      "p95Ms": 16.70000000001164,
+      "p99Ms": 16.80000000000291,
+      "onePercentLowFps": 35.971223021580535,
+      "long33Percent": 0.3367003367003367,
+      "long50Percent": 0,
+      "inputToFrameP95Ms": 11.299999997019768,
+      "trackingP95Radians": 0.6330323709838903,
+      "releaseRadians": -1.4321780325928146,
+      "stopMs": 660.000000005959,
+      "timeTo90Ms": 207.80000000595464,
+      "reverseP95Ms": null,
+      "cpuOcclusionMeanMs": 1.1700680265013053,
+      "cpuOcclusionP95Ms": 2.199999988079071,
+      "cpuFrameMeanMs": 6.12551020389917,
+      "cpuRenderP95Ms": 7.600000008940697,
+      "gpuP50Ms": 3.830051,
+      "gpuP95Ms": 7.577968,
+      "cpuMatrixMeanMs": 0.20136054331550793,
+      "cpuRotationMeanMs": 0.0013333333532015482,
+      "cpuSnowMeanMs": 0.07551020368629573,
+      "cpuHitMeanMs": 0,
+      "calls": null,
+      "triangles": null,
+      "allTrialFps": [
+        59.60145291083861,
+        60.00240009600389,
+        58.80235209408372,
+        59.40237609504376,
+        60.001200024000376
+      ],
+      "allTrialP95Ms": [
+        16.700000000000728,
+        16.700000000004366,
+        16.80000000000291,
+        16.70000000001164,
+        16.70000000001164
+      ],
+      "occlusionWorkDuringDrag": 56,
+      "environment": [
+        {
+          "mobile": false,
+          "webgpuAdapter": {
+            "vendor": "intel",
+            "architecture": "gen-12lp",
+            "device": "",
+            "description": ""
+          },
+          "backend": "webgl",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+          "deviceDpr": 1,
+          "actualDpr": 1,
+          "canvasCss": {
+            "width": 656,
+            "height": 702
+          },
+          "drawingBuffer": {
+            "width": 656,
+            "height": 702
+          },
+          "meshes": 214,
+          "materials": 39,
+          "calls": 227,
+          "triangles": 34536,
+          "gpu": {
+            "vendor": "Google Inc. (Intel)",
+            "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          },
+          "gpuTimingAvailable": true,
+          "secureContext": true
+        }
+      ]
+    },
+    {
+      "configuration": "baseline-antigravity",
+      "scenario": "reverse",
+      "trials": 5,
+      "fps": 60.00120002400046,
+      "p50Ms": 16.69999999999709,
+      "p95Ms": 16.799999999995634,
+      "p99Ms": 16.800000000017462,
+      "onePercentLowFps": 59.52380952374765,
+      "long33Percent": 0,
+      "long50Percent": 0,
+      "inputToFrameP95Ms": 9.899999991059303,
+      "trackingP95Radians": 0.2721759333484103,
+      "releaseRadians": -0.5210144651634416,
+      "stopMs": 575.1000000059576,
+      "timeTo90Ms": 208.50000000596629,
+      "reverseP95Ms": 81.80000000595464,
+      "cpuOcclusionMeanMs": 1.1086666663984457,
+      "cpuOcclusionP95Ms": 1.7999999970197678,
+      "cpuFrameMeanMs": 5.720333333561817,
+      "cpuRenderP95Ms": 6.9000000059604645,
+      "gpuP50Ms": 6.064843,
+      "gpuP95Ms": 9.115104,
+      "cpuMatrixMeanMs": 0.1936666670938333,
+      "cpuRotationMeanMs": 0.001398601315238259,
+      "cpuSnowMeanMs": 0.0746666660408179,
+      "cpuHitMeanMs": 0.0009999999900658924,
+      "calls": null,
+      "triangles": null,
+      "allTrialFps": [
+        56.80227209088364,
+        60.00120002400046,
+        57.39283994220585,
+        60.002400096003804,
+        60.00240009600398
+      ],
+      "allTrialP95Ms": [
+        16.799999999999272,
+        16.799999999995634,
+        16.80000000000291,
+        16.79999999998836,
+        16.79999999998836
+      ],
+      "occlusionWorkDuringDrag": 1153,
+      "environment": [
+        {
+          "mobile": false,
+          "webgpuAdapter": {
+            "vendor": "intel",
+            "architecture": "gen-12lp",
+            "device": "",
+            "description": ""
+          },
+          "backend": "webgl",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+          "deviceDpr": 1,
+          "actualDpr": 1,
+          "canvasCss": {
+            "width": 656,
+            "height": 702
+          },
+          "drawingBuffer": {
+            "width": 656,
+            "height": 702
+          },
+          "meshes": 214,
+          "materials": 39,
+          "calls": 227,
+          "triangles": 34536,
+          "gpu": {
+            "vendor": "Google Inc. (Intel)",
+            "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          },
+          "gpuTimingAvailable": true,
+          "secureContext": true
+        }
+      ]
+    },
+    {
+      "configuration": "baseline-antigravity",
+      "scenario": "hover",
+      "trials": 5,
+      "fps": 60.00240009600363,
+      "p50Ms": 16.69999999999709,
+      "p95Ms": 16.70000000001164,
+      "p99Ms": 16.80000000000291,
+      "onePercentLowFps": 59.52380952374765,
+      "long33Percent": 0,
+      "long50Percent": 0,
+      "inputToFrameP95Ms": null,
+      "trackingP95Radians": null,
+      "releaseRadians": 0,
+      "stopMs": 9.100000002974411,
+      "timeTo90Ms": 9.100000002974411,
+      "reverseP95Ms": null,
+      "cpuOcclusionMeanMs": 0.7913333325088024,
+      "cpuOcclusionP95Ms": 1.4000000059604645,
+      "cpuFrameMeanMs": 5.181144781134747,
+      "cpuRenderP95Ms": 6.700000002980232,
+      "gpuP50Ms": 5.62401,
+      "gpuP95Ms": 9.027135,
+      "cpuMatrixMeanMs": 0.23636363617298178,
+      "cpuRotationMeanMs": 0.0016835018340184632,
+      "cpuSnowMeanMs": 0.06397306432426979,
+      "cpuHitMeanMs": 0.2390572393582726,
+      "calls": null,
+      "triangles": null,
+      "allTrialFps": [
+        59.40237609504376,
+        59.40077461820957,
+        60.002400096003804,
+        60.002400096003804,
+        60.00240009600363
+      ],
+      "allTrialP95Ms": [
+        16.799999999995634,
+        16.700000000004366,
+        16.70000000001164,
+        16.70000000001164,
+        16.79999999998836
+      ],
+      "occlusionWorkDuringDrag": 0,
+      "environment": [
+        {
+          "mobile": false,
+          "webgpuAdapter": {
+            "vendor": "intel",
+            "architecture": "gen-12lp",
+            "device": "",
+            "description": ""
+          },
+          "backend": "webgl",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+          "deviceDpr": 1,
+          "actualDpr": 1,
+          "canvasCss": {
+            "width": 656,
+            "height": 702
+          },
+          "drawingBuffer": {
+            "width": 656,
+            "height": 702
+          },
+          "meshes": 214,
+          "materials": 39,
+          "calls": 227,
+          "triangles": 34536,
+          "gpu": {
+            "vendor": "Google Inc. (Intel)",
+            "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          },
+          "gpuTimingAvailable": true,
+          "secureContext": true
+        }
+      ]
+    },
+    {
+      "configuration": "baseline-antigravity",
+      "scenario": "touch",
+      "trials": 5,
+      "fps": 59.60025686305987,
+      "p50Ms": 16.69999999999891,
+      "p95Ms": 16.799999999995634,
+      "p99Ms": 16.80000000000291,
+      "onePercentLowFps": 36.01440576230445,
+      "long33Percent": 0.33444816053511706,
+      "long50Percent": 0,
+      "inputToFrameP95Ms": 13.099999994039536,
+      "trackingP95Radians": 0.13043305912820302,
+      "releaseRadians": 0,
+      "stopMs": 5.69999999403808,
+      "timeTo90Ms": 5.69999999403808,
+      "reverseP95Ms": null,
+      "cpuOcclusionMeanMs": 0.9464646462438885,
+      "cpuOcclusionP95Ms": 1.5000000149011612,
+      "cpuFrameMeanMs": 5.913804714627539,
+      "cpuRenderP95Ms": 6.800000011920929,
+      "gpuP50Ms": 4.739635,
+      "gpuP95Ms": 9.283072,
+      "cpuMatrixMeanMs": 0.1976430982551992,
+      "cpuRotationMeanMs": 0.0026755852743136047,
+      "cpuSnowMeanMs": 0.0760942759236904,
+      "cpuHitMeanMs": 0.0016722408026755853,
+      "calls": null,
+      "triangles": null,
+      "allTrialFps": [
+        58.39621126986674,
+        59.60025686305987,
+        59.40237609504381,
+        60.00280949609678,
+        59.802392095683835
+      ],
+      "allTrialP95Ms": [
+        16.799999999999272,
+        16.799999999999272,
+        16.700000000000728,
+        16.700000000000728,
+        16.799999999995634
+      ],
+      "occlusionWorkDuringDrag": 306,
+      "environment": [
+        {
+          "mobile": true,
+          "webgpuAdapter": {
+            "vendor": "intel",
+            "architecture": "gen-12lp",
+            "device": "",
+            "description": ""
+          },
+          "backend": "webgl",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+          "deviceDpr": 1,
+          "actualDpr": 1,
+          "canvasCss": {
+            "width": 358,
+            "height": 420
+          },
+          "drawingBuffer": {
+            "width": 358,
+            "height": 420
+          },
+          "meshes": 214,
+          "materials": 39,
+          "calls": 229,
+          "triangles": 34560,
+          "gpu": {
+            "vendor": "Google Inc. (Intel)",
+            "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          },
+          "gpuTimingAvailable": true,
+          "secureContext": true
+        }
+      ]
+    },
+    {
+      "configuration": "baseline-antigravity-webgl",
+      "scenario": "idle",
+      "trials": 5,
+      "fps": 60.001605394124276,
+      "p50Ms": 16.69999999999709,
+      "p95Ms": 16.79999999998836,
+      "p99Ms": 16.80000000000291,
+      "onePercentLowFps": 59.523809523799216,
+      "long33Percent": 0,
+      "long50Percent": 0,
+      "inputToFrameP95Ms": null,
+      "trackingP95Radians": null,
+      "releaseRadians": null,
+      "stopMs": null,
+      "timeTo90Ms": null,
+      "reverseP95Ms": null,
+      "cpuOcclusionMeanMs": 0.8846153843163647,
+      "cpuOcclusionP95Ms": 1.6000000089406967,
+      "cpuFrameMeanMs": 5.345484949822809,
+      "cpuRenderP95Ms": 7.700000002980232,
+      "gpuP50Ms": 6.438854,
+      "gpuP95Ms": 9.334114,
+      "cpuMatrixMeanMs": 0.20367893038386087,
+      "cpuRotationMeanMs": 0.0020066889432760384,
+      "cpuSnowMeanMs": 0.05500000009934108,
+      "cpuHitMeanMs": 0,
+      "calls": null,
+      "triangles": null,
+      "allTrialFps": [
+        60.001605394124276,
+        60.003600216013,
+        54.98585218036959,
+        60.00360021601282,
+        59.40237609504376
+      ],
+      "allTrialP95Ms": [
+        16.700000000000728,
+        16.700000000004366,
+        33.30000000000291,
+        16.79999999998836,
+        16.80000000000291
+      ],
+      "occlusionWorkDuringDrag": 0,
+      "environment": [
+        {
+          "mobile": false,
+          "webgpuAdapter": {
+            "vendor": "intel",
+            "architecture": "gen-12lp",
+            "device": "",
+            "description": ""
+          },
+          "backend": "webgl",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+          "deviceDpr": 1,
+          "actualDpr": 1,
+          "canvasCss": {
+            "width": 656,
+            "height": 702
+          },
+          "drawingBuffer": {
+            "width": 656,
+            "height": 702
+          },
+          "meshes": 214,
+          "materials": 39,
+          "calls": 227,
+          "triangles": 34536,
+          "gpu": {
+            "vendor": "Google Inc. (Intel)",
+            "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          },
+          "gpuTimingAvailable": true,
+          "secureContext": true
+        }
+      ]
+    },
+    {
+      "configuration": "baseline-antigravity-webgl",
+      "scenario": "drag",
+      "trials": 5,
+      "fps": 59.806023883063496,
+      "p50Ms": 16.69999999999709,
+      "p95Ms": 16.70000000001164,
+      "p99Ms": 16.80000000000291,
+      "onePercentLowFps": 47.789725209076515,
+      "long33Percent": 0.32894736842105265,
+      "long50Percent": 0,
+      "inputToFrameP95Ms": 9,
+      "trackingP95Radians": 0.13724824585752593,
+      "releaseRadians": 0,
+      "stopMs": null,
+      "timeTo90Ms": null,
+      "reverseP95Ms": null,
+      "cpuOcclusionMeanMs": 1.1190789472311735,
+      "cpuOcclusionP95Ms": 1.9999999850988388,
+      "cpuFrameMeanMs": 5.356249999401993,
+      "cpuRenderP95Ms": 6.200000002980232,
+      "gpuP50Ms": 6.666822,
+      "gpuP95Ms": 10.661718,
+      "cpuMatrixMeanMs": 0.18585526350101358,
+      "cpuRotationMeanMs": 0.0016611295186007933,
+      "cpuSnowMeanMs": 0.06151315765945535,
+      "cpuHitMeanMs": 0.0006872852336090455,
+      "calls": null,
+      "triangles": null,
+      "allTrialFps": [
+        59.806023883063496,
+        59.606321042417484,
+        57.248529440695734,
+        60.00315806095064,
+        60.00315806095064
+      ],
+      "allTrialP95Ms": [
+        16.700000000000728,
+        16.799999999995634,
+        16.80000000000291,
+        16.70000000001164,
+        16.70000000001164
+      ],
+      "occlusionWorkDuringDrag": 1455,
+      "environment": [
+        {
+          "mobile": false,
+          "webgpuAdapter": {
+            "vendor": "intel",
+            "architecture": "gen-12lp",
+            "device": "",
+            "description": ""
+          },
+          "backend": "webgl",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+          "deviceDpr": 1,
+          "actualDpr": 1,
+          "canvasCss": {
+            "width": 656,
+            "height": 702
+          },
+          "drawingBuffer": {
+            "width": 656,
+            "height": 702
+          },
+          "meshes": 214,
+          "materials": 39,
+          "calls": 227,
+          "triangles": 34536,
+          "gpu": {
+            "vendor": "Google Inc. (Intel)",
+            "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          },
+          "gpuTimingAvailable": true,
+          "secureContext": true
+        }
+      ]
+    },
+    {
+      "configuration": "baseline-antigravity-webgl",
+      "scenario": "swipe",
+      "trials": 5,
+      "fps": 59.802392095683615,
+      "p50Ms": 16.69999999999709,
+      "p95Ms": 16.799999999995634,
+      "p99Ms": 16.800000000017462,
+      "onePercentLowFps": 44.77611940296563,
+      "long33Percent": 0.33444816053511706,
+      "long50Percent": 0,
+      "inputToFrameP95Ms": 10.899999991059303,
+      "trackingP95Radians": 0.6322925535763599,
+      "releaseRadians": -1.4363956611767168,
+      "stopMs": 659.4999999970205,
+      "timeTo90Ms": 207.8999999970256,
+      "reverseP95Ms": null,
+      "cpuOcclusionMeanMs": 1.4048109975262606,
+      "cpuOcclusionP95Ms": 2.800000011920929,
+      "cpuFrameMeanMs": 6.626755852763071,
+      "cpuRenderP95Ms": 9.099999994039536,
+      "gpuP50Ms": 5.507135,
+      "gpuP95Ms": 10.596406,
+      "cpuMatrixMeanMs": 0.22341137102814423,
+      "cpuRotationMeanMs": 0.0016666665673255921,
+      "cpuSnowMeanMs": 0.06941580741675858,
+      "cpuHitMeanMs": 0,
+      "calls": null,
+      "triangles": null,
+      "allTrialFps": [
+        58.20232809312374,
+        60.00240009600389,
+        60.002400096003804,
+        55.80334820089209,
+        59.802392095683615
+      ],
+      "allTrialP95Ms": [
+        16.799999999999272,
+        16.799999999995634,
+        16.70000000001164,
+        33.30000000000291,
+        16.70000000001164
+      ],
+      "occlusionWorkDuringDrag": 55,
+      "environment": [
+        {
+          "mobile": false,
+          "webgpuAdapter": {
+            "vendor": "intel",
+            "architecture": "gen-12lp",
+            "device": "",
+            "description": ""
+          },
+          "backend": "webgl",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+          "deviceDpr": 1,
+          "actualDpr": 1,
+          "canvasCss": {
+            "width": 656,
+            "height": 702
+          },
+          "drawingBuffer": {
+            "width": 656,
+            "height": 702
+          },
+          "meshes": 214,
+          "materials": 39,
+          "calls": 227,
+          "triangles": 34536,
+          "gpu": {
+            "vendor": "Google Inc. (Intel)",
+            "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          },
+          "gpuTimingAvailable": true,
+          "secureContext": true
+        }
+      ]
+    },
+    {
+      "configuration": "baseline-antigravity-webgl",
+      "scenario": "reverse",
+      "trials": 5,
+      "fps": 58.39738315506405,
+      "p50Ms": 16.69999999999709,
+      "p95Ms": 16.799999999999272,
+      "p99Ms": 33.39999999999418,
+      "onePercentLowFps": 25.68493150685188,
+      "long33Percent": 2.0618556701030926,
+      "long50Percent": 0,
+      "inputToFrameP95Ms": 12.5,
+      "trackingP95Radians": 0.2693207023227856,
+      "releaseRadians": -0.5016114307971382,
+      "stopMs": 556.7999999910535,
+      "timeTo90Ms": 207.99999999701686,
+      "reverseP95Ms": 80.89999999404245,
+      "cpuOcclusionMeanMs": 1.2797979798280832,
+      "cpuOcclusionP95Ms": 2.3999999910593033,
+      "cpuFrameMeanMs": 6.20756013681184,
+      "cpuRenderP95Ms": 7.899999991059303,
+      "gpuP50Ms": 5.683958,
+      "gpuP95Ms": 8.568854,
+      "cpuMatrixMeanMs": 0.21649831648828205,
+      "cpuRotationMeanMs": 0.0021352313485434047,
+      "cpuSnowMeanMs": 0.07697594426956374,
+      "cpuHitMeanMs": 0.001374570467218091,
+      "calls": null,
+      "triangles": null,
+      "allTrialFps": [
+        59.601452910838645,
+        60.00160539412421,
+        58.39738315506405,
+        56.202248089923565,
+        49.00196007840325
+      ],
+      "allTrialP95Ms": [
+        16.799999999999272,
+        16.700000000004366,
+        16.79999999998836,
+        33.29999999998836,
+        33.39999999999418
+      ],
+      "occlusionWorkDuringDrag": 1123,
+      "environment": [
+        {
+          "mobile": false,
+          "webgpuAdapter": {
+            "vendor": "intel",
+            "architecture": "gen-12lp",
+            "device": "",
+            "description": ""
+          },
+          "backend": "webgl",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+          "deviceDpr": 1,
+          "actualDpr": 1,
+          "canvasCss": {
+            "width": 656,
+            "height": 702
+          },
+          "drawingBuffer": {
+            "width": 656,
+            "height": 702
+          },
+          "meshes": 214,
+          "materials": 39,
+          "calls": 227,
+          "triangles": 34536,
+          "gpu": {
+            "vendor": "Google Inc. (Intel)",
+            "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          },
+          "gpuTimingAvailable": true,
+          "secureContext": true
+        }
+      ]
+    },
+    {
+      "configuration": "baseline-antigravity-webgl",
+      "scenario": "hover",
+      "trials": 5,
+      "fps": 57.21234351327644,
+      "p50Ms": 16.69999999999709,
+      "p95Ms": 16.80000000000291,
+      "p99Ms": 33.39999999999418,
+      "onePercentLowFps": 25.68493150685188,
+      "long33Percent": 3.832752613240418,
+      "long50Percent": 0,
+      "inputToFrameP95Ms": null,
+      "trackingP95Radians": null,
+      "releaseRadians": 0,
+      "stopMs": 9.199999997013947,
+      "timeTo90Ms": 9.199999997013947,
+      "reverseP95Ms": null,
+      "cpuOcclusionMeanMs": 1.0885017415580018,
+      "cpuOcclusionP95Ms": 3.7000000178813934,
+      "cpuFrameMeanMs": 6.747386759945324,
+      "cpuRenderP95Ms": 18.099999994039536,
+      "gpuP50Ms": 6.210885,
+      "gpuP95Ms": 13.288281,
+      "cpuMatrixMeanMs": 0.2993031364284741,
+      "cpuRotationMeanMs": 0.002545454502105713,
+      "cpuSnowMeanMs": 0.07142857163625312,
+      "cpuHitMeanMs": 0.310104530135929,
+      "calls": null,
+      "triangles": null,
+      "allTrialFps": [
+        59.603576214572904,
+        57.21234351327644,
+        55.18653047299884,
+        60.00240009600398,
+        54.40217608704361
+      ],
+      "allTrialP95Ms": [
+        16.700000000004366,
+        16.80000000000291,
+        33.30000000000291,
+        16.70000000001164,
+        33.30000000001746
+      ],
+      "occlusionWorkDuringDrag": 0,
+      "environment": [
+        {
+          "mobile": false,
+          "webgpuAdapter": {
+            "vendor": "intel",
+            "architecture": "gen-12lp",
+            "device": "",
+            "description": ""
+          },
+          "backend": "webgl",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+          "deviceDpr": 1,
+          "actualDpr": 1,
+          "canvasCss": {
+            "width": 656,
+            "height": 702
+          },
+          "drawingBuffer": {
+            "width": 656,
+            "height": 702
+          },
+          "meshes": 214,
+          "materials": 39,
+          "calls": 227,
+          "triangles": 34536,
+          "gpu": {
+            "vendor": "Google Inc. (Intel)",
+            "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          },
+          "gpuTimingAvailable": true,
+          "secureContext": true
+        }
+      ]
+    },
+    {
+      "configuration": "baseline-antigravity-webgl",
+      "scenario": "touch",
+      "trials": 5,
+      "fps": 56.80227209088364,
+      "p50Ms": 16.69999999999891,
+      "p95Ms": 16.80000000000291,
+      "p99Ms": 33.39999999999782,
+      "onePercentLowFps": 25.684931506849477,
+      "long33Percent": 3.5211267605633805,
+      "long50Percent": 0,
+      "inputToFrameP95Ms": 14,
+      "trackingP95Radians": 0.13301900804432742,
+      "releaseRadians": 0,
+      "stopMs": 3.700000005959737,
+      "timeTo90Ms": 3.700000005959737,
+      "reverseP95Ms": null,
+      "cpuOcclusionMeanMs": 1.0451263543823566,
+      "cpuOcclusionP95Ms": 2.1000000089406967,
+      "cpuFrameMeanMs": 6.901083033007405,
+      "cpuRenderP95Ms": 9.799999997019768,
+      "gpuP50Ms": 4.327812,
+      "gpuP95Ms": 9.054947,
+      "cpuMatrixMeanMs": 0.26619718339241727,
+      "cpuRotationMeanMs": 0.0021126761927571097,
+      "cpuSnowMeanMs": 0.09350180496807993,
+      "cpuHitMeanMs": 0.002777777767429749,
+      "calls": null,
+      "triangles": null,
+      "allTrialFps": [
+        57.60230409216369,
+        60.00240009600385,
+        56.80227209088364,
+        56.20112402248047,
+        55.402216088643556
+      ],
+      "allTrialP95Ms": [
+        16.799999999999272,
+        16.700000000000728,
+        16.80000000000291,
+        33.29999999999927,
+        33.29999999999927
+      ],
+      "occlusionWorkDuringDrag": 287,
+      "environment": [
+        {
+          "mobile": true,
+          "webgpuAdapter": {
+            "vendor": "intel",
+            "architecture": "gen-12lp",
+            "device": "",
+            "description": ""
+          },
+          "backend": "webgl",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+          "deviceDpr": 1,
+          "actualDpr": 1,
+          "canvasCss": {
+            "width": 358,
+            "height": 420
+          },
+          "drawingBuffer": {
+            "width": 358,
+            "height": 420
+          },
+          "meshes": 214,
+          "materials": 39,
+          "calls": 229,
+          "triangles": 34560,
+          "gpu": {
+            "vendor": "Google Inc. (Intel)",
+            "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          },
+          "gpuTimingAvailable": true,
+          "secureContext": true
+        }
+      ]
+    },
+    {
+      "configuration": "after-rotation-antigravity",
+      "scenario": "drag",
+      "trials": 5,
+      "fps": 7.244436745043076,
+      "p50Ms": 149.89999999999418,
+      "p95Ms": 250.09999999999127,
+      "p99Ms": 316.6000000000058,
+      "onePercentLowFps": 2.7277686852155045,
+      "long33Percent": 76.19047619047619,
+      "long50Percent": 74.46808510638297,
+      "inputToFrameP95Ms": 260.90000000596046,
+      "trackingP95Radians": 0.3805085011576299,
+      "releaseRadians": -0.2603217712397541,
+      "stopMs": null,
+      "timeTo90Ms": null,
+      "reverseP95Ms": null,
+      "cpuOcclusionMeanMs": 130.85434782505035,
+      "cpuOcclusionP95Ms": 243.79999999701977,
+      "cpuFrameMeanMs": 133.39347826106393,
+      "cpuRenderP95Ms": 4.200000002980232,
+      "gpuP50Ms": 9.541614,
+      "gpuP95Ms": 10.85927,
+      "cpuMatrixMeanMs": 0.1617021272157101,
+      "cpuRotationMeanMs": 0.005555555638339784,
+      "cpuSnowMeanMs": 0.021276597329910767,
+      "cpuHitMeanMs": 0.4565217394543731,
+      "calls": null,
+      "triangles": null,
+      "allTrialFps": [
+        6.8855845369444415,
+        9.149935774489277,
+        5.5672398861808725,
+        7.244436745043076,
+        7.642524960161302
+      ],
+      "allTrialP95Ms": [
+        250.10000000000036,
+        183.3000000000029,
+        433.29999999999563,
+        250.09999999999127,
+        233.3000000000029
+      ],
+      "occlusionWorkDuringDrag": 153,
+      "environment": [
+        {
+          "mobile": false,
+          "webgpuAdapter": {
+            "vendor": "intel",
+            "architecture": "gen-12lp",
+            "device": "",
+            "description": ""
+          },
+          "backend": "webgl",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+          "deviceDpr": 1,
+          "actualDpr": 0.999584429976451,
+          "canvasCss": {
+            "width": 902.375,
+            "height": 623
+          },
+          "drawingBuffer": {
+            "width": 902,
+            "height": 623
+          },
+          "meshes": 88,
+          "materials": 55,
+          "calls": 82,
+          "triangles": 129460,
+          "gpu": {
+            "vendor": "Google Inc. (Intel)",
+            "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          },
+          "gpuTimingAvailable": true,
+          "secureContext": true,
+          "rotationProfile": "antigravity",
+          "picking": {
+            "trees": 0,
+            "buildMs": 0,
+            "bytes": 0
+          },
+          "shadowEnabled": true,
+          "shadowPolicy": "scene-motion",
+          "optimizedCpu": false
+        }
+      ]
+    },
+    {
+      "configuration": "after-rotation-antigravity",
+      "scenario": "swipe",
+      "trials": 5,
+      "fps": 7.424947824690944,
+      "p50Ms": 116.69999999999709,
+      "p95Ms": 316.6999999999971,
+      "p99Ms": 416.6999999999971,
+      "onePercentLowFps": 2.3998080153587042,
+      "long33Percent": 56.75675675675676,
+      "long50Percent": 56.75675675675676,
+      "inputToFrameP95Ms": 160.40000000596046,
+      "trackingP95Radians": 0.23857463962231173,
+      "releaseRadians": -0.9726669417034606,
+      "stopMs": 2703.1000000059576,
+      "timeTo90Ms": 570.3999999999942,
+      "reverseP95Ms": null,
+      "cpuOcclusionMeanMs": 119.65675675627348,
+      "cpuOcclusionP95Ms": 354.5,
+      "cpuFrameMeanMs": 122.47297297216751,
+      "cpuRenderP95Ms": 6.600000008940697,
+      "gpuP50Ms": 4.548697,
+      "gpuP95Ms": 6.312031,
+      "cpuMatrixMeanMs": 0.16086956534696661,
+      "cpuRotationMeanMs": 0.008333333014022736,
+      "cpuSnowMeanMs": 0.022608695600343787,
+      "cpuHitMeanMs": 0.45454545454545453,
+      "calls": null,
+      "triangles": null,
+      "allTrialFps": [
+        16.800672026881077,
+        4.631773969430296,
+        3.724240668708099,
+        7.424947824690944,
+        23.000920036801457
+      ],
+      "allTrialP95Ms": [
+        199.89999999999782,
+        316.6999999999971,
+        433.29999999999563,
+        400,
+        150.10000000000582
+      ],
+      "occlusionWorkDuringDrag": 12,
+      "environment": [
+        {
+          "mobile": false,
+          "webgpuAdapter": {
+            "vendor": "intel",
+            "architecture": "gen-12lp",
+            "device": "",
+            "description": ""
+          },
+          "backend": "webgl",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+          "deviceDpr": 1,
+          "actualDpr": 0.999584429976451,
+          "canvasCss": {
+            "width": 902.375,
+            "height": 623
+          },
+          "drawingBuffer": {
+            "width": 902,
+            "height": 623
+          },
+          "meshes": 88,
+          "materials": 55,
+          "calls": 82,
+          "triangles": 129460,
+          "gpu": {
+            "vendor": "Google Inc. (Intel)",
+            "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          },
+          "gpuTimingAvailable": true,
+          "secureContext": true,
+          "rotationProfile": "antigravity",
+          "picking": {
+            "trees": 0,
+            "buildMs": 0,
+            "bytes": 0
+          },
+          "shadowEnabled": true,
+          "shadowPolicy": "scene-motion",
+          "optimizedCpu": false
+        }
+      ]
+    },
+    {
+      "configuration": "after-rotation-antigravity",
+      "scenario": "reverse",
+      "trials": 5,
+      "fps": 6.5855666331290585,
+      "p50Ms": 133.3000000000029,
+      "p95Ms": 366.6000000000058,
+      "p99Ms": 400,
+      "onePercentLowFps": 2.3073373327179967,
+      "long33Percent": 77.77777777777777,
+      "long50Percent": 77.77777777777777,
+      "inputToFrameP95Ms": 366.79999999701977,
+      "trackingP95Radians": 0.6408206151279554,
+      "releaseRadians": -0.15116981184387257,
+      "stopMs": 4.899999999994179,
+      "timeTo90Ms": 4.899999999994179,
+      "reverseP95Ms": 203.80000001192093,
+      "cpuOcclusionMeanMs": 146.18235294345547,
+      "cpuOcclusionP95Ms": 362.09999999403954,
+      "cpuFrameMeanMs": 148.70294117708417,
+      "cpuRenderP95Ms": 5.299999997019768,
+      "gpuP50Ms": 7.792447,
+      "gpuP95Ms": 8.748541,
+      "cpuMatrixMeanMs": 0.16388888822661507,
+      "cpuRotationMeanMs": 0.004761904832862672,
+      "cpuSnowMeanMs": 0.019444444527228672,
+      "cpuHitMeanMs": 1.258333333250549,
+      "calls": null,
+      "triangles": null,
+      "allTrialFps": [
+        7.013169173225278,
+        5.043653692302344,
+        6.5855666331290585,
+        6.277232109888494,
+        7.875344546323915
+      ],
+      "allTrialP95Ms": [
+        366.6999999999971,
+        383.29999999999563,
+        366.6000000000058,
+        316.6999999999971,
+        200
+      ],
+      "occlusionWorkDuringDrag": 114,
+      "environment": [
+        {
+          "mobile": false,
+          "webgpuAdapter": {
+            "vendor": "intel",
+            "architecture": "gen-12lp",
+            "device": "",
+            "description": ""
+          },
+          "backend": "webgl",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+          "deviceDpr": 1,
+          "actualDpr": 0.999584429976451,
+          "canvasCss": {
+            "width": 902.375,
+            "height": 623
+          },
+          "drawingBuffer": {
+            "width": 902,
+            "height": 623
+          },
+          "meshes": 88,
+          "materials": 55,
+          "calls": 82,
+          "triangles": 129460,
+          "gpu": {
+            "vendor": "Google Inc. (Intel)",
+            "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          },
+          "gpuTimingAvailable": true,
+          "secureContext": true,
+          "rotationProfile": "antigravity",
+          "picking": {
+            "trees": 0,
+            "buildMs": 0,
+            "bytes": 0
+          },
+          "shadowEnabled": true,
+          "shadowPolicy": "scene-motion",
+          "optimizedCpu": false
+        }
+      ]
+    },
+    {
+      "configuration": "after-rotation",
+      "scenario": "drag",
+      "trials": 5,
+      "fps": 7.5619338823955005,
+      "p50Ms": 133.39999999999418,
+      "p95Ms": 266.6000000000058,
+      "p99Ms": 316.59999999999127,
+      "onePercentLowFps": 2.7277686852155587,
+      "long33Percent": 73.91304347826087,
+      "long50Percent": 73.91304347826087,
+      "inputToFrameP95Ms": 272.79999999701977,
+      "trackingP95Radians": 0.10028538403449527,
+      "releaseRadians": -0.008300140649811993,
+      "stopMs": null,
+      "timeTo90Ms": null,
+      "reverseP95Ms": null,
+      "cpuOcclusionMeanMs": 121.97391304341348,
+      "cpuOcclusionP95Ms": 262.20000000298023,
+      "cpuFrameMeanMs": 124.93260869675356,
+      "cpuRenderP95Ms": 6.4000000059604645,
+      "gpuP50Ms": 6.506562,
+      "gpuP95Ms": 6.85125,
+      "cpuMatrixMeanMs": 0.17391304380219916,
+      "cpuRotationMeanMs": 0.00243902424486672,
+      "cpuSnowMeanMs": 0.029032257295423938,
+      "cpuHitMeanMs": 0.5282608695004297,
+      "calls": null,
+      "triangles": null,
+      "allTrialFps": [
+        8.046741069866703,
+        4.345936549326378,
+        6.577891865875181,
+        7.5619338823955005,
+        10.141130736077072
+      ],
+      "allTrialP95Ms": [
+        216.70000000000073,
+        516.7000000000007,
+        366.6999999999971,
+        266.6000000000058,
+        200
+      ],
+      "occlusionWorkDuringDrag": 151,
+      "environment": [
+        {
+          "mobile": false,
+          "webgpuAdapter": {
+            "vendor": "intel",
+            "architecture": "gen-12lp",
+            "device": "",
+            "description": ""
+          },
+          "backend": "webgl",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+          "deviceDpr": 1,
+          "actualDpr": 0.999584429976451,
+          "canvasCss": {
+            "width": 902.375,
+            "height": 623
+          },
+          "drawingBuffer": {
+            "width": 902,
+            "height": 623
+          },
+          "meshes": 88,
+          "materials": 55,
+          "calls": 82,
+          "triangles": 129460,
+          "gpu": {
+            "vendor": "Google Inc. (Intel)",
+            "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          },
+          "gpuTimingAvailable": true,
+          "secureContext": true,
+          "rotationProfile": "responsive",
+          "picking": {
+            "trees": 0,
+            "buildMs": 0,
+            "bytes": 0
+          },
+          "shadowEnabled": true,
+          "shadowPolicy": "scene-motion",
+          "optimizedCpu": false
+        }
+      ]
+    },
+    {
+      "configuration": "after-rotation",
+      "scenario": "swipe",
+      "trials": 5,
+      "fps": 6.823198876179008,
+      "p50Ms": 100,
+      "p95Ms": 366.6999999999971,
+      "p99Ms": 366.6999999999971,
+      "onePercentLowFps": 2.5,
+      "long33Percent": 52.94117647058823,
+      "long50Percent": 52.94117647058823,
+      "inputToFrameP95Ms": 165.59999999403954,
+      "trackingP95Radians": 0.16716386213677614,
+      "releaseRadians": -1.2080068910848158,
+      "stopMs": 2745.500000008942,
+      "timeTo90Ms": 1149.6000000089407,
+      "reverseP95Ms": null,
+      "cpuOcclusionMeanMs": 130.20294117445454,
+      "cpuOcclusionP95Ms": 378.40000000596046,
+      "cpuFrameMeanMs": 133.36470588121344,
+      "cpuRenderP95Ms": 7.800000011920929,
+      "gpuP50Ms": 4.646093,
+      "gpuP95Ms": 6.524687,
+      "cpuMatrixMeanMs": 0.17941176540711345,
+      "cpuRotationMeanMs": 0.0009433963107612897,
+      "cpuSnowMeanMs": 0.02647058797233245,
+      "cpuHitMeanMs": 0.9238095240933555,
+      "calls": null,
+      "triangles": null,
+      "allTrialFps": [
+        4.484209177681448,
+        6.823198876179008,
+        3.8776301557174624,
+        27.601656099365897,
+        42.54379803736637
+      ],
+      "allTrialP95Ms": [
+        366.6999999999971,
+        500.09999999999854,
+        450,
+        150,
+        83.30000000000291
+      ],
+      "occlusionWorkDuringDrag": 13,
+      "environment": [
+        {
+          "mobile": false,
+          "webgpuAdapter": {
+            "vendor": "intel",
+            "architecture": "gen-12lp",
+            "device": "",
+            "description": ""
+          },
+          "backend": "webgl",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+          "deviceDpr": 1,
+          "actualDpr": 0.999584429976451,
+          "canvasCss": {
+            "width": 902.375,
+            "height": 623
+          },
+          "drawingBuffer": {
+            "width": 902,
+            "height": 623
+          },
+          "meshes": 88,
+          "materials": 55,
+          "calls": 82,
+          "triangles": 129460,
+          "gpu": {
+            "vendor": "Google Inc. (Intel)",
+            "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          },
+          "gpuTimingAvailable": true,
+          "secureContext": true,
+          "rotationProfile": "responsive",
+          "picking": {
+            "trees": 0,
+            "buildMs": 0,
+            "bytes": 0
+          },
+          "shadowEnabled": true,
+          "shadowPolicy": "scene-motion",
+          "optimizedCpu": false
+        }
+      ]
+    },
+    {
+      "configuration": "after-rotation",
+      "scenario": "reverse",
+      "trials": 5,
+      "fps": 5.892962374328111,
+      "p50Ms": 166.6999999999971,
+      "p95Ms": 350,
+      "p99Ms": 350,
+      "onePercentLowFps": 2.5006251562890633,
+      "long33Percent": 72.22222222222223,
+      "long50Percent": 72.22222222222223,
+      "inputToFrameP95Ms": 353.79999999701977,
+      "trackingP95Radians": 0.2274219563191311,
+      "releaseRadians": -0.19405614873057342,
+      "stopMs": 9,
+      "timeTo90Ms": 177.89999999999418,
+      "reverseP95Ms": 179.3000000000029,
+      "cpuOcclusionMeanMs": 149.13939393876177,
+      "cpuOcclusionP95Ms": 331.40000000596046,
+      "cpuFrameMeanMs": 152.94242424314672,
+      "cpuRenderP95Ms": 6.300000011920929,
+      "gpuP50Ms": 4.318645,
+      "gpuP95Ms": 5.453802,
+      "cpuMatrixMeanMs": 0.18928571417927742,
+      "cpuRotationMeanMs": 0.005555555638339784,
+      "cpuSnowMeanMs": 0.028571428464991704,
+      "cpuHitMeanMs": 1.0999999993613787,
+      "calls": null,
+      "triangles": null,
+      "allTrialFps": [
+        5.892962374328111,
+        5.350557031205215,
+        6.750168754218859,
+        5.437104353567126,
+        13.490657216494862
+      ],
+      "allTrialP95Ms": [
+        383.2999999999993,
+        350,
+        250,
+        483.40000000000873,
+        116.69999999999709
+      ],
+      "occlusionWorkDuringDrag": 118,
+      "environment": [
+        {
+          "mobile": false,
+          "webgpuAdapter": {
+            "vendor": "intel",
+            "architecture": "gen-12lp",
+            "device": "",
+            "description": ""
+          },
+          "backend": "webgl",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+          "deviceDpr": 1,
+          "actualDpr": 0.999584429976451,
+          "canvasCss": {
+            "width": 902.375,
+            "height": 623
+          },
+          "drawingBuffer": {
+            "width": 902,
+            "height": 623
+          },
+          "meshes": 88,
+          "materials": 55,
+          "calls": 82,
+          "triangles": 129460,
+          "gpu": {
+            "vendor": "Google Inc. (Intel)",
+            "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          },
+          "gpuTimingAvailable": true,
+          "secureContext": true,
+          "rotationProfile": "responsive",
+          "picking": {
+            "trees": 0,
+            "buildMs": 0,
+            "bytes": 0
+          },
+          "shadowEnabled": true,
+          "shadowPolicy": "scene-motion",
+          "optimizedCpu": false
+        }
+      ]
+    },
+    {
+      "configuration": "ablation-labels",
+      "scenario": "drag",
+      "trials": 5,
+      "fps": 60.00197374913649,
+      "p50Ms": 16.69999999999891,
+      "p95Ms": 16.700000000000728,
+      "p99Ms": 16.80000000000109,
+      "onePercentLowFps": 59.523809523799216,
+      "long33Percent": 0,
+      "long50Percent": 0,
+      "inputToFrameP95Ms": 4,
+      "trackingP95Radians": 0.04988695059382664,
+      "releaseRadians": -0.04163144159584675,
+      "stopMs": null,
+      "timeTo90Ms": 12.500000011921657,
+      "reverseP95Ms": null,
+      "cpuOcclusionMeanMs": 0,
+      "cpuOcclusionP95Ms": 0,
+      "cpuFrameMeanMs": 2.207590759243115,
+      "cpuRenderP95Ms": 3.3999999910593033,
+      "gpuP50Ms": 8.030885,
+      "gpuP95Ms": 11.856718,
+      "cpuMatrixMeanMs": 0.1122112215155422,
+      "cpuRotationMeanMs": 0.0013157895423079793,
+      "cpuSnowMeanMs": 0.01704918019107131,
+      "cpuHitMeanMs": 0.07245901642275639,
+      "calls": null,
+      "triangles": null,
+      "allTrialFps": [
+        60.00235303345228,
+        60.00197374913649,
+        60.0015738117721,
+        60.00197374913649,
+        60.001188142339515
+      ],
+      "allTrialP95Ms": [
+        16.700000000000728,
+        16.700000000000728,
+        16.700000000000728,
+        16.799999999999272,
+        16.799999999995634
+      ],
+      "occlusionWorkDuringDrag": 0,
+      "environment": [
+        {
+          "mobile": false,
+          "webgpuAdapter": {
+            "vendor": "intel",
+            "architecture": "gen-12lp",
+            "device": "",
+            "description": ""
+          },
+          "backend": "webgl",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+          "deviceDpr": 1,
+          "actualDpr": 0.999584429976451,
+          "canvasCss": {
+            "width": 902.375,
+            "height": 623
+          },
+          "drawingBuffer": {
+            "width": 902,
+            "height": 623
+          },
+          "meshes": 88,
+          "materials": 55,
+          "calls": 82,
+          "triangles": 129460,
+          "gpu": {
+            "vendor": "Google Inc. (Intel)",
+            "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          },
+          "gpuTimingAvailable": true,
+          "secureContext": true,
+          "rotationProfile": "responsive",
+          "picking": {
+            "trees": 0,
+            "buildMs": 0,
+            "bytes": 0,
+            "includingGeometryBytes": 0
+          },
+          "shadowEnabled": true,
+          "shadowPolicy": "scene-motion",
+          "optimizedCpu": false,
+          "ablation": "labels-off"
+        }
+      ]
+    },
+    {
+      "configuration": "ablation-bvh",
+      "scenario": "drag",
+      "trials": 5,
+      "fps": 60.00197374913649,
+      "p50Ms": 16.69999999999709,
+      "p95Ms": 16.700000000004366,
+      "p99Ms": 16.80000000000291,
+      "onePercentLowFps": 59.523809523799216,
+      "long33Percent": 0,
+      "long50Percent": 0,
+      "inputToFrameP95Ms": 8.799999997019768,
+      "trackingP95Radians": 0.05000905744734929,
+      "releaseRadians": 0,
+      "stopMs": null,
+      "timeTo90Ms": 19.20000000893924,
+      "reverseP95Ms": null,
+      "cpuOcclusionMeanMs": 0.33377049189122,
+      "cpuOcclusionP95Ms": 1.8999999910593033,
+      "cpuFrameMeanMs": 3.5429508200434388,
+      "cpuRenderP95Ms": 8.100000008940697,
+      "gpuP50Ms": 6.248593,
+      "gpuP95Ms": 10.96875,
+      "cpuMatrixMeanMs": 0.15672131180763244,
+      "cpuRotationMeanMs": 0.00327868857344643,
+      "cpuSnowMeanMs": 0.022622950594933307,
+      "cpuHitMeanMs": 0.0013157893952570464,
+      "calls": null,
+      "triangles": null,
+      "allTrialFps": [
+        59.429703422922366,
+        60.00197374913649,
+        60.00197374913649,
+        60.0027542247841,
+        60.00157381177206
+      ],
+      "allTrialP95Ms": [
+        16.799999999999272,
+        16.700000000000728,
+        16.799999999995634,
+        16.700000000004366,
+        16.700000000004366
+      ],
+      "occlusionWorkDuringDrag": 270,
+      "environment": [
+        {
+          "mobile": false,
+          "webgpuAdapter": {
+            "vendor": "intel",
+            "architecture": "gen-12lp",
+            "device": "",
+            "description": ""
+          },
+          "backend": "webgl",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+          "deviceDpr": 1,
+          "actualDpr": 0.999584429976451,
+          "canvasCss": {
+            "width": 902.375,
+            "height": 623
+          },
+          "drawingBuffer": {
+            "width": 902,
+            "height": 623
+          },
+          "meshes": 88,
+          "materials": 55,
+          "calls": 82,
+          "triangles": 129460,
+          "gpu": {
+            "vendor": "Google Inc. (Intel)",
+            "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          },
+          "gpuTimingAvailable": true,
+          "secureContext": true,
+          "rotationProfile": "responsive",
+          "picking": {
+            "trees": 0,
+            "buildMs": 0,
+            "bytes": 0,
+            "includingGeometryBytes": 0
+          },
+          "shadowEnabled": true,
+          "shadowPolicy": "scene-motion",
+          "optimizedCpu": false,
+          "ablation": "bvh"
+        }
+      ]
+    },
+    {
+      "configuration": "ablation-bvh",
+      "scenario": "hover",
+      "trials": 5,
+      "fps": 60.00240009600389,
+      "p50Ms": 16.69999999999709,
+      "p95Ms": 16.70000000001164,
+      "p99Ms": 16.80000000000291,
+      "onePercentLowFps": 59.523809523799216,
+      "long33Percent": 0,
+      "long50Percent": 0,
+      "inputToFrameP95Ms": null,
+      "trackingP95Radians": null,
+      "releaseRadians": 0,
+      "stopMs": 7.400000008943607,
+      "timeTo90Ms": 7.400000008943607,
+      "reverseP95Ms": null,
+      "cpuOcclusionMeanMs": 0.28066666672627133,
+      "cpuOcclusionP95Ms": 1.800000011920929,
+      "cpuFrameMeanMs": 3.2480000001192093,
+      "cpuRenderP95Ms": 7.9000000059604645,
+      "gpuP50Ms": 5.264062,
+      "gpuP95Ms": 11.118541,
+      "cpuMatrixMeanMs": 0.17800000016887982,
+      "cpuRotationMeanMs": 0.0029999999701976776,
+      "cpuSnowMeanMs": 0.030666666726271313,
+      "cpuHitMeanMs": 0.10933333312471707,
+      "calls": null,
+      "triangles": null,
+      "allTrialFps": [
+        57.60230409216369,
+        60.00240009600389,
+        60.00280949609683,
+        60.002400096003804,
+        60.00280949609674
+      ],
+      "allTrialP95Ms": [
+        16.799999999999272,
+        16.799999999995634,
+        16.700000000004366,
+        16.700000000004366,
+        16.70000000001164
+      ],
+      "occlusionWorkDuringDrag": 0,
+      "environment": [
+        {
+          "mobile": false,
+          "webgpuAdapter": {
+            "vendor": "intel",
+            "architecture": "gen-12lp",
+            "device": "",
+            "description": ""
+          },
+          "backend": "webgl",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+          "deviceDpr": 1,
+          "actualDpr": 0.999584429976451,
+          "canvasCss": {
+            "width": 902.375,
+            "height": 623
+          },
+          "drawingBuffer": {
+            "width": 902,
+            "height": 623
+          },
+          "meshes": 88,
+          "materials": 55,
+          "calls": 82,
+          "triangles": 129460,
+          "gpu": {
+            "vendor": "Google Inc. (Intel)",
+            "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          },
+          "gpuTimingAvailable": true,
+          "secureContext": true,
+          "rotationProfile": "responsive",
+          "picking": {
+            "trees": 0,
+            "buildMs": 0,
+            "bytes": 0,
+            "includingGeometryBytes": 0
+          },
+          "shadowEnabled": true,
+          "shadowPolicy": "scene-motion",
+          "optimizedCpu": false,
+          "ablation": "bvh"
+        }
+      ]
+    },
+    {
+      "configuration": "final-codex",
+      "scenario": "idle",
+      "trials": 5,
+      "fps": 60.00120002400055,
+      "p50Ms": 16.69999999999709,
+      "p95Ms": 16.799999999999272,
+      "p99Ms": 16.80000000000291,
+      "onePercentLowFps": 59.523809523799216,
+      "long33Percent": 0,
+      "long50Percent": 0,
+      "inputToFrameP95Ms": null,
+      "trackingP95Radians": null,
+      "releaseRadians": null,
+      "stopMs": null,
+      "timeTo90Ms": null,
+      "reverseP95Ms": null,
+      "cpuOcclusionMeanMs": 0,
+      "cpuOcclusionP95Ms": 0,
+      "cpuFrameMeanMs": 3.791666666865349,
+      "cpuRenderP95Ms": 9,
+      "gpuP50Ms": 5.549947,
+      "gpuP95Ms": 10.992135,
+      "cpuMatrixMeanMs": 0,
+      "cpuRotationMeanMs": 0.004682274267426303,
+      "cpuSnowMeanMs": 0.0410000001390775,
+      "cpuHitMeanMs": 0,
+      "calls": null,
+      "triangles": null,
+      "allTrialFps": [
+        60.002400096003825,
+        59.80119602392055,
+        60.00120002400055,
+        60.00318953831422,
+        60.00120002400055
+      ],
+      "allTrialP95Ms": [
+        16.799999999999272,
+        16.80000000000291,
+        16.80000000000291,
+        16.70000000001164,
+        16.79999999998836
+      ],
+      "occlusionWorkDuringDrag": 0,
+      "environment": [
+        {
+          "mobile": false,
+          "webgpuAdapter": {
+            "vendor": "intel",
+            "architecture": "gen-12lp",
+            "device": "",
+            "description": ""
+          },
+          "backend": "webgl",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+          "deviceDpr": 1,
+          "actualDpr": 0.999584429976451,
+          "canvasCss": {
+            "width": 902.375,
+            "height": 623
+          },
+          "drawingBuffer": {
+            "width": 902,
+            "height": 623
+          },
+          "meshes": 88,
+          "materials": 55,
+          "calls": 82,
+          "triangles": 129460,
+          "gpu": {
+            "vendor": "Google Inc. (Intel)",
+            "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          },
+          "gpuTimingAvailable": true,
+          "secureContext": true,
+          "rotationProfile": "responsive",
+          "picking": {
+            "trees": 52,
+            "buildMs": 150,
+            "bytes": 1111432,
+            "includingGeometryBytes": 11907276
+          },
+          "shadowEnabled": true,
+          "shadowPolicy": "scene-motion",
+          "optimizedCpu": true,
+          "ablation": null
+        }
+      ]
+    },
+    {
+      "configuration": "final-codex",
+      "scenario": "drag",
+      "trials": 5,
+      "fps": 60.00197374913647,
+      "p50Ms": 16.69999999999709,
+      "p95Ms": 16.70000000001164,
+      "p99Ms": 16.80000000000291,
+      "onePercentLowFps": 59.523809523799216,
+      "long33Percent": 0,
+      "long50Percent": 0,
+      "inputToFrameP95Ms": 12.5,
+      "trackingP95Radians": 0.05176576153286465,
+      "releaseRadians": 0,
+      "stopMs": null,
+      "timeTo90Ms": null,
+      "reverseP95Ms": null,
+      "cpuOcclusionMeanMs": 0.0042763157796702886,
+      "cpuOcclusionP95Ms": 0,
+      "cpuFrameMeanMs": 4.807189541947998,
+      "cpuRenderP95Ms": 10.900000005960464,
+      "gpuP50Ms": 9.898802,
+      "gpuP95Ms": 15.091093,
+      "cpuMatrixMeanMs": 0,
+      "cpuRotationMeanMs": 0.0029940120206621594,
+      "cpuSnowMeanMs": 0.05490196092066422,
+      "cpuHitMeanMs": 0.0003278688329165099,
+      "calls": null,
+      "triangles": null,
+      "allTrialFps": [
+        60.00197374913647,
+        59.82339560459245,
+        60.003529619389404,
+        60.00275422478402,
+        59.61018079140355
+      ],
+      "allTrialP95Ms": [
+        16.700000000000728,
+        16.799999999995634,
+        16.70000000001164,
+        16.70000000001164,
+        16.70000000001164
+      ],
+      "occlusionWorkDuringDrag": 0,
+      "environment": [
+        {
+          "mobile": false,
+          "webgpuAdapter": {
+            "vendor": "intel",
+            "architecture": "gen-12lp",
+            "device": "",
+            "description": ""
+          },
+          "backend": "webgl",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+          "deviceDpr": 1,
+          "actualDpr": 0.999584429976451,
+          "canvasCss": {
+            "width": 902.375,
+            "height": 623
+          },
+          "drawingBuffer": {
+            "width": 902,
+            "height": 623
+          },
+          "meshes": 88,
+          "materials": 55,
+          "calls": 82,
+          "triangles": 129460,
+          "gpu": {
+            "vendor": "Google Inc. (Intel)",
+            "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          },
+          "gpuTimingAvailable": true,
+          "secureContext": true,
+          "rotationProfile": "responsive",
+          "picking": {
+            "trees": 52,
+            "buildMs": 150,
+            "bytes": 1111432,
+            "includingGeometryBytes": 11907276
+          },
+          "shadowEnabled": true,
+          "shadowPolicy": "scene-motion",
+          "optimizedCpu": true,
+          "ablation": null
+        }
+      ]
+    },
+    {
+      "configuration": "final-codex",
+      "scenario": "swipe",
+      "trials": 5,
+      "fps": 60.00240009600385,
+      "p50Ms": 16.69999999999709,
+      "p95Ms": 16.79999999998836,
+      "p99Ms": 16.80000000000291,
+      "onePercentLowFps": 59.523809523799216,
+      "long33Percent": 0,
+      "long50Percent": 0,
+      "inputToFrameP95Ms": 13.5,
+      "trackingP95Radians": 0.26229608961516426,
+      "releaseRadians": -1.2800458632880842,
+      "stopMs": 658.5,
+      "timeTo90Ms": 210.8000000089378,
+      "reverseP95Ms": null,
+      "cpuOcclusionMeanMs": 0.004999999900658926,
+      "cpuOcclusionP95Ms": 0,
+      "cpuFrameMeanMs": 3.2573333331942558,
+      "cpuRenderP95Ms": 8.099999994039536,
+      "gpuP50Ms": 7.175312,
+      "gpuP95Ms": 10.933854,
+      "cpuMatrixMeanMs": 0,
+      "cpuRotationMeanMs": 0.0033112582781456954,
+      "cpuSnowMeanMs": 0.04333333353201548,
+      "cpuHitMeanMs": 0.0003333333134651184,
+      "calls": null,
+      "triangles": null,
+      "allTrialFps": [
+        60.00240009600385,
+        60.00278158590127,
+        60.002400096003804,
+        60.00240009600398,
+        60.00240009600363
+      ],
+      "allTrialP95Ms": [
+        16.700000000000728,
+        16.799999999995634,
+        16.79999999998836,
+        16.79999999998836,
+        16.79999999998836
+      ],
+      "occlusionWorkDuringDrag": 0,
+      "environment": [
+        {
+          "mobile": false,
+          "webgpuAdapter": {
+            "vendor": "intel",
+            "architecture": "gen-12lp",
+            "device": "",
+            "description": ""
+          },
+          "backend": "webgl",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+          "deviceDpr": 1,
+          "actualDpr": 0.999584429976451,
+          "canvasCss": {
+            "width": 902.375,
+            "height": 623
+          },
+          "drawingBuffer": {
+            "width": 902,
+            "height": 623
+          },
+          "meshes": 88,
+          "materials": 55,
+          "calls": 82,
+          "triangles": 129460,
+          "gpu": {
+            "vendor": "Google Inc. (Intel)",
+            "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          },
+          "gpuTimingAvailable": true,
+          "secureContext": true,
+          "rotationProfile": "responsive",
+          "picking": {
+            "trees": 52,
+            "buildMs": 150,
+            "bytes": 1111432,
+            "includingGeometryBytes": 11907276
+          },
+          "shadowEnabled": true,
+          "shadowPolicy": "scene-motion",
+          "optimizedCpu": true,
+          "ablation": null
+        }
+      ]
+    },
+    {
+      "configuration": "final-codex",
+      "scenario": "reverse",
+      "trials": 5,
+      "fps": 60.00160539412412,
+      "p50Ms": 16.69999999999709,
+      "p95Ms": 16.70000000001164,
+      "p99Ms": 16.800000000017462,
+      "onePercentLowFps": 59.52380952374765,
+      "long33Percent": 0,
+      "long50Percent": 0,
+      "inputToFrameP95Ms": 11.900000005960464,
+      "trackingP95Radians": 0.09390666580438634,
+      "releaseRadians": -0.3513121095546876,
+      "stopMs": 539.4000000029773,
+      "timeTo90Ms": 209.3999999970256,
+      "reverseP95Ms": 16.000000002983143,
+      "cpuOcclusionMeanMs": 0.019269103079143157,
+      "cpuOcclusionP95Ms": 0,
+      "cpuFrameMeanMs": 4.9076411962212125,
+      "cpuRenderP95Ms": 10.899999991059303,
+      "gpuP50Ms": 9.352916,
+      "gpuP95Ms": 15.969217,
+      "cpuMatrixMeanMs": 0,
+      "cpuRotationMeanMs": 0.0030100334149140576,
+      "cpuSnowMeanMs": 0.04750830548942287,
+      "cpuHitMeanMs": 0.000668896331037566,
+      "calls": null,
+      "triangles": null,
+      "allTrialFps": [
+        58.80235209408377,
+        58.9994180329514,
+        60.00160539412412,
+        60.00160539412428,
+        60.001993421708356
+      ],
+      "allTrialP95Ms": [
+        16.799999999999272,
+        16.700000000004366,
+        16.70000000001164,
+        16.70000000001164,
+        16.70000000001164
+      ],
+      "occlusionWorkDuringDrag": 0,
+      "environment": [
+        {
+          "mobile": false,
+          "webgpuAdapter": {
+            "vendor": "intel",
+            "architecture": "gen-12lp",
+            "device": "",
+            "description": ""
+          },
+          "backend": "webgl",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+          "deviceDpr": 1,
+          "actualDpr": 0.999584429976451,
+          "canvasCss": {
+            "width": 902.375,
+            "height": 623
+          },
+          "drawingBuffer": {
+            "width": 902,
+            "height": 623
+          },
+          "meshes": 88,
+          "materials": 55,
+          "calls": 82,
+          "triangles": 129460,
+          "gpu": {
+            "vendor": "Google Inc. (Intel)",
+            "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          },
+          "gpuTimingAvailable": true,
+          "secureContext": true,
+          "rotationProfile": "responsive",
+          "picking": {
+            "trees": 52,
+            "buildMs": 150,
+            "bytes": 1111432,
+            "includingGeometryBytes": 11907276
+          },
+          "shadowEnabled": true,
+          "shadowPolicy": "scene-motion",
+          "optimizedCpu": true,
+          "ablation": null
+        }
+      ]
+    },
+    {
+      "configuration": "final-codex",
+      "scenario": "hover",
+      "trials": 5,
+      "fps": 60.00120002400055,
+      "p50Ms": 16.69999999999709,
+      "p95Ms": 16.79999999998836,
+      "p99Ms": 16.80000000000291,
+      "onePercentLowFps": 59.523809523799216,
+      "long33Percent": 0,
+      "long50Percent": 0,
+      "inputToFrameP95Ms": null,
+      "trackingP95Radians": null,
+      "releaseRadians": 0,
+      "stopMs": 1.0000000029831426,
+      "timeTo90Ms": 1.0000000029831426,
+      "reverseP95Ms": null,
+      "cpuOcclusionMeanMs": 0.005685618639391003,
+      "cpuOcclusionP95Ms": 0,
+      "cpuFrameMeanMs": 4.373666666746139,
+      "cpuRenderP95Ms": 8.800000011920929,
+      "gpuP50Ms": 5.932239,
+      "gpuP95Ms": 11.646354,
+      "cpuMatrixMeanMs": 0,
+      "cpuRotationMeanMs": 0.0053511705984638685,
+      "cpuSnowMeanMs": 0.05747508309608282,
+      "cpuHitMeanMs": 0.11266666690508524,
+      "calls": null,
+      "triangles": null,
+      "allTrialFps": [
+        56.00112002240043,
+        60.001993421708356,
+        60.002400096003804,
+        60.00120002400055,
+        59.603309080035885
+      ],
+      "allTrialP95Ms": [
+        16.799999999995634,
+        16.799999999995634,
+        16.79999999998836,
+        16.70000000001164,
+        16.79999999998836
+      ],
+      "occlusionWorkDuringDrag": 0,
+      "environment": [
+        {
+          "mobile": false,
+          "webgpuAdapter": {
+            "vendor": "intel",
+            "architecture": "gen-12lp",
+            "device": "",
+            "description": ""
+          },
+          "backend": "webgl",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+          "deviceDpr": 1,
+          "actualDpr": 0.999584429976451,
+          "canvasCss": {
+            "width": 902.375,
+            "height": 623
+          },
+          "drawingBuffer": {
+            "width": 902,
+            "height": 623
+          },
+          "meshes": 88,
+          "materials": 55,
+          "calls": 82,
+          "triangles": 129460,
+          "gpu": {
+            "vendor": "Google Inc. (Intel)",
+            "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          },
+          "gpuTimingAvailable": true,
+          "secureContext": true,
+          "rotationProfile": "responsive",
+          "picking": {
+            "trees": 52,
+            "buildMs": 150,
+            "bytes": 1111432,
+            "includingGeometryBytes": 11907276
+          },
+          "shadowEnabled": true,
+          "shadowPolicy": "scene-motion",
+          "optimizedCpu": true,
+          "ablation": null
+        }
+      ]
+    },
+    {
+      "configuration": "final-codex",
+      "scenario": "touch",
+      "trials": 5,
+      "fps": 59.40077461820957,
+      "p50Ms": 16.69999999999891,
+      "p95Ms": 16.799999999999272,
+      "p99Ms": 16.80000000000109,
+      "onePercentLowFps": 29.97002997002932,
+      "long33Percent": 0.6756756756756757,
+      "long50Percent": 0,
+      "inputToFrameP95Ms": 14.799999997019768,
+      "trackingP95Radians": 0.047613063333130645,
+      "releaseRadians": 0,
+      "stopMs": 8.100000005961192,
+      "timeTo90Ms": 8.100000005961192,
+      "reverseP95Ms": null,
+      "cpuOcclusionMeanMs": 0.0166077740200838,
+      "cpuOcclusionP95Ms": 0,
+      "cpuFrameMeanMs": 2.7677852347893204,
+      "cpuRenderP95Ms": 8.5,
+      "gpuP50Ms": 5.229843,
+      "gpuP95Ms": 11.079791,
+      "cpuMatrixMeanMs": 0.0003378378680428943,
+      "cpuRotationMeanMs": 0.004593639407478036,
+      "cpuSnowMeanMs": 0.023674911829271082,
+      "cpuHitMeanMs": 0.0006756756857440278,
+      "calls": null,
+      "triangles": null,
+      "allTrialFps": [
+        59.40077461820957,
+        59.80093112859208,
+        59.601192023840504,
+        56.60226409056363,
+        21.672820677476334
+      ],
+      "allTrialP95Ms": [
+        16.700000000000728,
+        16.799999999999272,
+        16.700000000000728,
+        16.799999999999272,
+        116.70000000000073
+      ],
+      "occlusionWorkDuringDrag": 0,
+      "environment": [
+        {
+          "mobile": true,
+          "webgpuAdapter": {
+            "vendor": "intel",
+            "architecture": "gen-12lp",
+            "device": "",
+            "description": ""
+          },
+          "backend": "webgl",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+          "deviceDpr": 1,
+          "actualDpr": 1,
+          "canvasCss": {
+            "width": 390,
+            "height": 380
+          },
+          "drawingBuffer": {
+            "width": 390,
+            "height": 380
+          },
+          "meshes": 88,
+          "materials": 55,
+          "calls": 84,
+          "triangles": 129716,
+          "gpu": {
+            "vendor": "Google Inc. (Intel)",
+            "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          },
+          "gpuTimingAvailable": true,
+          "secureContext": true,
+          "rotationProfile": "responsive",
+          "picking": {
+            "trees": 52,
+            "buildMs": 113.59999999403954,
+            "bytes": 1111432,
+            "includingGeometryBytes": 11907276
+          },
+          "shadowEnabled": true,
+          "shadowPolicy": "scene-motion",
+          "optimizedCpu": true,
+          "ablation": null
+        }
+      ]
+    },
+    {
+      "configuration": "baseline-codex-dpr2",
+      "scenario": "idle",
+      "trials": 5,
+      "fps": 60.00240009600385,
+      "p50Ms": 16.69999999999709,
+      "p95Ms": 16.70000000001164,
+      "p99Ms": 16.80000000000291,
+      "onePercentLowFps": 59.523809523799216,
+      "long33Percent": 0,
+      "long50Percent": 0,
+      "inputToFrameP95Ms": null,
+      "trackingP95Radians": null,
+      "releaseRadians": null,
+      "stopMs": null,
+      "timeTo90Ms": null,
+      "reverseP95Ms": null,
+      "cpuOcclusionMeanMs": 0,
+      "cpuOcclusionP95Ms": 0,
+      "cpuFrameMeanMs": 3.7946666662891704,
+      "cpuRenderP95Ms": 8.799999997019768,
+      "gpuP50Ms": 7.253593,
+      "gpuP95Ms": 16.489479,
+      "cpuMatrixMeanMs": 0.23333333308498064,
+      "cpuRotationMeanMs": 0.004333333373069763,
+      "cpuSnowMeanMs": 0.03799999972184499,
+      "cpuHitMeanMs": 0,
+      "calls": null,
+      "triangles": null,
+      "allTrialFps": [
+        57.00228009120363,
+        60.00240009600385,
+        60.00278158590135,
+        60.00278158590135,
+        59.602384095363774
+      ],
+      "allTrialP95Ms": [
+        16.799999999999272,
+        16.799999999999272,
+        16.700000000004366,
+        16.700000000004366,
+        16.70000000001164
+      ],
+      "occlusionWorkDuringDrag": 0,
+      "environment": [
+        {
+          "mobile": false,
+          "webgpuAdapter": {
+            "vendor": "intel",
+            "architecture": "gen-12lp",
+            "device": "",
+            "description": ""
+          },
+          "backend": "webgl",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+          "deviceDpr": 2,
+          "actualDpr": 1.7498268458235213,
+          "canvasCss": {
+            "width": 902.375,
+            "height": 623
+          },
+          "drawingBuffer": {
+            "width": 1579,
+            "height": 1090
+          },
+          "meshes": 88,
+          "materials": 55,
+          "calls": 154,
+          "triangles": 251304,
+          "gpu": {
+            "vendor": "Google Inc. (Intel)",
+            "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          },
+          "gpuTimingAvailable": true,
+          "secureContext": true
+        }
+      ]
+    },
+    {
+      "configuration": "baseline-codex-dpr2",
+      "scenario": "drag",
+      "trials": 5,
+      "fps": 6.0001909151654775,
+      "p50Ms": 150,
+      "p95Ms": 433.2999999999993,
+      "p99Ms": 533.2999999999993,
+      "onePercentLowFps": 1.8185124568103364,
+      "long33Percent": 74.35897435897436,
+      "long50Percent": 74.35897435897436,
+      "inputToFrameP95Ms": 473.79999999701977,
+      "trackingP95Radians": 0.42095564995767365,
+      "releaseRadians": -0.16625561126280441,
+      "stopMs": null,
+      "timeTo90Ms": null,
+      "reverseP95Ms": null,
+      "cpuOcclusionMeanMs": 168.9025641030226,
+      "cpuOcclusionP95Ms": 463.79999999701977,
+      "cpuFrameMeanMs": 172.3181818202138,
+      "cpuRenderP95Ms": 6.799999997019768,
+      "gpuP50Ms": 8.774114,
+      "gpuP95Ms": 13.533072,
+      "cpuMatrixMeanMs": 0.20256410309901604,
+      "cpuRotationMeanMs": 0.0023809525938261124,
+      "cpuSnowMeanMs": 0.026190476048560368,
+      "cpuHitMeanMs": 1.2030303026690627,
+      "calls": null,
+      "triangles": null,
+      "allTrialFps": [
+        5.025508261631005,
+        5.924260606705049,
+        7.1759011863138715,
+        7.000350017500878,
+        6.0001909151654775
+      ],
+      "allTrialP95Ms": [
+        433.2999999999993,
+        483.40000000000146,
+        433.40000000000146,
+        349.90000000000146,
+        333.1999999999971
+      ],
+      "occlusionWorkDuringDrag": 123,
+      "environment": [
+        {
+          "mobile": false,
+          "webgpuAdapter": {
+            "vendor": "intel",
+            "architecture": "gen-12lp",
+            "device": "",
+            "description": ""
+          },
+          "backend": "webgl",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+          "deviceDpr": 2,
+          "actualDpr": 1.7498268458235213,
+          "canvasCss": {
+            "width": 902.375,
+            "height": 623
+          },
+          "drawingBuffer": {
+            "width": 1579,
+            "height": 1090
+          },
+          "meshes": 88,
+          "materials": 55,
+          "calls": 154,
+          "triangles": 251304,
+          "gpu": {
+            "vendor": "Google Inc. (Intel)",
+            "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          },
+          "gpuTimingAvailable": true,
+          "secureContext": true
+        }
+      ]
+    },
+    {
+      "configuration": "baseline-codex-dpr2",
+      "scenario": "touch",
+      "trials": 5,
+      "fps": 18.600744029761195,
+      "p50Ms": 16.700000000000728,
+      "p95Ms": 216.70000000000073,
+      "p99Ms": 283.40000000000146,
+      "onePercentLowFps": 2.6089225150013093,
+      "long33Percent": 22.580645161290324,
+      "long50Percent": 20.43010752688172,
+      "inputToFrameP95Ms": 170.70000000298023,
+      "trackingP95Radians": 0.2086006498311016,
+      "releaseRadians": 0,
+      "stopMs": 7.0000000119216566,
+      "timeTo90Ms": 7.0000000119216566,
+      "reverseP95Ms": null,
+      "cpuOcclusionMeanMs": 39.339784946172465,
+      "cpuOcclusionP95Ms": 223.99999998509884,
+      "cpuFrameMeanMs": 40.3645161287759,
+      "cpuRenderP95Ms": 4.5,
+      "gpuP50Ms": 4.682552,
+      "gpuP95Ms": 9.757812,
+      "cpuMatrixMeanMs": 0.19333333429836091,
+      "cpuRotationMeanMs": 0.005555555579208192,
+      "cpuSnowMeanMs": 0.019047618763787407,
+      "cpuHitMeanMs": 0.23655913978494625,
+      "calls": null,
+      "triangles": null,
+      "allTrialFps": [
+        15.652592711510675,
+        14.400864051843108,
+        21.070797880879756,
+        25.117113525366292,
+        18.600744029761195
+      ],
+      "allTrialP95Ms": [
+        283.1999999999989,
+        216.70000000000073,
+        200,
+        166.70000000000073,
+        233.39999999999418
+      ],
+      "occlusionWorkDuringDrag": 51,
+      "environment": [
+        {
+          "mobile": true,
+          "webgpuAdapter": {
+            "vendor": "intel",
+            "architecture": "gen-12lp",
+            "device": "",
+            "description": ""
+          },
+          "backend": "webgl",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+          "deviceDpr": 2,
+          "actualDpr": 1.5,
+          "canvasCss": {
+            "width": 390,
+            "height": 380
+          },
+          "drawingBuffer": {
+            "width": 585,
+            "height": 570
+          },
+          "meshes": 88,
+          "materials": 55,
+          "calls": 84,
+          "triangles": 129716,
+          "gpu": {
+            "vendor": "Google Inc. (Intel)",
+            "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          },
+          "gpuTimingAvailable": true,
+          "secureContext": true
+        }
+      ]
+    },
+    {
+      "configuration": "final-codex-dpr2",
+      "scenario": "idle",
+      "trials": 5,
+      "fps": 60.00120002400046,
+      "p50Ms": 16.69999999999709,
+      "p95Ms": 16.799999999995634,
+      "p99Ms": 16.80000000000291,
+      "onePercentLowFps": 59.523809523799216,
+      "long33Percent": 0,
+      "long50Percent": 0,
+      "inputToFrameP95Ms": null,
+      "trackingP95Radians": null,
+      "releaseRadians": null,
+      "stopMs": null,
+      "timeTo90Ms": null,
+      "reverseP95Ms": null,
+      "cpuOcclusionMeanMs": 0,
+      "cpuOcclusionP95Ms": 0,
+      "cpuFrameMeanMs": 2.2583038869047334,
+      "cpuRenderP95Ms": 5.600000008940697,
+      "gpuP50Ms": 5.139739,
+      "gpuP95Ms": 10.58802,
+      "cpuMatrixMeanMs": 0,
+      "cpuRotationMeanMs": 0.005653710331596671,
+      "cpuSnowMeanMs": 0.03250883398544662,
+      "cpuHitMeanMs": 0,
+      "calls": null,
+      "triangles": null,
+      "allTrialFps": [
+        60.002400096003825,
+        53.80215208608345,
+        56.41383434665603,
+        60.00240009600389,
+        60.00120002400046
+      ],
+      "allTrialP95Ms": [
+        16.700000000000728,
+        16.80000000000291,
+        16.799999999995634,
+        16.700000000004366,
+        16.799999999995634
+      ],
+      "occlusionWorkDuringDrag": 0,
+      "environment": [
+        {
+          "mobile": false,
+          "webgpuAdapter": {
+            "vendor": "intel",
+            "architecture": "gen-12lp",
+            "device": "",
+            "description": ""
+          },
+          "backend": "webgl",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+          "deviceDpr": 2,
+          "actualDpr": 1.7498268458235213,
+          "canvasCss": {
+            "width": 902.375,
+            "height": 623
+          },
+          "drawingBuffer": {
+            "width": 1579,
+            "height": 1090
+          },
+          "meshes": 88,
+          "materials": 55,
+          "calls": 82,
+          "triangles": 129460,
+          "gpu": {
+            "vendor": "Google Inc. (Intel)",
+            "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          },
+          "gpuTimingAvailable": true,
+          "secureContext": true,
+          "rotationProfile": "responsive",
+          "picking": {
+            "trees": 52,
+            "buildMs": 146.79999999701977,
+            "bytes": 1111432,
+            "includingGeometryBytes": 11907276
+          },
+          "shadowEnabled": true,
+          "shadowPolicy": "scene-motion",
+          "optimizedCpu": true,
+          "ablation": null
+        }
+      ]
+    },
+    {
+      "configuration": "final-codex-dpr2",
+      "scenario": "drag",
+      "trials": 5,
+      "fps": 60.00197374913649,
+      "p50Ms": 16.69999999999709,
+      "p95Ms": 16.700000000004366,
+      "p99Ms": 16.80000000000291,
+      "onePercentLowFps": 59.523809523799216,
+      "long33Percent": 0,
+      "long50Percent": 0,
+      "inputToFrameP95Ms": 3.1000000089406967,
+      "trackingP95Radians": 0.05009466683923858,
+      "releaseRadians": 0,
+      "stopMs": null,
+      "timeTo90Ms": null,
+      "reverseP95Ms": null,
+      "cpuOcclusionMeanMs": 0.0026402640165668905,
+      "cpuOcclusionP95Ms": 0,
+      "cpuFrameMeanMs": 1.734539474164577,
+      "cpuRenderP95Ms": 2.6000000089406967,
+      "gpuP50Ms": 6.880832,
+      "gpuP95Ms": 11.438854,
+      "cpuMatrixMeanMs": 0,
+      "cpuRotationMeanMs": 0.0033003299346458007,
+      "cpuSnowMeanMs": 0.018092105459225804,
+      "cpuHitMeanMs": 0,
+      "calls": null,
+      "triangles": null,
+      "allTrialFps": [
+        60.00157381177215,
+        49.743540114197195,
+        60.00197374913649,
+        60.002376331735874,
+        60.00197374913649
+      ],
+      "allTrialP95Ms": [
+        16.700000000000728,
+        33.39999999999782,
+        16.700000000004366,
+        16.799999999995634,
+        16.700000000004366
+      ],
+      "occlusionWorkDuringDrag": 0,
+      "environment": [
+        {
+          "mobile": false,
+          "webgpuAdapter": {
+            "vendor": "intel",
+            "architecture": "gen-12lp",
+            "device": "",
+            "description": ""
+          },
+          "backend": "webgl",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+          "deviceDpr": 2,
+          "actualDpr": 1.7498268458235213,
+          "canvasCss": {
+            "width": 902.375,
+            "height": 623
+          },
+          "drawingBuffer": {
+            "width": 1579,
+            "height": 1090
+          },
+          "meshes": 88,
+          "materials": 55,
+          "calls": 82,
+          "triangles": 129460,
+          "gpu": {
+            "vendor": "Google Inc. (Intel)",
+            "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          },
+          "gpuTimingAvailable": true,
+          "secureContext": true,
+          "rotationProfile": "responsive",
+          "picking": {
+            "trees": 52,
+            "buildMs": 146.79999999701977,
+            "bytes": 1111432,
+            "includingGeometryBytes": 11907276
+          },
+          "shadowEnabled": true,
+          "shadowPolicy": "scene-motion",
+          "optimizedCpu": true,
+          "ablation": null
+        }
+      ]
+    },
+    {
+      "configuration": "final-codex-dpr2",
+      "scenario": "touch",
+      "trials": 5,
+      "fps": 57.611035802567564,
+      "p50Ms": 16.69999999999891,
+      "p95Ms": 16.799999999999272,
+      "p99Ms": 33.39999999999782,
+      "onePercentLowFps": 22.471910112358326,
+      "long33Percent": 1.7361111111111112,
+      "long50Percent": 0.3389830508474576,
+      "inputToFrameP95Ms": 19.900000005960464,
+      "trackingP95Radians": 0.06666468528604796,
+      "releaseRadians": 0,
+      "stopMs": 8.399999997018313,
+      "timeTo90Ms": 8.399999997018313,
+      "reverseP95Ms": null,
+      "cpuOcclusionMeanMs": 0.022569444289224014,
+      "cpuOcclusionP95Ms": 0,
+      "cpuFrameMeanMs": 4.803472221828997,
+      "cpuRenderP95Ms": 11,
+      "gpuP50Ms": 7.66552,
+      "gpuP95Ms": 13.177499,
+      "cpuMatrixMeanMs": 0.0006779661117973974,
+      "cpuRotationMeanMs": 0.007291666542490323,
+      "cpuSnowMeanMs": 0.034602075815200806,
+      "cpuHitMeanMs": 0.0010169491929523016,
+      "calls": null,
+      "triangles": null,
+      "allTrialFps": [
+        55.57345360824742,
+        57.611035802567564,
+        57.411689657922,
+        57.80115602312045,
+        59.00118002360045
+      ],
+      "allTrialP95Ms": [
+        16.80000000000109,
+        16.80000000000109,
+        16.799999999999272,
+        16.799999999999272,
+        16.799999999995634
+      ],
+      "occlusionWorkDuringDrag": 0,
+      "environment": [
+        {
+          "mobile": true,
+          "webgpuAdapter": {
+            "vendor": "intel",
+            "architecture": "gen-12lp",
+            "device": "",
+            "description": ""
+          },
+          "backend": "webgl",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+          "deviceDpr": 2,
+          "actualDpr": 1.5,
+          "canvasCss": {
+            "width": 390,
+            "height": 380
+          },
+          "drawingBuffer": {
+            "width": 585,
+            "height": 570
+          },
+          "meshes": 88,
+          "materials": 55,
+          "calls": 84,
+          "triangles": 129716,
+          "gpu": {
+            "vendor": "Google Inc. (Intel)",
+            "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          },
+          "gpuTimingAvailable": true,
+          "secureContext": true,
+          "rotationProfile": "responsive",
+          "picking": {
+            "trees": 52,
+            "buildMs": 45.19999998807907,
+            "bytes": 1111432,
+            "includingGeometryBytes": 11907276
+          },
+          "shadowEnabled": true,
+          "shadowPolicy": "scene-motion",
+          "optimizedCpu": true,
+          "ablation": null
+        }
+      ]
+    },
+    {
+      "configuration": "antigravity-dpr2",
+      "scenario": "drag",
+      "trials": 5,
+      "fps": 35.69292508344425,
+      "p50Ms": 16.700000000004366,
+      "p95Ms": 50,
+      "p99Ms": 50.099999999998545,
+      "onePercentLowFps": 14.992503748125978,
+      "long33Percent": 35.05747126436781,
+      "long50Percent": 2.2988505747126435,
+      "inputToFrameP95Ms": 28.900000005960464,
+      "trackingP95Radians": 0.13421378611202428,
+      "releaseRadians": 0,
+      "stopMs": null,
+      "timeTo90Ms": 5.0999999940395355,
+      "reverseP95Ms": null,
+      "cpuOcclusionMeanMs": 2.010919540777974,
+      "cpuOcclusionP95Ms": 5.5999999940395355,
+      "cpuFrameMeanMs": 10.643678161519013,
+      "cpuRenderP95Ms": 19.200000002980232,
+      "gpuP50Ms": 9.081614,
+      "gpuP95Ms": 12.018854,
+      "cpuMatrixMeanMs": 0.361081081387159,
+      "cpuRotationMeanMs": 0.0023166022360554994,
+      "cpuSnowMeanMs": 0.12643678237994513,
+      "cpuHitMeanMs": 0.0022988505233293294,
+      "calls": null,
+      "triangles": null,
+      "allTrialFps": [
+        32.83558752247674,
+        50.95416092858548,
+        41.510102103047366,
+        35.69292508344425,
+        34.11965409729986
+      ],
+      "allTrialP95Ms": [
+        50,
+        33.39999999999782,
+        33.400000000001455,
+        50,
+        50
+      ],
+      "occlusionWorkDuringDrag": 953,
+      "environment": [
+        {
+          "mobile": false,
+          "webgpuAdapter": {
+            "vendor": "intel",
+            "architecture": "gen-12lp",
+            "device": "",
+            "description": ""
+          },
+          "backend": "webgl",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+          "deviceDpr": 2,
+          "actualDpr": 2,
+          "canvasCss": {
+            "width": 656,
+            "height": 702
+          },
+          "drawingBuffer": {
+            "width": 1312,
+            "height": 1404
+          },
+          "meshes": 214,
+          "materials": 39,
+          "calls": 227,
+          "triangles": 34536,
+          "gpu": {
+            "vendor": "Google Inc. (Intel)",
+            "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          },
+          "gpuTimingAvailable": true,
+          "secureContext": true
+        }
+      ]
+    },
+    {
+      "configuration": "optimized-antigravity-profile",
+      "scenario": "drag",
+      "trials": 5,
+      "fps": 60.00197374913649,
+      "p50Ms": 16.69999999999709,
+      "p95Ms": 16.799999999995634,
+      "p99Ms": 16.80000000000291,
+      "onePercentLowFps": 59.523809523799216,
+      "long33Percent": 0,
+      "long50Percent": 0,
+      "inputToFrameP95Ms": 3.7999999970197678,
+      "trackingP95Radians": 0.13379551374299314,
+      "releaseRadians": 0,
+      "stopMs": null,
+      "timeTo90Ms": null,
+      "reverseP95Ms": null,
+      "cpuOcclusionMeanMs": 0.001973684190919525,
+      "cpuOcclusionP95Ms": 0,
+      "cpuFrameMeanMs": 2.2312500002352813,
+      "cpuRenderP95Ms": 3.2000000029802322,
+      "gpuP50Ms": 9.958802,
+      "gpuP95Ms": 12.874791,
+      "cpuMatrixMeanMs": 0.07828947377244108,
+      "cpuRotationMeanMs": 0.0042763156816363335,
+      "cpuSnowMeanMs": 0.0253289474762584,
+      "cpuHitMeanMs": 0,
+      "calls": 154,
+      "triangles": 251304,
+      "allTrialFps": [
+        60.003158060950575,
+        60.00197374913649,
+        60.00197374913649,
+        60.0027542247841,
+        60.00197374913649
+      ],
+      "allTrialP95Ms": [
+        16.799999999999272,
+        16.700000000000728,
+        16.799999999995634,
+        16.799999999995634,
+        16.80000000000291
+      ],
+      "occlusionWorkDuringDrag": 0,
+      "environment": [
+        {
+          "mobile": false,
+          "webgpuAdapter": {
+            "vendor": "intel",
+            "architecture": "gen-12lp",
+            "device": "",
+            "description": ""
+          },
+          "backend": "webgl",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+          "deviceDpr": 1,
+          "actualDpr": 0.999584429976451,
+          "canvasCss": {
+            "width": 902.375,
+            "height": 623
+          },
+          "drawingBuffer": {
+            "width": 902,
+            "height": 623
+          },
+          "meshes": 88,
+          "materials": 55,
+          "calls": 82,
+          "triangles": 129460,
+          "gpu": {
+            "vendor": "Google Inc. (Intel)",
+            "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          },
+          "gpuTimingAvailable": true,
+          "secureContext": true,
+          "rotationProfile": "antigravity",
+          "picking": {
+            "trees": 52,
+            "buildMs": 79,
+            "bytes": 1111432,
+            "includingGeometryBytes": 11907276
+          },
+          "shadowEnabled": true,
+          "shadowPolicy": "scene-motion",
+          "optimizedCpu": true,
+          "ablation": null
+        }
+      ]
+    },
+    {
+      "configuration": "optimized-antigravity-profile",
+      "scenario": "swipe",
+      "trials": 5,
+      "fps": 60.002400096003825,
+      "p50Ms": 16.69999999999709,
+      "p95Ms": 16.79999999998836,
+      "p99Ms": 16.80000000000291,
+      "onePercentLowFps": 59.523809523799216,
+      "long33Percent": 0,
+      "long50Percent": 0,
+      "inputToFrameP95Ms": 13.800000011920929,
+      "trackingP95Radians": 0.6510034021300919,
+      "releaseRadians": -1.701003402130092,
+      "stopMs": 677.6999999880791,
+      "timeTo90Ms": 211.09999998808053,
+      "reverseP95Ms": null,
+      "cpuOcclusionMeanMs": 0.004013377886552077,
+      "cpuOcclusionP95Ms": 0,
+      "cpuFrameMeanMs": 1.8230769229074784,
+      "cpuRenderP95Ms": 2.7999999970197678,
+      "gpuP50Ms": 7.914635,
+      "gpuP95Ms": 12.472083,
+      "cpuMatrixMeanMs": 0.018060200688830984,
+      "cpuRotationMeanMs": 0.0030100335145873767,
+      "cpuSnowMeanMs": 0.03143812691088903,
+      "cpuHitMeanMs": 0.00033444814060045326,
+      "calls": 82,
+      "triangles": 129460,
+      "allTrialFps": [
+        60.002400096003825,
+        60.00280949609678,
+        60.00120002400046,
+        60.00280949609683,
+        60.00160539412428
+      ],
+      "allTrialP95Ms": [
+        16.700000000000728,
+        16.700000000004366,
+        16.799999999995634,
+        16.79999999998836,
+        16.79999999998836
+      ],
+      "occlusionWorkDuringDrag": 0,
+      "environment": [
+        {
+          "mobile": false,
+          "webgpuAdapter": {
+            "vendor": "intel",
+            "architecture": "gen-12lp",
+            "device": "",
+            "description": ""
+          },
+          "backend": "webgl",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+          "deviceDpr": 1,
+          "actualDpr": 0.999584429976451,
+          "canvasCss": {
+            "width": 902.375,
+            "height": 623
+          },
+          "drawingBuffer": {
+            "width": 902,
+            "height": 623
+          },
+          "meshes": 88,
+          "materials": 55,
+          "calls": 82,
+          "triangles": 129460,
+          "gpu": {
+            "vendor": "Google Inc. (Intel)",
+            "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          },
+          "gpuTimingAvailable": true,
+          "secureContext": true,
+          "rotationProfile": "antigravity",
+          "picking": {
+            "trees": 52,
+            "buildMs": 79,
+            "bytes": 1111432,
+            "includingGeometryBytes": 11907276
+          },
+          "shadowEnabled": true,
+          "shadowPolicy": "scene-motion",
+          "optimizedCpu": true,
+          "ablation": null
+        }
+      ]
+    },
+    {
+      "configuration": "optimized-antigravity-profile",
+      "scenario": "reverse",
+      "trials": 5,
+      "fps": 60.00280949609683,
+      "p50Ms": 16.69999999999709,
+      "p95Ms": 16.70000000001164,
+      "p99Ms": 16.80000000000291,
+      "onePercentLowFps": 59.523809523799216,
+      "long33Percent": 0,
+      "long50Percent": 0,
+      "inputToFrameP95Ms": 3.7000000029802322,
+      "trackingP95Radians": 0.2687484987737605,
+      "releaseRadians": -0.5328158405819265,
+      "stopMs": 574.8999999910593,
+      "timeTo90Ms": 210.99999999403371,
+      "reverseP95Ms": 81.69999999106221,
+      "cpuOcclusionMeanMs": 0.009666666835546494,
+      "cpuOcclusionP95Ms": 0,
+      "cpuFrameMeanMs": 2.1859999997913837,
+      "cpuRenderP95Ms": 3.2999999970197678,
+      "gpuP50Ms": 10.052708,
+      "gpuP95Ms": 12.602968,
+      "cpuMatrixMeanMs": 0.07658862878247646,
+      "cpuRotationMeanMs": 0.002675585224476945,
+      "cpuSnowMeanMs": 0.026333333253860475,
+      "cpuHitMeanMs": 0.000668896331037566,
+      "calls": 154,
+      "triangles": 251304,
+      "allTrialFps": [
+        60.00280949609683,
+        60.00280949609683,
+        60.003600216013,
+        60.002400096003804,
+        60.00280949609691
+      ],
+      "allTrialP95Ms": [
+        16.799999999999272,
+        16.700000000004366,
+        16.700000000004366,
+        16.70000000001164,
+        16.70000000001164
+      ],
+      "occlusionWorkDuringDrag": 0,
+      "environment": [
+        {
+          "mobile": false,
+          "webgpuAdapter": {
+            "vendor": "intel",
+            "architecture": "gen-12lp",
+            "device": "",
+            "description": ""
+          },
+          "backend": "webgl",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+          "deviceDpr": 1,
+          "actualDpr": 0.999584429976451,
+          "canvasCss": {
+            "width": 902.375,
+            "height": 623
+          },
+          "drawingBuffer": {
+            "width": 902,
+            "height": 623
+          },
+          "meshes": 88,
+          "materials": 55,
+          "calls": 82,
+          "triangles": 129460,
+          "gpu": {
+            "vendor": "Google Inc. (Intel)",
+            "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          },
+          "gpuTimingAvailable": true,
+          "secureContext": true,
+          "rotationProfile": "antigravity",
+          "picking": {
+            "trees": 52,
+            "buildMs": 79,
+            "bytes": 1111432,
+            "includingGeometryBytes": 11907276
+          },
+          "shadowEnabled": true,
+          "shadowPolicy": "scene-motion",
+          "optimizedCpu": true,
+          "ablation": null
+        }
+      ]
+    },
+    {
+      "configuration": "final-cpu-detail",
+      "scenario": "drag",
+      "trials": 5,
+      "fps": 60.00197374913649,
+      "p50Ms": 16.69999999999709,
+      "p95Ms": 16.799999999995634,
+      "p99Ms": 16.80000000000291,
+      "onePercentLowFps": 59.523809523799216,
+      "long33Percent": 0,
+      "long50Percent": 0,
+      "inputToFrameP95Ms": 3.800000011920929,
+      "trackingP95Radians": 0.04567076355072075,
+      "releaseRadians": 0,
+      "stopMs": null,
+      "timeTo90Ms": null,
+      "reverseP95Ms": null,
+      "cpuOcclusionMeanMs": 0.001967213095211592,
+      "cpuOcclusionP95Ms": 0,
+      "cpuFrameMeanMs": 2.3973597362391628,
+      "cpuRenderP95Ms": 3.2000000029802322,
+      "gpuP50Ms": 10.036458,
+      "gpuP95Ms": 12.777708,
+      "cpuMatrixMeanMs": 0.07821782125104772,
+      "cpuRotationMeanMs": 0.0032786886223026964,
+      "cpuSnowMeanMs": 0.026885245715985533,
+      "cpuHitMeanMs": 0,
+      "calls": 154,
+      "triangles": 251304,
+      "allTrialFps": [
+        60.00118814233945,
+        60.00237633173592,
+        60.00157381177215,
+        60.00197374913649,
+        60.00197374913649
+      ],
+      "allTrialP95Ms": [
+        16.700000000000728,
+        16.799999999999272,
+        16.799999999995634,
+        16.799999999995634,
+        16.799999999995634
+      ],
+      "occlusionWorkDuringDrag": 0,
+      "environment": [
+        {
+          "mobile": false,
+          "webgpuAdapter": {
+            "vendor": "intel",
+            "architecture": "gen-12lp",
+            "device": "",
+            "description": ""
+          },
+          "backend": "webgl",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+          "deviceDpr": 1,
+          "actualDpr": 0.999584429976451,
+          "canvasCss": {
+            "width": 902.375,
+            "height": 623
+          },
+          "drawingBuffer": {
+            "width": 902,
+            "height": 623
+          },
+          "meshes": 88,
+          "materials": 55,
+          "calls": 82,
+          "triangles": 129460,
+          "gpu": {
+            "vendor": "Google Inc. (Intel)",
+            "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          },
+          "gpuTimingAvailable": true,
+          "secureContext": true,
+          "rotationProfile": "responsive",
+          "picking": {
+            "trees": 52,
+            "buildMs": 58.6000000089407,
+            "bytes": 1111432,
+            "includingGeometryBytes": 11907276
+          },
+          "shadowEnabled": true,
+          "shadowPolicy": "scene-motion",
+          "optimizedCpu": true,
+          "ablation": null
+        }
+      ]
+    },
+    {
+      "configuration": "final-cpu-detail",
+      "scenario": "hover",
+      "trials": 5,
+      "fps": 60.002400096003804,
+      "p50Ms": 16.69999999999709,
+      "p95Ms": 16.700000000004366,
+      "p99Ms": 16.80000000000291,
+      "onePercentLowFps": 59.523809523799216,
+      "long33Percent": 0,
+      "long50Percent": 0,
+      "inputToFrameP95Ms": null,
+      "trackingP95Radians": null,
+      "releaseRadians": 0,
+      "stopMs": 10.800000011920929,
+      "timeTo90Ms": 10.800000011920929,
+      "reverseP95Ms": null,
+      "cpuOcclusionMeanMs": 0.0026666666567325592,
+      "cpuOcclusionP95Ms": 0,
+      "cpuFrameMeanMs": 1.8294314377782337,
+      "cpuRenderP95Ms": 2.7000000029802322,
+      "gpuP50Ms": 6.928125,
+      "gpuP95Ms": 10.098645,
+      "cpuMatrixMeanMs": 0,
+      "cpuRotationMeanMs": 0.00535117039911723,
+      "cpuSnowMeanMs": 0.028333333134651185,
+      "cpuHitMeanMs": 0.06722408014795055,
+      "calls": 82,
+      "triangles": 129460,
+      "allTrialFps": [
+        59.403564213852825,
+        60.00160539412425,
+        60.002400096003804,
+        60.00240009600389,
+        60.00280949609683
+      ],
+      "allTrialP95Ms": [
+        16.799999999999272,
+        16.700000000000728,
+        16.799999999995634,
+        16.700000000004366,
+        16.700000000004366
+      ],
+      "occlusionWorkDuringDrag": 0,
+      "environment": [
+        {
+          "mobile": false,
+          "webgpuAdapter": {
+            "vendor": "intel",
+            "architecture": "gen-12lp",
+            "device": "",
+            "description": ""
+          },
+          "backend": "webgl",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+          "deviceDpr": 1,
+          "actualDpr": 0.999584429976451,
+          "canvasCss": {
+            "width": 902.375,
+            "height": 623
+          },
+          "drawingBuffer": {
+            "width": 902,
+            "height": 623
+          },
+          "meshes": 88,
+          "materials": 55,
+          "calls": 82,
+          "triangles": 129460,
+          "gpu": {
+            "vendor": "Google Inc. (Intel)",
+            "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          },
+          "gpuTimingAvailable": true,
+          "secureContext": true,
+          "rotationProfile": "responsive",
+          "picking": {
+            "trees": 52,
+            "buildMs": 58.6000000089407,
+            "bytes": 1111432,
+            "includingGeometryBytes": 11907276
+          },
+          "shadowEnabled": true,
+          "shadowPolicy": "scene-motion",
+          "optimizedCpu": true,
+          "ablation": null
+        }
+      ]
+    },
+    {
+      "configuration": "baseline-cpu-detail",
+      "scenario": "drag",
+      "trials": 5,
+      "fps": 8.167075020417691,
+      "p50Ms": 133.29999999999563,
+      "p95Ms": 216.6999999999971,
+      "p99Ms": 266.70000000000437,
+      "onePercentLowFps": 3.3333333333333335,
+      "long33Percent": 78,
+      "long50Percent": 78,
+      "inputToFrameP95Ms": 189.59999999403954,
+      "trackingP95Radians": 0.26340112833682117,
+      "releaseRadians": -0.07894534377534779,
+      "stopMs": null,
+      "timeTo90Ms": null,
+      "reverseP95Ms": null,
+      "cpuOcclusionMeanMs": 115.3326530629883,
+      "cpuOcclusionP95Ms": 217.8999999910593,
+      "cpuFrameMeanMs": 117.33877550947423,
+      "cpuRenderP95Ms": 2.3999999910593033,
+      "gpuP50Ms": 7.739218,
+      "gpuP95Ms": 10.640052,
+      "cpuMatrixMeanMs": 0.1234042539875558,
+      "cpuRotationMeanMs": 0.00208333320915699,
+      "cpuSnowMeanMs": 0.016666666382835024,
+      "cpuHitMeanMs": 0.4399999997019768,
+      "calls": 154,
+      "triangles": 251304,
+      "allTrialFps": [
+        15.000803614479343,
+        8.264736024331379,
+        8.167075020417691,
+        7.768723449974378,
+        8.022596981497887
+      ],
+      "allTrialP95Ms": [
+        116.60000000000036,
+        216.6999999999971,
+        233.39999999999418,
+        216.6999999999971,
+        200
+      ],
+      "occlusionWorkDuringDrag": 195,
+      "environment": [
+        {
+          "mobile": false,
+          "webgpuAdapter": {
+            "vendor": "intel",
+            "architecture": "gen-12lp",
+            "device": "",
+            "description": ""
+          },
+          "backend": "webgl",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+          "deviceDpr": 1,
+          "actualDpr": 0.999584429976451,
+          "canvasCss": {
+            "width": 902.375,
+            "height": 623
+          },
+          "drawingBuffer": {
+            "width": 902,
+            "height": 623
+          },
+          "meshes": 88,
+          "materials": 55,
+          "calls": 82,
+          "triangles": 129460,
+          "gpu": {
+            "vendor": "Google Inc. (Intel)",
+            "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          },
+          "gpuTimingAvailable": true,
+          "secureContext": true
+        }
+      ]
+    },
+    {
+      "configuration": "baseline-cpu-detail",
+      "scenario": "hover",
+      "trials": 5,
+      "fps": 6.823061949388927,
+      "p50Ms": 133.39999999999418,
+      "p95Ms": 266.5,
+      "p99Ms": 333.3999999999978,
+      "onePercentLowFps": 2.608922515001334,
+      "long33Percent": 89.65517241379311,
+      "long50Percent": 89.65517241379311,
+      "inputToFrameP95Ms": null,
+      "trackingP95Radians": null,
+      "releaseRadians": 0,
+      "stopMs": null,
+      "timeTo90Ms": null,
+      "reverseP95Ms": null,
+      "cpuOcclusionMeanMs": 133.34117647041293,
+      "cpuOcclusionP95Ms": 248.5,
+      "cpuFrameMeanMs": 131.44117647014997,
+      "cpuRenderP95Ms": 2.2000000029802322,
+      "gpuP50Ms": 5.771979,
+      "gpuP95Ms": 5.986718,
+      "cpuMatrixMeanMs": 0.12647058770937078,
+      "cpuRotationMeanMs": 0.0034482761703688524,
+      "cpuSnowMeanMs": 0.02121212130243128,
+      "cpuHitMeanMs": 13.585294118260636,
+      "calls": 82,
+      "triangles": 129460,
+      "allTrialFps": [
+        6.9627900309229815,
+        6.757863695937084,
+        6.823061949388927,
+        5.839239690721648,
+        6.892217875169763
+      ],
+      "allTrialP95Ms": [
+        233.29999999999927,
+        266.5,
+        233.40000000000146,
+        300,
+        266.6999999999971
+      ],
+      "occlusionWorkDuringDrag": 0,
+      "environment": [
+        {
+          "mobile": false,
+          "webgpuAdapter": {
+            "vendor": "intel",
+            "architecture": "gen-12lp",
+            "device": "",
+            "description": ""
+          },
+          "backend": "webgl",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+          "deviceDpr": 1,
+          "actualDpr": 0.999584429976451,
+          "canvasCss": {
+            "width": 902.375,
+            "height": 623
+          },
+          "drawingBuffer": {
+            "width": 902,
+            "height": 623
+          },
+          "meshes": 88,
+          "materials": 55,
+          "calls": 82,
+          "triangles": 129460,
+          "gpu": {
+            "vendor": "Google Inc. (Intel)",
+            "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          },
+          "gpuTimingAvailable": true,
+          "secureContext": true
+        }
+      ]
+    }
+  ]
+}

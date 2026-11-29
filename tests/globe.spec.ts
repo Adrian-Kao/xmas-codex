@@ -2,6 +2,8 @@ import { test, expect, type Page } from '@playwright/test';
 import { mkdirSync, writeFileSync } from 'node:fs';
 
 const ids = ['heaven-hell', 'zhuyin', 'emoji', 'keyword', 'secret-santa', 'anonymous-wishlist', 'draw-wishlist'];
+const artifactRoot = 'artifacts/rotation-optimization/regression';
+mkdirSync(artifactRoot, { recursive: true });
 async function ready(page: Page) {
   await page.goto('/');
   await expect(page.locator('.globe-render')).toHaveAttribute('data-status', 'ready');
@@ -34,13 +36,14 @@ test('actual scene and four-angle evidence', async ({ page }) => {
   expect(initial.framing.top).toBeGreaterThanOrEqual(0); expect(initial.framing.bottom).toBeLessThan(initial.bounds.height);
   mkdirSync('artifacts', { recursive: true });
   const angles = [];
+  const sensitivity = initial.rotation.radiansPerPixel;
   for (const angle of [0, 90, 180, 270]) {
-    if (angle) await drag(page, -Math.PI / 2 / 0.008);
+    if (angle) await drag(page, -Math.PI / 2 / sensitivity);
     const state = await diagnostics(page); angles.push({ angle, yaw: state.yaw, visible: state.visibleModes, objects: state.objects });
-    await page.screenshot({ path: `artifacts/angle-${angle}.png`, fullPage: true });
+    await page.screenshot({ path: `${artifactRoot}/angle-${angle}.png`, fullPage: true });
   }
   expect(new Set(angles.map(a => a.visible.join(','))).size).toBe(4);
-  writeFileSync('artifacts/angles.json', JSON.stringify(angles, null, 2));
+  writeFileSync(`${artifactRoot}/angles.json`, JSON.stringify(angles, null, 2));
   expect(errors).toEqual([]);
 });
 
@@ -128,12 +131,12 @@ for (const size of [{ width: 1920, height: 1080 }, { width: 390, height: 844 }, 
     const framing = await diagnostics(page);
     expect(framing.framing.left).toBeGreaterThanOrEqual(0); expect(framing.framing.right).toBeLessThan(framing.bounds.width);
     expect(framing.framing.top).toBeGreaterThanOrEqual(0); expect(framing.framing.bottom).toBeLessThan(framing.bounds.height);
-    await page.screenshot({ path: `artifacts/viewport-${size.width}.png`, fullPage: true });
+    await page.screenshot({ path: `${artifactRoot}/viewport-${size.width}.png`, fullPage: true });
     await front(page, 'draw-wishlist');
     const state = await diagnostics(page); const object = state.objects.find(o => o.id === 'draw-wishlist')!; const bounds = (await page.locator('canvas').boundingBox())!;
     await page.mouse.click(bounds.x + object.screen.x, bounds.y + object.screen.y);
     await expect(page.locator('.mode-panel')).toHaveAttribute('data-mode-id', 'draw-wishlist');
-    await page.screenshot({ path: `artifacts/panel-${size.width}.png`, fullPage: true });
+    await page.screenshot({ path: `${artifactRoot}/panel-${size.width}.png`, fullPage: true });
   });
 }
 
@@ -144,7 +147,7 @@ test('measure actual browser frame cadence', async ({ page }) => {
   const glInfo = await page.locator('canvas').evaluate(c => { const gl = (c as HTMLCanvasElement).getContext('webgl2')!; const ext = gl.getExtension('WEBGL_debug_renderer_info'); return { vendor: ext ? gl.getParameter(ext.UNMASKED_VENDOR_WEBGL) : '', gpu: ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : '' }; });
   const averageMs = samples.reduce((a, b) => a + b, 0) / samples.length;
   const report = { browser: await page.evaluate(() => navigator.userAgent), viewport: page.viewportSize(), ...glInfo, hardwareRequested: !!process.env.SNOW_GLOBE_HARDWARE_GPU, drawCalls: state.drawCalls, triangles: state.triangles, samples: samples.length, averageMs, averageFps: 1000 / averageMs, p95Ms: sorted[Math.floor(sorted.length * 0.95)], dpr: await page.evaluate(() => devicePixelRatio) };
-  writeFileSync('artifacts/performance.json', JSON.stringify(report, null, 2));
+  writeFileSync(`${artifactRoot}/performance.json`, JSON.stringify(report, null, 2));
   expect(samples.length).toBeGreaterThan(20);
 });
 

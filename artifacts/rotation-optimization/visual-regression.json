@@ -1,0 +1,58 @@
+{
+  "method": "Whole-page RGBA comparison at fixed yaw, reduced motion, settled shadows, matching viewport and DPR; threshold 12/channel, no masking",
+  "passed": true,
+  "comparisons": [
+    {
+      "angle": 0,
+      "beforePath": "artifacts/rotation-optimization/screenshots/baseline-codex-0.png",
+      "afterPath": "artifacts/rotation-optimization/screenshots/final-codex-0.png",
+      "width": 1440,
+      "height": 900,
+      "changedPixelsOver12": 0,
+      "changedPercent": 0,
+      "rms": 0,
+      "maxDelta": 0,
+      "beforeSha256": "d5dffcb0741bd964af5171cf1c2eca2f032e60663202d0354d568e522d2cc67f",
+      "afterSha256": "d5dffcb0741bd964af5171cf1c2eca2f032e60663202d0354d568e522d2cc67f"
+    },
+    {
+      "angle": 90,
+      "beforePath": "artifacts/rotation-optimization/screenshots/baseline-codex-90.png",
+      "afterPath": "artifacts/rotation-optimization/screenshots/final-codex-90.png",
+      "width": 1440,
+      "height": 900,
+      "changedPixelsOver12": 0,
+      "changedPercent": 0,
+      "rms": 0,
+      "maxDelta": 0,
+      "beforeSha256": "26d85910f244ef44ca55905cf6c77997ef8fb3ef24c654218ac1757c9f40ea62",
+      "afterSha256": "26d85910f244ef44ca55905cf6c77997ef8fb3ef24c654218ac1757c9f40ea62"
+    },
+    {
+      "angle": 180,
+      "beforePath": "artifacts/rotation-optimization/screenshots/baseline-codex-180.png",
+      "afterPath": "artifacts/rotation-optimization/screenshots/final-codex-180.png",
+      "width": 1440,
+      "height": 900,
+      "changedPixelsOver12": 0,
+      "changedPercent": 0,
+      "rms": 0,
+      "maxDelta": 0,
+      "beforeSha256": "f35eca9b027282cb9db25c1d61ac4b68e1d809e78501eb6eb5b4ae63fc1c5791",
+      "afterSha256": "f35eca9b027282cb9db25c1d61ac4b68e1d809e78501eb6eb5b4ae63fc1c5791"
+    },
+    {
+      "angle": 270,
+      "beforePath": "artifacts/rotation-optimization/screenshots/baseline-codex-270.png",
+      "afterPath": "artifacts/rotation-optimization/screenshots/final-codex-270.png",
+      "width": 1440,
+      "height": 900,
+      "changedPixelsOver12": 0,
+      "changedPercent": 0,
+      "rms": 0,
+      "maxDelta": 0,
+      "beforeSha256": "e71cc1d35a502ef0546d071db1f1a92a660b644231c75e4ecd9b372894cb3bf5",
+      "afterSha256": "e71cc1d35a502ef0546d071db1f1a92a660b644231c75e4ecd9b372894cb3bf5"
+    }
+  ]
+}

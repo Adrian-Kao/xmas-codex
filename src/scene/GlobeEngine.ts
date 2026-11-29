@@ -2,6 +2,9 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { gameModes, STEP, normalizeYaw, type GameModeId } from '../data/gameModes';
 import { createGlobeScene } from './models';
+import { RotationController } from './interaction/RotationController';
+import { getRotationProfile } from './interaction/rotationConfig';
+import { ScenePicker } from './interaction/ScenePicker';
 
 export interface ProjectedLabel { id: GameModeId; x: number; y: number }
 export interface EngineCallbacks {
@@ -14,15 +17,20 @@ export class GlobeEngine {
   private renderer: THREE.WebGLRenderer;
   private scene = new THREE.Scene();
   private camera = new THREE.PerspectiveCamera(31, 1, 0.1, 80);
-  private world: ReturnType<typeof createGlobeScene>;
-  private raycaster = new THREE.Raycaster();
+  private world!: ReturnType<typeof createGlobeScene>;
+  private picker!: ScenePicker;
+  private rotation = new RotationController(getRotationProfile(location.search));
+  private optimized = new URLSearchParams(location.search).get('cpu') !== 'legacy';
   private resizeObserver: ResizeObserver;
   private reducedQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   private reduced = this.reducedQuery.matches;
-  private yaw = 0;
-  private targetYaw = 0;
-  private velocity = 0;
-  private pointer: { id: number; x: number; y: number; lastX: number; time: number; dragging: boolean } | null = null;
+  private get yaw() { return this.rotation.yaw; }
+  private set yaw(value: number) { this.rotation.yaw = value; }
+  private get targetYaw() { return this.rotation.targetYaw; }
+  private set targetYaw(value: number) { this.rotation.targetYaw = value; }
+  private get velocity() { return this.rotation.velocity; }
+  private set velocity(value: number) { this.rotation.velocity = value; }
+  private pointer: { id: number; x: number; y: number; lastX: number; startTime: number; time: number; dragging: boolean } | null = null;
   private hovered: GameModeId | null = null;
   private selected: GameModeId | null = null;
   private animation = 0;
@@ -30,14 +38,27 @@ export class GlobeEngine {
   private lastLabels = 0;
   private disposed = false;
   private failed = false;
-  private envTarget: THREE.WebGLRenderTarget;
+  private envTarget!: THREE.WebGLRenderTarget;
   private cleanups: (() => void)[] = [];
   private width = 1;
   private height = 1;
-  private frameTimes: number[] = [];
+  private frameTimes = new Float64Array(600);
+  private frameIndex = 0;
+  private frameCount = 0;
   private dirty = true;
+  private matrixYaw = NaN;
+  private canvasRect: Pick<DOMRect, 'left' | 'top' | 'width' | 'height'> = { left: 0, top: 0, width: 1, height: 1 };
+  private rectDirty = false;
+  private pendingHover = false;
+  private hoverX = 0;
+  private hoverY = 0;
+  private lastHover = 0;
+  private labelsSuppressed = false;
+  private labelAnchor = new THREE.Vector3();
+  private labelSlots = new Float64Array(14);
   private framing = { left: 0, right: 0, top: 0, bottom: 0 };
   private labelNodes = new Map<GameModeId, HTMLButtonElement>();
+  private labelTransforms = new Map<GameModeId, string>();
 
   constructor(private canvas: HTMLCanvasElement, private labelLayer: HTMLDivElement, private callbacks: EngineCallbacks) {
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
@@ -56,7 +77,13 @@ export class GlobeEngine {
       const fill = new THREE.DirectionalLight('#c9def5', 0.8); fill.position.set(7, 7, -4); this.scene.add(fill);
       const warm = new THREE.PointLight('#ffca79', 4, 8, 2); warm.position.set(0, 3, 2.2); this.scene.add(warm);
       this.world = createGlobeScene(); this.scene.add(this.world.root); this.world.flakes.visible = !this.reduced;
-    } catch (error) { this.renderer.dispose(); throw error; }
+      this.picker = new ScenePicker(this.world.pickables, this.optimized);
+      if (this.optimized) {
+        this.world.root.traverse(object => { object.updateMatrix(); object.matrixAutoUpdate = false; });
+        this.scene.matrixWorldAutoUpdate = false;
+      }
+      this.scene.updateMatrixWorld(true); this.matrixYaw = this.yaw;
+    } catch (error) { this.picker?.dispose(); this.world?.dispose(); this.envTarget?.dispose(); this.renderer.dispose(); throw error; }
     for (const mode of gameModes) {
       const button = document.createElement('button'); button.className = 'scene-label'; button.textContent = mode.title; button.dataset.mode = mode.id;
       button.setAttribute('aria-label', `探索${mode.title}`); button.hidden = true;
@@ -67,16 +94,19 @@ export class GlobeEngine {
     this.resizeObserver = new ResizeObserver(this.resize); this.resizeObserver.observe(canvas);
     this.listen(canvas, 'pointerdown', this.pointerDown); this.listen(canvas, 'pointermove', this.pointerMove); this.listen(canvas, 'pointerup', this.pointerUp);
     this.listen(canvas, 'pointercancel', this.pointerCancel); this.listen(canvas, 'lostpointercapture', this.pointerCancel);
-    this.listen(canvas, 'pointerleave', () => { if (!this.pointer) this.setHover(null); });
+    this.listen(canvas, 'pointerleave', () => { if (!this.pointer) { this.pendingHover = false; this.setHover(null); } });
     this.listen(canvas, 'keydown', this.keyDown); this.listen(canvas, 'webglcontextlost', this.contextLost);
     this.listen(document, 'visibilitychange', this.visibilityChange);
+    this.listen(window, 'blur', this.abortMotion);
+    this.listen(window, 'scroll', () => { this.rectDirty = true; });
     this.reducedQuery.addEventListener('change', this.motionChange);
     this.resize(); this.animation = requestAnimationFrame(this.frame); callbacks.onReady();
   }
   private listen(target: EventTarget, name: string, handler: EventListenerOrEventListenerObject) { target.addEventListener(name, handler); this.cleanups.push(() => target.removeEventListener(name, handler)); }
-  private motionChange = () => { this.reduced = this.reducedQuery.matches; this.velocity = 0; this.world.flakes.visible = !this.reduced; this.dirty = true; };
+  private motionChange = () => { this.abortMotion(); this.reduced = this.reducedQuery.matches; this.world.flakes.visible = !this.reduced; this.dirty = true; };
   private resize = () => {
-    const { width, height } = this.canvas.getBoundingClientRect(); if (!width || !height) return;
+    const rect = this.canvas.getBoundingClientRect(); const { width, height } = rect; if (!width || !height) return;
+    this.canvasRect = rect; this.rectDirty = false;
     this.width = width; this.height = height; this.renderer.setSize(width, height, false); this.camera.aspect = width / height;
     // Frame both vertical and horizontal extents, including the ribbon and the glass crown.
     const distance = Math.max(22.3, 12.2 / (2 * Math.tan(31 * Math.PI / 360)), 12.1 / (2 * Math.tan(31 * Math.PI / 360) * this.camera.aspect));
@@ -93,6 +123,7 @@ export class GlobeEngine {
   private contextLost = (event: Event) => { event.preventDefault(); this.fail('3D 畫面連線中斷，請重新載入雪景球，或使用玩法選單。'); };
   private visibilityChange = () => {
     cancelAnimationFrame(this.animation); this.lastTime = 0;
+    if (document.hidden) this.abortMotion();
     if (!document.hidden && !this.disposed && !this.failed) this.animation = requestAnimationFrame(this.frame);
   };
   private fail(message: string) { this.failed = true; cancelAnimationFrame(this.animation); this.pointer = null; this.velocity = 0; this.labelNodes.forEach(b => { b.hidden = true; }); this.callbacks.onError(message); }
@@ -100,59 +131,93 @@ export class GlobeEngine {
     if (this.disposed || this.failed || document.hidden) return;
     try {
       const dt = this.lastTime ? Math.min((time - this.lastTime) / 1000, 0.05) : 1 / 60;
-      if (this.lastTime && this.frameTimes.length < 600) this.frameTimes.push(time - this.lastTime);
+      if (this.lastTime) { this.frameTimes[this.frameIndex] = time - this.lastTime; this.frameIndex = (this.frameIndex + 1) % 600; this.frameCount = Math.min(600, this.frameCount + 1); }
       this.lastTime = time;
       const moving = Math.abs(this.targetYaw - this.yaw) > 0.00001;
-      if (!this.pointer && !this.reduced) { this.targetYaw += this.velocity * dt; this.velocity *= Math.exp(-7 * dt); }
-      this.yaw += (this.targetYaw - this.yaw) * (this.reduced ? 1 : 1 - Math.exp(-15 * dt));
-      this.world.village.rotation.y = this.yaw; this.scene.updateMatrixWorld(true);
+      const rotationStart = import.meta.env.MODE === 'benchmark' ? performance.now() : 0;
+      this.rotation.update(dt, this.reduced);
+      if (import.meta.env.MODE === 'benchmark') window.__GLOBE_BENCH__?.record('rotation', performance.now() - rotationStart);
+      this.syncWorldTransforms();
       if (moving) this.renderer.shadowMap.needsUpdate = true;
       if (!this.reduced) this.world.animateSnow(dt, time / 1000, this.velocity);
-      if (time - this.lastLabels > 70 && (moving || this.dirty || this.lastLabels === 0)) { this.updateLabels(); this.lastLabels = time; }
+      const suppressLabels = this.optimized && (!!this.pointer?.dragging || Math.abs(this.targetYaw - this.yaw) > .002 || Math.abs(this.velocity) > .02);
+      if (suppressLabels) this.hideLabels();
+      else {
+        if (this.labelsSuppressed) { this.labelsSuppressed = false; this.lastLabels = 0; }
+        if (time - this.lastLabels > 70 && (moving || this.dirty || this.lastLabels === 0)) { this.updateLabels(); this.lastLabels = time; }
+        if (this.optimized && this.pendingHover && time - this.lastHover >= 1000 / 30 && !this.pointer) {
+          this.pendingHover = false; this.lastHover = time; this.setHover(this.hit(this.hoverX, this.hoverY));
+        }
+      }
       if (!this.reduced || this.dirty || moving) this.renderer.render(this.scene, this.camera);
       this.dirty = false; this.animation = requestAnimationFrame(this.frame);
     } catch { this.fail('雪景球暫時無法繪製。你仍可從玩法選單探索，或重新嘗試。'); }
   };
-  private modeFromObject(object: THREE.Object3D): GameModeId | null { return object.userData.modeId ?? null; }
+  private syncWorldTransforms() {
+    if (!this.optimized) { this.world.village.rotation.y = this.yaw; this.scene.updateMatrixWorld(true); return; }
+    if (this.matrixYaw !== this.yaw) {
+      this.world.village.rotation.y = this.yaw;
+      this.world.village.updateMatrix(); this.world.village.updateMatrixWorld(true);
+      this.matrixYaw = this.yaw;
+    }
+  }
+  private hideLabels() {
+    if (this.labelsSuppressed) return;
+    this.labelsSuppressed = true;
+    this.labelNodes.forEach(node => { if (!node.hidden) node.hidden = true; });
+  }
   private hit(x: number, y: number) {
-    const rect = this.canvas.getBoundingClientRect();
-    this.raycaster.setFromCamera(new THREE.Vector2((x - rect.left) / rect.width * 2 - 1, -(y - rect.top) / rect.height * 2 + 1), this.camera);
-    const nearest = this.raycaster.intersectObjects(this.world.pickables, false)[0];
-    return nearest ? this.modeFromObject(nearest.object) : null;
+    if (this.optimized) this.syncWorldTransforms();
+    if (!this.optimized || this.rectDirty) { this.canvasRect = this.canvas.getBoundingClientRect(); this.rectDirty = false; }
+    return this.picker.hit(x, y, this.canvasRect, this.camera);
   }
   private setHover(id: GameModeId | null) {
+    const cursor = this.pointer?.dragging ? 'grabbing' : id ? 'pointer' : 'grab';
+    if (this.optimized && this.hovered === id && this.canvas.style.cursor === cursor) return;
     this.dirty = true;
-    this.hovered = id; this.canvas.style.cursor = this.pointer?.dragging ? 'grabbing' : id ? 'pointer' : 'grab';
+    this.hovered = id; this.canvas.style.cursor = cursor;
     this.world.rings.forEach((ring, mode) => { ring.visible = mode === id || mode === this.selected; });
   }
   private pointerDown = ((e: PointerEvent) => {
     if (!e.isPrimary || (e.pointerType === 'mouse' && e.button !== 0)) return;
-    this.velocity = 0; this.targetYaw = this.yaw; this.pointer = { id: e.pointerId, x: e.clientX, y: e.clientY, lastX: e.clientX, time: e.timeStamp, dragging: false };
+    this.rotation.grab(); this.pendingHover = false;
+    this.pointer = { id: e.pointerId, x: e.clientX, y: e.clientY, lastX: e.clientX, startTime: e.timeStamp, time: e.timeStamp, dragging: false };
     this.canvas.setPointerCapture(e.pointerId);
   }) as EventListener;
   private pointerMove = ((e: PointerEvent) => {
     const p = this.pointer;
-    if (!p || e.pointerId !== p.id) { if (e.pointerType === 'mouse') this.setHover(this.hit(e.clientX, e.clientY)); return; }
+    if (!p || e.pointerId !== p.id) {
+      if (e.pointerType === 'mouse') {
+        if (this.optimized) { this.hoverX = e.clientX; this.hoverY = e.clientY; this.pendingHover = true; }
+        else this.setHover(this.hit(e.clientX, e.clientY));
+      }
+      return;
+    }
     const dx = e.clientX - p.x; const dy = e.clientY - p.y;
+    let firstDrag = false;
     if (!p.dragging && Math.hypot(dx, dy) > 8) {
       if (e.pointerType === 'touch' && Math.abs(dy) > Math.abs(dx) * 1.2) { this.pointerCancel(); return; }
       p.dragging = true; this.callbacks.onExplore(); this.setHover(null);
+      firstDrag = true;
+      if (this.optimized) this.hideLabels();
     }
     if (p.dragging) {
-      const delta = (e.clientX - p.lastX) * 0.008; this.targetYaw += delta;
-      this.velocity = this.reduced ? 0 : THREE.MathUtils.clamp(delta / Math.max((e.timeStamp - p.time) / 1000, 0.016), -3, 3);
+      this.rotation.drag(firstDrag ? dx : e.clientX - p.lastX, (e.timeStamp - (firstDrag ? p.startTime : p.time)) / 1000, e.timeStamp, this.reduced);
     }
     p.lastX = e.clientX; p.time = e.timeStamp;
   }) as EventListener;
   private pointerUp = ((e: PointerEvent) => {
     const p = this.pointer; if (!p || e.pointerId !== p.id) return;
     const wasDrag = p.dragging; this.pointer = null;
+    this.rotation.release(e.timeStamp, wasDrag, this.reduced);
     if (this.canvas.hasPointerCapture(e.pointerId)) this.canvas.releasePointerCapture(e.pointerId);
-    if (e.timeStamp - p.time > 100) this.velocity = 0;
-    if (!wasDrag && Math.hypot(e.clientX - p.x, e.clientY - p.y) <= 8) { const id = this.hit(e.clientX, e.clientY); if (id) { this.velocity = 0; this.callbacks.onSelect(id); } }
-    this.setHover(e.pointerType === 'mouse' ? this.hit(e.clientX, e.clientY) : null);
+    if (!wasDrag && Math.hypot(e.clientX - p.x, e.clientY - p.y) <= 8) { const id = this.hit(e.clientX, e.clientY); if (id) { this.velocity = 0; this.callbacks.onSelect(id); } this.setHover(id); }
+    else if (this.optimized) { this.setHover(null); this.hoverX = e.clientX; this.hoverY = e.clientY; this.pendingHover = e.pointerType === 'mouse'; }
+    else this.setHover(e.pointerType === 'mouse' ? this.hit(e.clientX, e.clientY) : null);
+    this.dirty = true; this.lastLabels = 0;
   }) as EventListener;
-  private pointerCancel = () => { const p = this.pointer; if (!p) return; this.pointer = null; this.velocity = 0; if (this.canvas.hasPointerCapture(p.id)) this.canvas.releasePointerCapture(p.id); this.setHover(null); };
+  private pointerCancel = () => { const p = this.pointer; if (!p) return; this.pointer = null; this.rotation.cancel(); if (this.canvas.hasPointerCapture(p.id)) this.canvas.releasePointerCapture(p.id); this.pendingHover = false; this.setHover(null); this.dirty = true; this.lastLabels = 0; };
+  private abortMotion = () => { this.pointerCancel(); this.rotation.cancel(); this.pendingHover = false; this.setHover(null); this.dirty = true; this.lastLabels = 0; };
   private keyDown = ((e: KeyboardEvent) => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); this.step(e.key === 'ArrowRight' ? 1 : -1); } }) as EventListener;
   step(direction: number) { this.velocity = 0; this.targetYaw -= direction * STEP; this.callbacks.onExplore(); this.dirty = true; }
   focusMode(id: GameModeId) {
@@ -160,42 +225,37 @@ export class GlobeEngine {
     const desired = -mode.angle; const diff = Math.atan2(Math.sin(desired - this.targetYaw), Math.cos(desired - this.targetYaw));
     this.targetYaw += diff; this.velocity = 0; this.selected = id; this.setHover(null);
   }
-  select(id: GameModeId | null) { this.selected = id; this.setHover(this.hovered); this.velocity = 0; }
+  select(id: GameModeId | null) { if (this.selected !== id) { this.selected = id; this.world.rings.forEach((ring, mode) => { ring.visible = mode === this.hovered || mode === id; }); this.dirty = true; } this.velocity = 0; }
   private visible(id: GameModeId) {
-    const station = this.world.stations.get(id)!;
-    const center = station.getWorldPosition(new THREE.Vector3());
-    if (center.z < 0.35) return false;
-    let hits = 0;
-    for (const [x, y] of [[0, 0.65], [-0.3, 0.85], [0.3, 0.85], [0, 1.3]]) {
-      const world = station.localToWorld(new THREE.Vector3(x, y, 0.2));
-      this.raycaster.set(this.camera.position, world.clone().sub(this.camera.position).normalize());
-      const nearest = this.raycaster.intersectObjects(this.world.pickables, false)[0];
-      if (nearest && this.modeFromObject(nearest.object) === id) hits++;
-    }
-    return hits >= 1;
+    if (this.optimized) this.syncWorldTransforms();
+    return this.picker.visible(id, this.world.stations.get(id)!, this.camera);
   }
   private updateLabels() {
-    const occupied: { x: number; y: number }[] = [];
+    if (this.optimized && this.pointer?.dragging) { this.hideLabels(); return; }
+    let occupied = 0;
     for (const mode of gameModes) {
       const node = this.labelNodes.get(mode.id)!; let shown = this.visible(mode.id) && !this.pointer?.dragging;
       const station = this.world.stations.get(mode.id)!;
-      const anchor = station.localToWorld(new THREE.Vector3(0, -0.08, 0.7)).project(this.camera);
+      const anchor = this.labelAnchor.set(0, -0.08, 0.7).applyMatrix4(station.matrixWorld).project(this.camera);
       const x = (anchor.x + 1) * this.width / 2; const y = (1 - anchor.y) * this.height / 2 + 12;
-      if (anchor.z > 1 || x < 45 || x > this.width - 45 || y > this.height - 30 || occupied.some(p => Math.abs(p.x - x) < 100 && Math.abs(p.y - y) < 33)) shown = false;
-      node.hidden = !shown;
-      if (shown) { node.style.transform = `translate(${x}px, ${y}px) translate(-50%, 0)`; occupied.push({ x, y }); }
+      if (anchor.z > 1 || x < 45 || x > this.width - 45 || y > this.height - 30) shown = false;
+      for (let i = 0; i < occupied; i++) if (Math.abs(this.labelSlots[i * 2] - x) < 100 && Math.abs(this.labelSlots[i * 2 + 1] - y) < 33) shown = false;
+      if (node.hidden === shown) node.hidden = !shown;
+      if (shown) { const transform = `translate(${x}px, ${y}px) translate(-50%, 0)`; if (this.labelTransforms.get(mode.id) !== transform) { node.style.transform = transform; this.labelTransforms.set(mode.id, transform); } this.labelSlots[occupied * 2] = x; this.labelSlots[occupied * 2 + 1] = y; occupied++; }
     }
   }
   // Read-only diagnostics are used by acceptance tests; input always follows production handlers.
   diagnostics() {
-    this.scene.updateMatrixWorld(true);
+    this.syncWorldTransforms();
     return {
       yaw: this.yaw, normalizedYaw: normalizeYaw(this.yaw), targetYaw: this.targetYaw,
       visibleModes: gameModes.filter(m => this.visible(m.id)).map(m => m.id),
       renderer: this.renderer.getContext().getParameter(this.renderer.getContext().RENDERER),
       reducedMotion: this.reduced, particles: this.world.flakes.visible,
       drawCalls: this.renderer.info.render.calls, triangles: this.renderer.info.render.triangles,
-      frameTimes: [...this.frameTimes],
+      frameTimes: Array.from({ length: this.frameCount }, (_, i) => this.frameTimes[(this.frameIndex - this.frameCount + i + 600) % 600]),
+      rotation: { ...this.rotation.profile, dragging: this.rotation.dragging },
+      picking: this.picker.stats,
       objects: gameModes.map(m => {
         const g = this.world.stations.get(m.id)!; const pos = g.getWorldPosition(new THREE.Vector3());
         const projected = g.localToWorld(new THREE.Vector3(0, 0.8, 0.25)).project(this.camera);
@@ -208,6 +268,11 @@ export class GlobeEngine {
   dispose() {
     this.disposed = true; cancelAnimationFrame(this.animation); this.resizeObserver.disconnect(); this.cleanups.forEach(fn => fn());
     this.reducedQuery.removeEventListener('change', this.motionChange); this.labelLayer.replaceChildren();
-    this.world.dispose(); this.envTarget.dispose(); this.renderer.dispose();
+    this.picker.dispose(); this.world.dispose(); this.envTarget.dispose(); this.renderer.dispose();
+  }
+
+  checkPickingParity(points: [number, number][]) {
+    this.syncWorldTransforms();
+    return points.map(([x, y]) => this.picker.parity(new THREE.Vector2(x, y), this.camera));
   }
 }

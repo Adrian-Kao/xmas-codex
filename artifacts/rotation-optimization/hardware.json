@@ -1,0 +1,15 @@
+{
+  "os": {
+    "Caption": "Microsoft Windows 11 家用版",
+    "Version": "10.0.26300",
+    "BuildNumber": "26300"
+  },
+  "gpu": {
+    "Name": "Intel(R) Iris(R) Xe Graphics",
+    "DriverVersion": "30.0.101.1660",
+    "CurrentHorizontalResolution": 2880,
+    "CurrentVerticalResolution": 1800,
+    "CurrentRefreshRate": 90
+  },
+  "appliedDpi": 192
+}

@@ -2,6 +2,31 @@
 
 可旋轉的聖誕微縮村首頁。七種交換禮物玩法都是位於同一座 3D 村落中的實體物件，沿完整圓周分布；初始只顯示天堂地獄、注音猜謎及你畫我猜，其餘玩法必須旋轉發現。
 
+## 旋轉效能更新
+
+保留原有模型、玻璃 shader、材質、光照、版面與 DPR 上限。新增精確 BVH 三角形選取、拖曳中略過原本已隱藏的標籤遮擋工作、每幀至多一次／最高 30 Hz 的 hover 查詢，以及靜態矩陣快取。控制採拖曳 damping 30、放手 damping 11，搭配有界慣性 impulse、35 ms 速度濾波與過期輸入保護。
+
+手動 A/B 可加上 `?rotation=legacy` 或 `?rotation=antigravity`，預設為 `responsive`。`?cpu=legacy` 僅用於重現未加速的 CPU 路徑。這些參數不改變場景美術；不需要 WebGPU。
+
+新的完整比較見 [ROTATION_OPTIMIZATION_REPORT.md](ROTATION_OPTIMIZATION_REPORT.md)，原始樣本、五輪數據與前後截圖位於 `artifacts/rotation-optimization/`。原本 `artifacts/` 根目錄的驗收證據保留不覆寫；現在 `npm test` 的截圖與效能回歸資料寫入 `artifacts/rotation-optimization/regression/`，正式版 smoke test 寫入 `artifacts/rotation-optimization/production/`。
+
+### 重跑正式版 benchmark
+
+```sh
+npm run build -- --mode benchmark --outDir .context/rotation/final-dist
+npm run preview -- --outDir .context/rotation/final-dist --port 4177 --bypass-lock
+```
+
+另開終端機：
+
+```sh
+npm run benchmark -- --url=http://127.0.0.1:4177 --out=artifacts/rotation-optimization/local-retest.json --label=local-retest --trials=5
+```
+
+`--dpr=2` 重測高 DPR；`--scenarios=drag,swipe,reverse` 僅執行控制情境。benchmark 使用真實 CDP pointer/touch 輸入，收集每輪原始 frame interval、CPU 分段、有效時的非同步 GPU timestamp queries、輸入軌跡及追蹤誤差。Windows 測試瀏覽器使用硬體 ANGLE D3D11，輸出包含實際 renderer。硬體不可用時應依輸出的 GPU 字串判讀。
+
+只有明確的 `--mode benchmark` 建置會啟用 `window.__GLOBE_BENCH__`，一般正式建置不包含全域診斷入口。`ablation=labels-off`／`ablation=bvh` 亦僅供 benchmark build 隔離瓶頸；正常預設畫面保留雪花、玻璃與陰影。`benchmark:visual` 比較既存 before/after 四角度 PNG，不修改圖片。
+
 ## 啟動
 
 需要 Node.js 22.12+（本次使用 Node.js 24.19.0）及 npm。

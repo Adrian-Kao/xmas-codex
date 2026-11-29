@@ -1,0 +1,2550 @@
+{
+  "method": "Derived from unchanged raw samples. Release 90% is 90% of total post-release yaw travel. Reverse response is first subsequent sampled rAF yaw delta matching a pointer direction change while held; an approximate sampled response, not physical display latency. Null means no matching frame within 1 second.",
+  "runs": [
+    {
+      "configuration": "baseline-codex",
+      "scenario": "idle",
+      "trial": 0,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-codex",
+      "scenario": "idle",
+      "trial": 1,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-codex",
+      "scenario": "idle",
+      "trial": 2,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-codex",
+      "scenario": "idle",
+      "trial": 3,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-codex",
+      "scenario": "idle",
+      "trial": 4,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-codex",
+      "scenario": "drag",
+      "trial": 0,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-codex",
+      "scenario": "drag",
+      "trial": 1,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-codex",
+      "scenario": "drag",
+      "trial": 2,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-codex",
+      "scenario": "drag",
+      "trial": 3,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-codex",
+      "scenario": "drag",
+      "trial": 4,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-codex",
+      "scenario": "swipe",
+      "trial": 0,
+      "timeTo90Ms": 653.400000002981,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-codex",
+      "scenario": "swipe",
+      "trial": 1,
+      "timeTo90Ms": 616.1999999940381,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-codex",
+      "scenario": "swipe",
+      "trial": 2,
+      "timeTo90Ms": 356.00000000298314,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-codex",
+      "scenario": "swipe",
+      "trial": 3,
+      "timeTo90Ms": 559.5999999940395,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-codex",
+      "scenario": "swipe",
+      "trial": 4,
+      "timeTo90Ms": 318.3999999999942,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-codex",
+      "scenario": "reverse",
+      "trial": 0,
+      "timeTo90Ms": null,
+      "reversals": [
+        {
+          "inputTime": 29249.29999999702,
+          "direction": -1,
+          "responseRafTime": 29357.2,
+          "estimatedMs": 107.90000000298096
+        },
+        {
+          "inputTime": 30478.79999999702,
+          "direction": 1,
+          "responseRafTime": 30640.5,
+          "estimatedMs": 161.70000000298023
+        },
+        {
+          "inputTime": 31563.5,
+          "direction": -1,
+          "responseRafTime": 31707.1,
+          "estimatedMs": 143.59999999999854
+        }
+      ],
+      "reverseP95Ms": 143.59999999999854
+    },
+    {
+      "configuration": "baseline-codex",
+      "scenario": "reverse",
+      "trial": 1,
+      "timeTo90Ms": 110.30000000297878,
+      "reversals": [
+        {
+          "inputTime": 57393.70000000298,
+          "direction": -1,
+          "responseRafTime": 57489.4,
+          "estimatedMs": 95.69999999702122
+        },
+        {
+          "inputTime": 58667.70000000298,
+          "direction": 1,
+          "responseRafTime": 58789.4,
+          "estimatedMs": 121.69999999702122
+        },
+        {
+          "inputTime": 59798,
+          "direction": -1,
+          "responseRafTime": 59922.6,
+          "estimatedMs": 124.59999999999854
+        }
+      ],
+      "reverseP95Ms": 121.69999999702122
+    },
+    {
+      "configuration": "baseline-codex",
+      "scenario": "reverse",
+      "trial": 2,
+      "timeTo90Ms": 122.80000000298605,
+      "reversals": [
+        {
+          "inputTime": 85303.70000000298,
+          "direction": -1,
+          "responseRafTime": 85405,
+          "estimatedMs": 101.29999999701977
+        },
+        {
+          "inputTime": 86555.29999999702,
+          "direction": 1,
+          "responseRafTime": 86671.6,
+          "estimatedMs": 116.30000000298605
+        },
+        {
+          "inputTime": 87736.70000000298,
+          "direction": -1,
+          "responseRafTime": 87838.2,
+          "estimatedMs": 101.49999999701686
+        }
+      ],
+      "reverseP95Ms": 101.49999999701686
+    },
+    {
+      "configuration": "baseline-codex",
+      "scenario": "reverse",
+      "trial": 3,
+      "timeTo90Ms": null,
+      "reversals": [
+        {
+          "inputTime": 113070,
+          "direction": -1,
+          "responseRafTime": 113170.5,
+          "estimatedMs": 100.5
+        },
+        {
+          "inputTime": 114303.5,
+          "direction": 1,
+          "responseRafTime": 114403.8,
+          "estimatedMs": 100.30000000000291
+        },
+        {
+          "inputTime": 115392.09999999404,
+          "direction": -1,
+          "responseRafTime": 115520.4,
+          "estimatedMs": 128.30000000595464
+        }
+      ],
+      "reverseP95Ms": 100.5
+    },
+    {
+      "configuration": "baseline-codex",
+      "scenario": "reverse",
+      "trial": 4,
+      "timeTo90Ms": 123.00000000596629,
+      "reversals": [
+        {
+          "inputTime": 140716.29999999702,
+          "direction": -1,
+          "responseRafTime": 140819.4,
+          "estimatedMs": 103.10000000297441
+        },
+        {
+          "inputTime": 141893.29999999702,
+          "direction": 1,
+          "responseRafTime": 141986.1,
+          "estimatedMs": 92.80000000298605
+        },
+        {
+          "inputTime": 143047.20000000298,
+          "direction": -1,
+          "responseRafTime": 143152.6,
+          "estimatedMs": 105.39999999702559
+        }
+      ],
+      "reverseP95Ms": 103.10000000297441
+    },
+    {
+      "configuration": "baseline-codex",
+      "scenario": "hover",
+      "trial": 0,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-codex",
+      "scenario": "hover",
+      "trial": 1,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-codex",
+      "scenario": "hover",
+      "trial": 2,
+      "timeTo90Ms": 120.89999999999418,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-codex",
+      "scenario": "hover",
+      "trial": 3,
+      "timeTo90Ms": 131.8000000000029,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-codex",
+      "scenario": "hover",
+      "trial": 4,
+      "timeTo90Ms": 130.8999999970256,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-codex",
+      "scenario": "touch",
+      "trial": 0,
+      "timeTo90Ms": 7.600000000000364,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-codex",
+      "scenario": "touch",
+      "trial": 1,
+      "timeTo90Ms": 7,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-codex",
+      "scenario": "touch",
+      "trial": 2,
+      "timeTo90Ms": 6.599999999998545,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-codex",
+      "scenario": "touch",
+      "trial": 3,
+      "timeTo90Ms": 8.000000002979505,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-codex",
+      "scenario": "touch",
+      "trial": 4,
+      "timeTo90Ms": 7.200000005963375,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-antigravity",
+      "scenario": "idle",
+      "trial": 0,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-antigravity",
+      "scenario": "idle",
+      "trial": 1,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-antigravity",
+      "scenario": "idle",
+      "trial": 2,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-antigravity",
+      "scenario": "idle",
+      "trial": 3,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-antigravity",
+      "scenario": "idle",
+      "trial": 4,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-antigravity",
+      "scenario": "drag",
+      "trial": 0,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-antigravity",
+      "scenario": "drag",
+      "trial": 1,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-antigravity",
+      "scenario": "drag",
+      "trial": 2,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-antigravity",
+      "scenario": "drag",
+      "trial": 3,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-antigravity",
+      "scenario": "drag",
+      "trial": 4,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-antigravity",
+      "scenario": "swipe",
+      "trial": 0,
+      "timeTo90Ms": 206.70000000595974,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-antigravity",
+      "scenario": "swipe",
+      "trial": 1,
+      "timeTo90Ms": 210.000000005959,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-antigravity",
+      "scenario": "swipe",
+      "trial": 2,
+      "timeTo90Ms": 206.70000000298023,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-antigravity",
+      "scenario": "swipe",
+      "trial": 3,
+      "timeTo90Ms": 210.40000001192675,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-antigravity",
+      "scenario": "swipe",
+      "trial": 4,
+      "timeTo90Ms": 207.80000000595464,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-antigravity",
+      "scenario": "reverse",
+      "trial": 0,
+      "timeTo90Ms": 205.20000000000073,
+      "reversals": [
+        {
+          "inputTime": 27138,
+          "direction": -1,
+          "responseRafTime": 27224.6,
+          "estimatedMs": 86.59999999999854
+        },
+        {
+          "inputTime": 28325.39999999106,
+          "direction": 1,
+          "responseRafTime": 28374.6,
+          "estimatedMs": 49.20000000893924
+        },
+        {
+          "inputTime": 29476.19999998808,
+          "direction": -1,
+          "responseRafTime": 29541.2,
+          "estimatedMs": 65.00000001192166
+        }
+      ],
+      "reverseP95Ms": 65.00000001192166
+    },
+    {
+      "configuration": "baseline-antigravity",
+      "scenario": "reverse",
+      "trial": 1,
+      "timeTo90Ms": 208.80000000297878,
+      "reversals": [
+        {
+          "inputTime": 54373.79999999702,
+          "direction": -1,
+          "responseRafTime": 54440.2,
+          "estimatedMs": 66.40000000297732
+        },
+        {
+          "inputTime": 55541.29999999702,
+          "direction": 1,
+          "responseRafTime": 55623.5,
+          "estimatedMs": 82.20000000298023
+        },
+        {
+          "inputTime": 56691.59999999404,
+          "direction": -1,
+          "responseRafTime": 56773.5,
+          "estimatedMs": 81.90000000596046
+        }
+      ],
+      "reverseP95Ms": 81.90000000596046
+    },
+    {
+      "configuration": "baseline-antigravity",
+      "scenario": "reverse",
+      "trial": 2,
+      "timeTo90Ms": 207.3000000000029,
+      "reversals": [
+        {
+          "inputTime": 81656.69999998808,
+          "direction": -1,
+          "responseRafTime": 81739.1,
+          "estimatedMs": 82.40000001192675
+        },
+        {
+          "inputTime": 82839.79999999702,
+          "direction": 1,
+          "responseRafTime": 82905.7,
+          "estimatedMs": 65.90000000297732
+        },
+        {
+          "inputTime": 83990.59999999404,
+          "direction": -1,
+          "responseRafTime": 84072.4,
+          "estimatedMs": 81.80000000595464
+        }
+      ],
+      "reverseP95Ms": 81.80000000595464
+    },
+    {
+      "configuration": "baseline-antigravity",
+      "scenario": "reverse",
+      "trial": 3,
+      "timeTo90Ms": 208.50000000596629,
+      "reversals": [
+        {
+          "inputTime": 109206.29999999702,
+          "direction": -1,
+          "responseRafTime": 109288,
+          "estimatedMs": 81.70000000298023
+        },
+        {
+          "inputTime": 110372.09999999404,
+          "direction": 1,
+          "responseRafTime": 110454.7,
+          "estimatedMs": 82.60000000595755
+        },
+        {
+          "inputTime": 111540,
+          "direction": -1,
+          "responseRafTime": 111604.6,
+          "estimatedMs": 64.60000000000582
+        }
+      ],
+      "reverseP95Ms": 81.70000000298023
+    },
+    {
+      "configuration": "baseline-antigravity",
+      "scenario": "reverse",
+      "trial": 4,
+      "timeTo90Ms": 209.40000001192675,
+      "reversals": [
+        {
+          "inputTime": 136637.89999999106,
+          "direction": -1,
+          "responseRafTime": 136703.6,
+          "estimatedMs": 65.70000000894652
+        },
+        {
+          "inputTime": 137804.39999999106,
+          "direction": 1,
+          "responseRafTime": 137886.9,
+          "estimatedMs": 82.50000000893488
+        },
+        {
+          "inputTime": 138955.09999999404,
+          "direction": -1,
+          "responseRafTime": 139036.9,
+          "estimatedMs": 81.80000000595464
+        }
+      ],
+      "reverseP95Ms": 81.80000000595464
+    },
+    {
+      "configuration": "baseline-antigravity",
+      "scenario": "hover",
+      "trial": 0,
+      "timeTo90Ms": 9.700000002980232,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-antigravity",
+      "scenario": "hover",
+      "trial": 1,
+      "timeTo90Ms": 9.900000002977322,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-antigravity",
+      "scenario": "hover",
+      "trial": 2,
+      "timeTo90Ms": 9.100000002974411,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-antigravity",
+      "scenario": "hover",
+      "trial": 3,
+      "timeTo90Ms": 8,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-antigravity",
+      "scenario": "hover",
+      "trial": 4,
+      "timeTo90Ms": 0.10000000000582077,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-antigravity",
+      "scenario": "touch",
+      "trial": 0,
+      "timeTo90Ms": 4.100000000000364,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-antigravity",
+      "scenario": "touch",
+      "trial": 1,
+      "timeTo90Ms": 2.300000002978777,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-antigravity",
+      "scenario": "touch",
+      "trial": 2,
+      "timeTo90Ms": 8.999999997020495,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-antigravity",
+      "scenario": "touch",
+      "trial": 3,
+      "timeTo90Ms": 11.000000002979505,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-antigravity",
+      "scenario": "touch",
+      "trial": 4,
+      "timeTo90Ms": 5.69999999403808,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-antigravity-webgl",
+      "scenario": "idle",
+      "trial": 0,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-antigravity-webgl",
+      "scenario": "idle",
+      "trial": 1,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-antigravity-webgl",
+      "scenario": "idle",
+      "trial": 2,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-antigravity-webgl",
+      "scenario": "idle",
+      "trial": 3,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-antigravity-webgl",
+      "scenario": "idle",
+      "trial": 4,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-antigravity-webgl",
+      "scenario": "drag",
+      "trial": 0,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-antigravity-webgl",
+      "scenario": "drag",
+      "trial": 1,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-antigravity-webgl",
+      "scenario": "drag",
+      "trial": 2,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-antigravity-webgl",
+      "scenario": "drag",
+      "trial": 3,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-antigravity-webgl",
+      "scenario": "drag",
+      "trial": 4,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-antigravity-webgl",
+      "scenario": "swipe",
+      "trial": 0,
+      "timeTo90Ms": 209.59999999701904,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-antigravity-webgl",
+      "scenario": "swipe",
+      "trial": 1,
+      "timeTo90Ms": 209.39999999404245,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-antigravity-webgl",
+      "scenario": "swipe",
+      "trial": 2,
+      "timeTo90Ms": 207.8999999970256,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-antigravity-webgl",
+      "scenario": "swipe",
+      "trial": 3,
+      "timeTo90Ms": 207.49999999403371,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-antigravity-webgl",
+      "scenario": "swipe",
+      "trial": 4,
+      "timeTo90Ms": 207.1000000029744,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-antigravity-webgl",
+      "scenario": "reverse",
+      "trial": 0,
+      "timeTo90Ms": 209.99999999105785,
+      "reversals": [
+        {
+          "inputTime": 27271.40000000596,
+          "direction": -1,
+          "responseRafTime": 27370.3,
+          "estimatedMs": 98.89999999403881
+        },
+        {
+          "inputTime": 28455,
+          "direction": 1,
+          "responseRafTime": 28537,
+          "estimatedMs": 82
+        },
+        {
+          "inputTime": 29606.10000000894,
+          "direction": -1,
+          "responseRafTime": 29686.9,
+          "estimatedMs": 80.79999999106076
+        }
+      ],
+      "reverseP95Ms": 82
+    },
+    {
+      "configuration": "baseline-antigravity-webgl",
+      "scenario": "reverse",
+      "trial": 1,
+      "timeTo90Ms": 210.8000000000029,
+      "reversals": [
+        {
+          "inputTime": 54537.60000000894,
+          "direction": -1,
+          "responseRafTime": 54602.6,
+          "estimatedMs": 64.99999999105785
+        },
+        {
+          "inputTime": 55704.5,
+          "direction": 1,
+          "responseRafTime": 55769.2,
+          "estimatedMs": 64.69999999999709
+        },
+        {
+          "inputTime": 56853.20000000298,
+          "direction": -1,
+          "responseRafTime": 56935.9,
+          "estimatedMs": 82.69999999702122
+        }
+      ],
+      "reverseP95Ms": 64.99999999105785
+    },
+    {
+      "configuration": "baseline-antigravity-webgl",
+      "scenario": "reverse",
+      "trial": 2,
+      "timeTo90Ms": 206.8999999910593,
+      "reversals": [
+        {
+          "inputTime": 83852.5,
+          "direction": -1,
+          "responseRafTime": 83918.1,
+          "estimatedMs": 65.60000000000582
+        },
+        {
+          "inputTime": 85018.5,
+          "direction": 1,
+          "responseRafTime": 85101.4,
+          "estimatedMs": 82.89999999999418
+        },
+        {
+          "inputTime": 86169.40000000596,
+          "direction": -1,
+          "responseRafTime": 86251.4,
+          "estimatedMs": 81.99999999403371
+        }
+      ],
+      "reverseP95Ms": 81.99999999403371
+    },
+    {
+      "configuration": "baseline-antigravity-webgl",
+      "scenario": "reverse",
+      "trial": 3,
+      "timeTo90Ms": 207.99999999701686,
+      "reversals": [
+        {
+          "inputTime": 111251.10000000894,
+          "direction": -1,
+          "responseRafTime": 111333.7,
+          "estimatedMs": 82.5999999910564
+        },
+        {
+          "inputTime": 112419.40000000596,
+          "direction": 1,
+          "responseRafTime": 112500.3,
+          "estimatedMs": 80.89999999404245
+        },
+        {
+          "inputTime": 113585.10000000894,
+          "direction": -1,
+          "responseRafTime": 113650.3,
+          "estimatedMs": 65.19999999106221
+        }
+      ],
+      "reverseP95Ms": 80.89999999404245
+    },
+    {
+      "configuration": "baseline-antigravity-webgl",
+      "scenario": "reverse",
+      "trial": 4,
+      "timeTo90Ms": 182.3999999970256,
+      "reversals": [
+        {
+          "inputTime": 138711.20000000298,
+          "direction": -1,
+          "responseRafTime": 138832.6,
+          "estimatedMs": 121.39999999702559
+        },
+        {
+          "inputTime": 139900.29999999702,
+          "direction": 1,
+          "responseRafTime": 139965.8,
+          "estimatedMs": 65.50000000296859
+        },
+        {
+          "inputTime": 141051.20000000298,
+          "direction": -1,
+          "responseRafTime": 141115.8,
+          "estimatedMs": 64.59999999700813
+        }
+      ],
+      "reverseP95Ms": 65.50000000296859
+    },
+    {
+      "configuration": "baseline-antigravity-webgl",
+      "scenario": "hover",
+      "trial": 0,
+      "timeTo90Ms": 14.099999991056393,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-antigravity-webgl",
+      "scenario": "hover",
+      "trial": 1,
+      "timeTo90Ms": 27.900000002977322,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-antigravity-webgl",
+      "scenario": "hover",
+      "trial": 2,
+      "timeTo90Ms": 1.6999999999970896,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-antigravity-webgl",
+      "scenario": "hover",
+      "trial": 3,
+      "timeTo90Ms": 9.199999997013947,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-antigravity-webgl",
+      "scenario": "hover",
+      "trial": 4,
+      "timeTo90Ms": 2.7000000029802322,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-antigravity-webgl",
+      "scenario": "touch",
+      "trial": 0,
+      "timeTo90Ms": 2.4000000059604645,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-antigravity-webgl",
+      "scenario": "touch",
+      "trial": 1,
+      "timeTo90Ms": 1.5000000059590093,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-antigravity-webgl",
+      "scenario": "touch",
+      "trial": 2,
+      "timeTo90Ms": 12.399999997018313,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-antigravity-webgl",
+      "scenario": "touch",
+      "trial": 3,
+      "timeTo90Ms": 3.700000005959737,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-antigravity-webgl",
+      "scenario": "touch",
+      "trial": 4,
+      "timeTo90Ms": 4.2000000089392415,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "after-rotation-antigravity",
+      "scenario": "drag",
+      "trial": 0,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "after-rotation-antigravity",
+      "scenario": "drag",
+      "trial": 1,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "after-rotation-antigravity",
+      "scenario": "drag",
+      "trial": 2,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "after-rotation-antigravity",
+      "scenario": "drag",
+      "trial": 3,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "after-rotation-antigravity",
+      "scenario": "drag",
+      "trial": 4,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "after-rotation-antigravity",
+      "scenario": "swipe",
+      "trial": 0,
+      "timeTo90Ms": 529.6000000029817,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "after-rotation-antigravity",
+      "scenario": "swipe",
+      "trial": 1,
+      "timeTo90Ms": 553.2000000059634,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "after-rotation-antigravity",
+      "scenario": "swipe",
+      "trial": 2,
+      "timeTo90Ms": 1439.7000000059634,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "after-rotation-antigravity",
+      "scenario": "swipe",
+      "trial": 3,
+      "timeTo90Ms": 1421.8000000059546,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "after-rotation-antigravity",
+      "scenario": "swipe",
+      "trial": 4,
+      "timeTo90Ms": 570.3999999999942,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "after-rotation-antigravity",
+      "scenario": "reverse",
+      "trial": 0,
+      "timeTo90Ms": null,
+      "reversals": [
+        {
+          "inputTime": 25336.19999998808,
+          "direction": -1,
+          "responseRafTime": 25461.8,
+          "estimatedMs": 125.6000000119202
+        },
+        {
+          "inputTime": 26859.19999998808,
+          "direction": 1,
+          "responseRafTime": 27078.5,
+          "estimatedMs": 219.30000001192093
+        },
+        {
+          "inputTime": 28091.19999998808,
+          "direction": -1,
+          "responseRafTime": 28295,
+          "estimatedMs": 203.80000001192093
+        }
+      ],
+      "reverseP95Ms": 203.80000001192093
+    },
+    {
+      "configuration": "after-rotation-antigravity",
+      "scenario": "reverse",
+      "trial": 1,
+      "timeTo90Ms": null,
+      "reversals": [
+        {
+          "inputTime": 43548.69999998808,
+          "direction": -1,
+          "responseRafTime": 43844.5,
+          "estimatedMs": 295.80000001192093
+        },
+        {
+          "inputTime": 44656.19999998808,
+          "direction": 1,
+          "responseRafTime": 44894.4,
+          "estimatedMs": 238.20000001192238
+        },
+        {
+          "inputTime": 45920.89999999106,
+          "direction": -1,
+          "responseRafTime": 46111.1,
+          "estimatedMs": 190.20000000893924
+        }
+      ],
+      "reverseP95Ms": 238.20000001192238
+    },
+    {
+      "configuration": "after-rotation-antigravity",
+      "scenario": "reverse",
+      "trial": 2,
+      "timeTo90Ms": null,
+      "reversals": [
+        {
+          "inputTime": 63845.69999998808,
+          "direction": -1,
+          "responseRafTime": 63993.7,
+          "estimatedMs": 148.00000001191802
+        },
+        {
+          "inputTime": 64763,
+          "direction": 1,
+          "responseRafTime": 65010.2,
+          "estimatedMs": 247.1999999999971
+        },
+        {
+          "inputTime": 65905.09999999404,
+          "direction": -1,
+          "responseRafTime": 66260.2,
+          "estimatedMs": 355.10000000595755
+        }
+      ],
+      "reverseP95Ms": 247.1999999999971
+    },
+    {
+      "configuration": "after-rotation-antigravity",
+      "scenario": "reverse",
+      "trial": 3,
+      "timeTo90Ms": 4.899999999994179,
+      "reversals": [
+        {
+          "inputTime": 82231.89999999106,
+          "direction": -1,
+          "responseRafTime": 82342.9,
+          "estimatedMs": 111.00000000893488
+        },
+        {
+          "inputTime": 83421.19999998808,
+          "direction": 1,
+          "responseRafTime": 83576.2,
+          "estimatedMs": 155.00000001191802
+        },
+        {
+          "inputTime": 84531.79999999702,
+          "direction": -1,
+          "responseRafTime": 84692.8,
+          "estimatedMs": 161.00000000298314
+        }
+      ],
+      "reverseP95Ms": 155.00000001191802
+    },
+    {
+      "configuration": "after-rotation-antigravity",
+      "scenario": "reverse",
+      "trial": 4,
+      "timeTo90Ms": null,
+      "reversals": [
+        {
+          "inputTime": 100315.19999998808,
+          "direction": -1,
+          "responseRafTime": 100442.2,
+          "estimatedMs": 127.00000001191802
+        },
+        {
+          "inputTime": 101391.69999998808,
+          "direction": 1,
+          "responseRafTime": 101692.1,
+          "estimatedMs": 300.40000001192675
+        },
+        {
+          "inputTime": 102637.69999998808,
+          "direction": -1,
+          "responseRafTime": 102758.8,
+          "estimatedMs": 121.10000001192384
+        }
+      ],
+      "reverseP95Ms": 127.00000001191802
+    },
+    {
+      "configuration": "after-rotation",
+      "scenario": "drag",
+      "trial": 0,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "after-rotation",
+      "scenario": "drag",
+      "trial": 1,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "after-rotation",
+      "scenario": "drag",
+      "trial": 2,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "after-rotation",
+      "scenario": "drag",
+      "trial": 3,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "after-rotation",
+      "scenario": "drag",
+      "trial": 4,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "after-rotation",
+      "scenario": "swipe",
+      "trial": 0,
+      "timeTo90Ms": 1149.6000000089407,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "after-rotation",
+      "scenario": "swipe",
+      "trial": 1,
+      "timeTo90Ms": 1830.4000000029773,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "after-rotation",
+      "scenario": "swipe",
+      "trial": 2,
+      "timeTo90Ms": 1462.2000000089392,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "after-rotation",
+      "scenario": "swipe",
+      "trial": 3,
+      "timeTo90Ms": 612.2000000029802,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "after-rotation",
+      "scenario": "swipe",
+      "trial": 4,
+      "timeTo90Ms": 222.70000000298023,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "after-rotation",
+      "scenario": "reverse",
+      "trial": 0,
+      "timeTo90Ms": null,
+      "reversals": [
+        {
+          "inputTime": 24547.79999999702,
+          "direction": -1,
+          "responseRafTime": 24883.8,
+          "estimatedMs": 336.0000000029795
+        },
+        {
+          "inputTime": 25631.19999998808,
+          "direction": 1,
+          "responseRafTime": 25783.8,
+          "estimatedMs": 152.6000000119202
+        },
+        {
+          "inputTime": 26783.19999998808,
+          "direction": -1,
+          "responseRafTime": 26950.4,
+          "estimatedMs": 167.20000001192238
+        }
+      ],
+      "reverseP95Ms": 167.20000001192238
+    },
+    {
+      "configuration": "after-rotation",
+      "scenario": "reverse",
+      "trial": 1,
+      "timeTo90Ms": 9,
+      "reversals": [
+        {
+          "inputTime": 43222.5,
+          "direction": -1,
+          "responseRafTime": 43466.3,
+          "estimatedMs": 243.8000000000029
+        },
+        {
+          "inputTime": 44570.79999999702,
+          "direction": 1,
+          "responseRafTime": 44683,
+          "estimatedMs": 112.20000000298023
+        },
+        {
+          "inputTime": 45637,
+          "direction": -1,
+          "responseRafTime": 45816.3,
+          "estimatedMs": 179.3000000000029
+        }
+      ],
+      "reverseP95Ms": 179.3000000000029
+    },
+    {
+      "configuration": "after-rotation",
+      "scenario": "reverse",
+      "trial": 2,
+      "timeTo90Ms": null,
+      "reversals": [
+        {
+          "inputTime": 61846.5,
+          "direction": -1,
+          "responseRafTime": 62032.3,
+          "estimatedMs": 185.8000000000029
+        },
+        {
+          "inputTime": 62902.89999999106,
+          "direction": 1,
+          "responseRafTime": 63048.9,
+          "estimatedMs": 146.00000000894215
+        },
+        {
+          "inputTime": 64079.79999999702,
+          "direction": -1,
+          "responseRafTime": 64265.5,
+          "estimatedMs": 185.70000000298023
+        }
+      ],
+      "reverseP95Ms": 185.70000000298023
+    },
+    {
+      "configuration": "after-rotation",
+      "scenario": "reverse",
+      "trial": 3,
+      "timeTo90Ms": null,
+      "reversals": [
+        {
+          "inputTime": 79801.69999998808,
+          "direction": -1,
+          "responseRafTime": 79981.6,
+          "estimatedMs": 179.90000001192675
+        },
+        {
+          "inputTime": 80949.5,
+          "direction": 1,
+          "responseRafTime": 81431.6,
+          "estimatedMs": 482.1000000000058
+        },
+        {
+          "inputTime": 82313.79999999702,
+          "direction": -1,
+          "responseRafTime": 82631.5,
+          "estimatedMs": 317.70000000298023
+        }
+      ],
+      "reverseP95Ms": 317.70000000298023
+    },
+    {
+      "configuration": "after-rotation",
+      "scenario": "reverse",
+      "trial": 4,
+      "timeTo90Ms": 177.89999999999418,
+      "reversals": [
+        {
+          "inputTime": 96957.29999999702,
+          "direction": -1,
+          "responseRafTime": 97030.9,
+          "estimatedMs": 73.60000000297441
+        },
+        {
+          "inputTime": 98220,
+          "direction": 1,
+          "responseRafTime": 98330.9,
+          "estimatedMs": 110.89999999999418
+        },
+        {
+          "inputTime": 99303.59999999404,
+          "direction": -1,
+          "responseRafTime": 99380.9,
+          "estimatedMs": 77.30000000595464
+        }
+      ],
+      "reverseP95Ms": 77.30000000595464
+    },
+    {
+      "configuration": "ablation-labels",
+      "scenario": "drag",
+      "trial": 0,
+      "timeTo90Ms": 12.500000011921657,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "ablation-labels",
+      "scenario": "drag",
+      "trial": 1,
+      "timeTo90Ms": 13.400000005960464,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "ablation-labels",
+      "scenario": "drag",
+      "trial": 2,
+      "timeTo90Ms": 11.40000000893997,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "ablation-labels",
+      "scenario": "drag",
+      "trial": 3,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "ablation-labels",
+      "scenario": "drag",
+      "trial": 4,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "ablation-bvh",
+      "scenario": "drag",
+      "trial": 0,
+      "timeTo90Ms": 19.20000000893924,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "ablation-bvh",
+      "scenario": "drag",
+      "trial": 1,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "ablation-bvh",
+      "scenario": "drag",
+      "trial": 2,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "ablation-bvh",
+      "scenario": "drag",
+      "trial": 3,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "ablation-bvh",
+      "scenario": "drag",
+      "trial": 4,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "ablation-bvh",
+      "scenario": "hover",
+      "trial": 0,
+      "timeTo90Ms": 2.200000005959737,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "ablation-bvh",
+      "scenario": "hover",
+      "trial": 1,
+      "timeTo90Ms": 3.9000000059604645,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "ablation-bvh",
+      "scenario": "hover",
+      "trial": 2,
+      "timeTo90Ms": 8.700000002980232,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "ablation-bvh",
+      "scenario": "hover",
+      "trial": 3,
+      "timeTo90Ms": 9.499999997016857,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "ablation-bvh",
+      "scenario": "hover",
+      "trial": 4,
+      "timeTo90Ms": 7.400000008943607,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "final-codex",
+      "scenario": "idle",
+      "trial": 0,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "final-codex",
+      "scenario": "idle",
+      "trial": 1,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "final-codex",
+      "scenario": "idle",
+      "trial": 2,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "final-codex",
+      "scenario": "idle",
+      "trial": 3,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "final-codex",
+      "scenario": "idle",
+      "trial": 4,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "final-codex",
+      "scenario": "drag",
+      "trial": 0,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "final-codex",
+      "scenario": "drag",
+      "trial": 1,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "final-codex",
+      "scenario": "drag",
+      "trial": 2,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "final-codex",
+      "scenario": "drag",
+      "trial": 3,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "final-codex",
+      "scenario": "drag",
+      "trial": 4,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "final-codex",
+      "scenario": "swipe",
+      "trial": 0,
+      "timeTo90Ms": 214,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "final-codex",
+      "scenario": "swipe",
+      "trial": 1,
+      "timeTo90Ms": 208.30000000297878,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "final-codex",
+      "scenario": "swipe",
+      "trial": 2,
+      "timeTo90Ms": 208.5,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "final-codex",
+      "scenario": "swipe",
+      "trial": 3,
+      "timeTo90Ms": 210.8000000089378,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "final-codex",
+      "scenario": "swipe",
+      "trial": 4,
+      "timeTo90Ms": 212.8999999970256,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "final-codex",
+      "scenario": "reverse",
+      "trial": 0,
+      "timeTo90Ms": 198.80000000894142,
+      "reversals": [
+        {
+          "inputTime": 27904.89999999106,
+          "direction": -1,
+          "responseRafTime": 27920.4,
+          "estimatedMs": 15.500000008942152
+        },
+        {
+          "inputTime": 29070.89999999106,
+          "direction": 1,
+          "responseRafTime": 29087,
+          "estimatedMs": 16.100000008940697
+        },
+        {
+          "inputTime": 30223.20000000298,
+          "direction": -1,
+          "responseRafTime": 30270.4,
+          "estimatedMs": 47.19999999702122
+        }
+      ],
+      "reverseP95Ms": 16.100000008940697
+    },
+    {
+      "configuration": "final-codex",
+      "scenario": "reverse",
+      "trial": 1,
+      "timeTo90Ms": 189.50000000298314,
+      "reversals": [
+        {
+          "inputTime": 57587.59999999404,
+          "direction": -1,
+          "responseRafTime": 57602.5,
+          "estimatedMs": 14.900000005960464
+        },
+        {
+          "inputTime": 58754.5,
+          "direction": 1,
+          "responseRafTime": 58785.9,
+          "estimatedMs": 31.400000000001455
+        },
+        {
+          "inputTime": 59919.79999999702,
+          "direction": -1,
+          "responseRafTime": 59935.8,
+          "estimatedMs": 16.000000002983143
+        }
+      ],
+      "reverseP95Ms": 16.000000002983143
+    },
+    {
+      "configuration": "final-codex",
+      "scenario": "reverse",
+      "trial": 2,
+      "timeTo90Ms": 209.3999999970256,
+      "reversals": [
+        {
+          "inputTime": 85969.29999999702,
+          "direction": -1,
+          "responseRafTime": 86001.5,
+          "estimatedMs": 32.20000000298023
+        },
+        {
+          "inputTime": 87152.20000000298,
+          "direction": 1,
+          "responseRafTime": 87168.1,
+          "estimatedMs": 15.899999997025589
+        },
+        {
+          "inputTime": 88317.79999999702,
+          "direction": -1,
+          "responseRafTime": 88351.3,
+          "estimatedMs": 33.50000000298314
+        }
+      ],
+      "reverseP95Ms": 32.20000000298023
+    },
+    {
+      "configuration": "final-codex",
+      "scenario": "reverse",
+      "trial": 3,
+      "timeTo90Ms": 209.8000000089378,
+      "reversals": [
+        {
+          "inputTime": 113418.20000000298,
+          "direction": -1,
+          "responseRafTime": 113433.6,
+          "estimatedMs": 15.399999997025589
+        },
+        {
+          "inputTime": 114584.09999999404,
+          "direction": 1,
+          "responseRafTime": 114600.3,
+          "estimatedMs": 16.200000005963375
+        },
+        {
+          "inputTime": 115751.29999999702,
+          "direction": -1,
+          "responseRafTime": 115766.9,
+          "estimatedMs": 15.600000002974411
+        }
+      ],
+      "reverseP95Ms": 15.600000002974411
+    },
+    {
+      "configuration": "final-codex",
+      "scenario": "reverse",
+      "trial": 4,
+      "timeTo90Ms": 210.09999999700813,
+      "reversals": [
+        {
+          "inputTime": 142252.20000000298,
+          "direction": -1,
+          "responseRafTime": 142265.9,
+          "estimatedMs": 13.699999997013947
+        },
+        {
+          "inputTime": 143433.59999999404,
+          "direction": 1,
+          "responseRafTime": 143449.2,
+          "estimatedMs": 15.600000005972106
+        },
+        {
+          "inputTime": 144581.5,
+          "direction": -1,
+          "responseRafTime": 144615.7,
+          "estimatedMs": 34.20000000001164
+        }
+      ],
+      "reverseP95Ms": 15.600000005972106
+    },
+    {
+      "configuration": "final-codex",
+      "scenario": "hover",
+      "trial": 0,
+      "timeTo90Ms": 2.8000000000029104,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "final-codex",
+      "scenario": "hover",
+      "trial": 1,
+      "timeTo90Ms": 0.8000000089377863,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "final-codex",
+      "scenario": "hover",
+      "trial": 2,
+      "timeTo90Ms": 0.30000000893778633,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "final-codex",
+      "scenario": "hover",
+      "trial": 3,
+      "timeTo90Ms": 1.0000000029831426,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "final-codex",
+      "scenario": "hover",
+      "trial": 4,
+      "timeTo90Ms": 31.5,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "final-codex",
+      "scenario": "touch",
+      "trial": 0,
+      "timeTo90Ms": 7.100000002979868,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "final-codex",
+      "scenario": "touch",
+      "trial": 1,
+      "timeTo90Ms": 8.599999994039536,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "final-codex",
+      "scenario": "touch",
+      "trial": 2,
+      "timeTo90Ms": 8.100000005961192,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "final-codex",
+      "scenario": "touch",
+      "trial": 3,
+      "timeTo90Ms": 7.5,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "final-codex",
+      "scenario": "touch",
+      "trial": 4,
+      "timeTo90Ms": 27.799999994036625,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-codex-dpr2",
+      "scenario": "idle",
+      "trial": 0,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-codex-dpr2",
+      "scenario": "idle",
+      "trial": 1,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-codex-dpr2",
+      "scenario": "idle",
+      "trial": 2,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-codex-dpr2",
+      "scenario": "idle",
+      "trial": 3,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-codex-dpr2",
+      "scenario": "idle",
+      "trial": 4,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-codex-dpr2",
+      "scenario": "drag",
+      "trial": 0,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-codex-dpr2",
+      "scenario": "drag",
+      "trial": 1,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-codex-dpr2",
+      "scenario": "drag",
+      "trial": 2,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-codex-dpr2",
+      "scenario": "drag",
+      "trial": 3,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-codex-dpr2",
+      "scenario": "drag",
+      "trial": 4,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-codex-dpr2",
+      "scenario": "touch",
+      "trial": 0,
+      "timeTo90Ms": 13.700000005959737,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-codex-dpr2",
+      "scenario": "touch",
+      "trial": 1,
+      "timeTo90Ms": 2.7000000089392415,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-codex-dpr2",
+      "scenario": "touch",
+      "trial": 2,
+      "timeTo90Ms": 5.900000000001455,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-codex-dpr2",
+      "scenario": "touch",
+      "trial": 3,
+      "timeTo90Ms": 7.0000000119216566,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-codex-dpr2",
+      "scenario": "touch",
+      "trial": 4,
+      "timeTo90Ms": 11.600000008940697,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "final-codex-dpr2",
+      "scenario": "idle",
+      "trial": 0,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "final-codex-dpr2",
+      "scenario": "idle",
+      "trial": 1,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "final-codex-dpr2",
+      "scenario": "idle",
+      "trial": 2,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "final-codex-dpr2",
+      "scenario": "idle",
+      "trial": 3,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "final-codex-dpr2",
+      "scenario": "idle",
+      "trial": 4,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "final-codex-dpr2",
+      "scenario": "drag",
+      "trial": 0,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "final-codex-dpr2",
+      "scenario": "drag",
+      "trial": 1,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "final-codex-dpr2",
+      "scenario": "drag",
+      "trial": 2,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "final-codex-dpr2",
+      "scenario": "drag",
+      "trial": 3,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "final-codex-dpr2",
+      "scenario": "drag",
+      "trial": 4,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "final-codex-dpr2",
+      "scenario": "touch",
+      "trial": 0,
+      "timeTo90Ms": 11.899999997020132,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "final-codex-dpr2",
+      "scenario": "touch",
+      "trial": 1,
+      "timeTo90Ms": 13.400000005960464,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "final-codex-dpr2",
+      "scenario": "touch",
+      "trial": 2,
+      "timeTo90Ms": 8.399999997018313,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "final-codex-dpr2",
+      "scenario": "touch",
+      "trial": 3,
+      "timeTo90Ms": 2.7999999999992724,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "final-codex-dpr2",
+      "scenario": "touch",
+      "trial": 4,
+      "timeTo90Ms": 0.5999999999985448,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "antigravity-dpr2",
+      "scenario": "drag",
+      "trial": 0,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "antigravity-dpr2",
+      "scenario": "drag",
+      "trial": 1,
+      "timeTo90Ms": 5.0999999940395355,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "antigravity-dpr2",
+      "scenario": "drag",
+      "trial": 2,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "antigravity-dpr2",
+      "scenario": "drag",
+      "trial": 3,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "antigravity-dpr2",
+      "scenario": "drag",
+      "trial": 4,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "optimized-antigravity-profile",
+      "scenario": "drag",
+      "trial": 0,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "optimized-antigravity-profile",
+      "scenario": "drag",
+      "trial": 1,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "optimized-antigravity-profile",
+      "scenario": "drag",
+      "trial": 2,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "optimized-antigravity-profile",
+      "scenario": "drag",
+      "trial": 3,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "optimized-antigravity-profile",
+      "scenario": "drag",
+      "trial": 4,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "optimized-antigravity-profile",
+      "scenario": "swipe",
+      "trial": 0,
+      "timeTo90Ms": 210.19999999105858,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "optimized-antigravity-profile",
+      "scenario": "swipe",
+      "trial": 1,
+      "timeTo90Ms": 211.09999998808053,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "optimized-antigravity-profile",
+      "scenario": "swipe",
+      "trial": 2,
+      "timeTo90Ms": 206.5999999910564,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "optimized-antigravity-profile",
+      "scenario": "swipe",
+      "trial": 3,
+      "timeTo90Ms": 213.89999998807616,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "optimized-antigravity-profile",
+      "scenario": "swipe",
+      "trial": 4,
+      "timeTo90Ms": 212.1999999999971,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "optimized-antigravity-profile",
+      "scenario": "reverse",
+      "trial": 0,
+      "timeTo90Ms": 212.59999999403954,
+      "reversals": [
+        {
+          "inputTime": 21387.40000000596,
+          "direction": -1,
+          "responseRafTime": 21469.8,
+          "estimatedMs": 82.39999999403881
+        },
+        {
+          "inputTime": 22554.10000000894,
+          "direction": 1,
+          "responseRafTime": 22636.5,
+          "estimatedMs": 82.3999999910593
+        },
+        {
+          "inputTime": 23704.80000001192,
+          "direction": -1,
+          "responseRafTime": 23786.4,
+          "estimatedMs": 81.59999998808053
+        }
+      ],
+      "reverseP95Ms": 82.3999999910593
+    },
+    {
+      "configuration": "optimized-antigravity-profile",
+      "scenario": "reverse",
+      "trial": 1,
+      "timeTo90Ms": 210.49999999701686,
+      "reversals": [
+        {
+          "inputTime": 37669.70000000298,
+          "direction": -1,
+          "responseRafTime": 37752.5,
+          "estimatedMs": 82.79999999701977
+        },
+        {
+          "inputTime": 38836.70000000298,
+          "direction": 1,
+          "responseRafTime": 38919.1,
+          "estimatedMs": 82.39999999701831
+        },
+        {
+          "inputTime": 40003.70000000298,
+          "direction": -1,
+          "responseRafTime": 40069.1,
+          "estimatedMs": 65.39999999701831
+        }
+      ],
+      "reverseP95Ms": 82.39999999701831
+    },
+    {
+      "configuration": "optimized-antigravity-profile",
+      "scenario": "reverse",
+      "trial": 2,
+      "timeTo90Ms": 213.69999999702122,
+      "reversals": [
+        {
+          "inputTime": 53869.30000001192,
+          "direction": -1,
+          "responseRafTime": 53935.2,
+          "estimatedMs": 65.89999998807616
+        },
+        {
+          "inputTime": 55037.10000000894,
+          "direction": 1,
+          "responseRafTime": 55101.8,
+          "estimatedMs": 64.69999999106221
+        },
+        {
+          "inputTime": 56203.30000001192,
+          "direction": -1,
+          "responseRafTime": 56268.4,
+          "estimatedMs": 65.09999998808053
+        }
+      ],
+      "reverseP95Ms": 65.09999998808053
+    },
+    {
+      "configuration": "optimized-antigravity-profile",
+      "scenario": "reverse",
+      "trial": 3,
+      "timeTo90Ms": 210.99999999403371,
+      "reversals": [
+        {
+          "inputTime": 70101.90000000596,
+          "direction": -1,
+          "responseRafTime": 70184.6,
+          "estimatedMs": 82.69999999404536
+        },
+        {
+          "inputTime": 71268.20000000298,
+          "direction": 1,
+          "responseRafTime": 71334.5,
+          "estimatedMs": 66.29999999701977
+        },
+        {
+          "inputTime": 72435.80000001192,
+          "direction": -1,
+          "responseRafTime": 72501.2,
+          "estimatedMs": 65.39999998807616
+        }
+      ],
+      "reverseP95Ms": 66.29999999701977
+    },
+    {
+      "configuration": "optimized-antigravity-profile",
+      "scenario": "reverse",
+      "trial": 4,
+      "timeTo90Ms": 208.29999999105348,
+      "reversals": [
+        {
+          "inputTime": 86385.60000000894,
+          "direction": -1,
+          "responseRafTime": 86467.3,
+          "estimatedMs": 81.69999999106221
+        },
+        {
+          "inputTime": 87551.90000000596,
+          "direction": 1,
+          "responseRafTime": 87617.2,
+          "estimatedMs": 65.29999999403663
+        },
+        {
+          "inputTime": 88702,
+          "direction": -1,
+          "responseRafTime": 88783.8,
+          "estimatedMs": 81.80000000000291
+        }
+      ],
+      "reverseP95Ms": 81.69999999106221
+    },
+    {
+      "configuration": "final-cpu-detail",
+      "scenario": "drag",
+      "trial": 0,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "final-cpu-detail",
+      "scenario": "drag",
+      "trial": 1,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "final-cpu-detail",
+      "scenario": "drag",
+      "trial": 2,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "final-cpu-detail",
+      "scenario": "drag",
+      "trial": 3,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "final-cpu-detail",
+      "scenario": "drag",
+      "trial": 4,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "final-cpu-detail",
+      "scenario": "hover",
+      "trial": 0,
+      "timeTo90Ms": 0.9000000000014552,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "final-cpu-detail",
+      "scenario": "hover",
+      "trial": 1,
+      "timeTo90Ms": 10.800000011920929,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "final-cpu-detail",
+      "scenario": "hover",
+      "trial": 2,
+      "timeTo90Ms": 8.000000008942152,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "final-cpu-detail",
+      "scenario": "hover",
+      "trial": 3,
+      "timeTo90Ms": 11.900000002977322,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "final-cpu-detail",
+      "scenario": "hover",
+      "trial": 4,
+      "timeTo90Ms": 13.900000008943607,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-cpu-detail",
+      "scenario": "drag",
+      "trial": 0,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-cpu-detail",
+      "scenario": "drag",
+      "trial": 1,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-cpu-detail",
+      "scenario": "drag",
+      "trial": 2,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-cpu-detail",
+      "scenario": "drag",
+      "trial": 3,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-cpu-detail",
+      "scenario": "drag",
+      "trial": 4,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-cpu-detail",
+      "scenario": "hover",
+      "trial": 0,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-cpu-detail",
+      "scenario": "hover",
+      "trial": 1,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-cpu-detail",
+      "scenario": "hover",
+      "trial": 2,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-cpu-detail",
+      "scenario": "hover",
+      "trial": 3,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    },
+    {
+      "configuration": "baseline-cpu-detail",
+      "scenario": "hover",
+      "trial": 4,
+      "timeTo90Ms": null,
+      "reversals": [],
+      "reverseP95Ms": null
+    }
+  ]
+}
