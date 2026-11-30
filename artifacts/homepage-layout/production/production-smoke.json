@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "url": "http://127.0.0.1:4173/",
+  "title": "GiftExchange — 把心意，藏進一場驚喜",
+  "expectedModule": "/assets/index-Bt4GTWfi.js",
+  "debugExposed": false,
+  "benchmarkExposed": false,
+  "explored": "heaven-hell",
+  "descriptionsEnabled": false,
+  "cameraFocusEnabled": true,
+  "roomNavigationEnabled": true,
+  "anonymousSignups": 0,
+  "consoleErrors": [],
+  "time": "2026-11-29T19:58:36.736Z"
+}

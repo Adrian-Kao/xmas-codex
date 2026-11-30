@@ -1,0 +1,2 @@
+-- Local seed intentionally contains no accounts, passwords or private game results.
+-- scripts/verify-backend.mjs creates isolated, fictional fixtures through the APIs.

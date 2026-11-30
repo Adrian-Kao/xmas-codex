@@ -2,7 +2,7 @@ import { test, expect, type Page } from '@playwright/test';
 import { mkdirSync, writeFileSync } from 'node:fs';
 
 const ids = ['heaven-hell', 'zhuyin', 'emoji', 'keyword', 'secret-santa', 'anonymous-wishlist', 'draw-wishlist'];
-const artifactRoot = 'artifacts/rotation-optimization/regression';
+const artifactRoot = 'artifacts/homepage-layout/regression';
 mkdirSync(artifactRoot, { recursive: true });
 async function ready(page: Page) {
   await page.goto('/');
@@ -20,8 +20,8 @@ async function drag(page: Page, pixels: number) {
 async function front(page: Page, id: string) {
   await page.getByRole('button', { name: '玩法一覽', exact: true }).click();
   const entry = page.locator('.mode-menu-item').filter({ hasText: new RegExp(`^${({ 'heaven-hell': '天堂地獄', zhuyin: '注音猜謎', emoji: 'Emoji 猜謎', keyword: '關鍵字猜謎', 'secret-santa': '小天使小主人', 'anonymous-wishlist': '匿名願望池', 'draw-wishlist': '你畫我猜' } as Record<string, string>)[id]}`) });
-  await entry.click(); await expect(page.locator('.mode-panel')).toHaveAttribute('data-mode-id', id);
-  await page.getByRole('button', { name: '關閉玩法介紹' }).click();
+  await entry.click(); await expect(page.locator('.mode-menu')).toHaveCount(0);
+  await expect(page.locator('.mode-panel')).toHaveCount(0);
   await page.waitForTimeout(150);
 }
 
@@ -47,34 +47,32 @@ test('actual scene and four-angle evidence', async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
-test('all seven meshes can be selected and confirmed with actual ray picking', async ({ page }) => {
+test('labels and all seven meshes remain explorable without opening descriptions', async ({ page }) => {
   test.setTimeout(180000);
   await page.emulateMedia({ reducedMotion: 'reduce' }); await ready(page);
+  await page.locator('.scene-label[data-mode="heaven-hell"]').click();
+  await expect(page.locator('.discovery-count')).toContainText('1 / 7');
+  await expect(page.locator('.mode-panel')).toHaveCount(0);
   for (const id of ids) {
     await front(page, id);
     const state = await diagnostics(page); const object = state.objects.find(o => o.id === id)!; const bounds = (await page.locator('canvas').boundingBox())!;
     await page.mouse.click(bounds.x + object.screen.x, bounds.y + object.screen.y);
-    await expect(page.locator('.mode-panel')).toHaveAttribute('data-mode-id', id);
-    await expect(page.locator('.mode-rules li')).toHaveCount(3);
-    await page.getByRole('button', { name: '選擇此玩法', exact: true }).click();
-    await expect(page.getByRole('button', { name: '已選擇此玩法', exact: true })).toBeVisible();
-    await expect(page.getByRole('status')).toContainText('活動建立功能尚未開放');
-    const before = (await diagnostics(page)).yaw;
-    await page.getByRole('button', { name: '關閉玩法介紹' }).click();
-    expect((await diagnostics(page)).yaw).toBeCloseTo(before, 2);
+    await expect(page.locator('.mode-panel')).toHaveCount(0);
+    await expect(page.getByRole('button', { name: '選擇此玩法', exact: true })).toHaveCount(0);
+    expect((await diagnostics(page)).yaw).toBeCloseTo(state.yaw, 2);
   }
   await expect(page.locator('.discovery-count')).toContainText('7 / 7');
 });
 
 test('opaque geometry blocks rear selections and labels', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' }); await ready(page);
-  const state = await diagnostics(page); const bounds = (await page.locator('canvas').boundingBox())!;
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const id of ['keyword', 'secret-santa']) {
+    await ready(page);
+    const state = await diagnostics(page); const bounds = (await page.locator('canvas').boundingBox())!;
     await expect(page.locator(`.scene-label[data-mode="${id}"]`)).toBeHidden();
     const object = state.objects.find(o => o.id === id)!;
     await page.mouse.click(bounds.x + object.screen.x, bounds.y + object.screen.y);
-    expect(await page.locator(`.mode-panel[data-mode-id="${id}"]`).count()).toBe(0);
-    if (await page.locator('.mode-panel').count()) await page.getByRole('button', { name: '關閉玩法介紹' }).click();
+    await expect(page.locator('.discovery-dots i').nth(ids.indexOf(id))).not.toHaveClass(/discovered/);
   }
 });
 
@@ -88,7 +86,7 @@ test('drag does not select, continuous turns cross zero, and arrows use the same
   await page.locator('canvas').focus(); const before = (await diagnostics(page)).yaw;
   await page.keyboard.press('ArrowRight');
   await expect.poll(async () => (await diagnostics(page)).yaw).toBeCloseTo(before - Math.PI * 2 / 7, 2);
-  await page.getByRole('button', { name: '向左旋轉雪景球' }).click();
+  await page.keyboard.press('ArrowLeft');
   await expect.poll(async () => (await diagnostics(page)).yaw).toBeCloseTo(before, 2);
 });
 
@@ -107,9 +105,9 @@ test('GPU initialization failure retains menu and retry', async ({ page }) => {
   await page.goto('/'); await expect(page.locator('.globe-render')).toHaveAttribute('data-status', 'error');
   await page.getByRole('button', { name: '開啟玩法選單' }).click();
   await page.locator('.mode-menu-item').filter({ hasText: '匿名願望池' }).click();
-  await expect(page.locator('.mode-panel')).toHaveAttribute('data-mode-id', 'anonymous-wishlist');
-  await page.getByRole('button', { name: '選擇此玩法', exact: true }).click();
-  await expect(page.getByRole('status')).toContainText('活動建立功能尚未開放');
+  await expect(page.locator('.mode-menu')).toHaveCount(0);
+  await expect(page.locator('.mode-panel')).toHaveCount(0);
+  await expect(page.locator('.discovery-count')).toContainText('1 / 7');
   await page.getByRole('button', { name: '重新載入雪景球' }).click();
   await expect(page.locator('.globe-render')).toHaveAttribute('data-status', 'error');
 });
@@ -135,8 +133,9 @@ for (const size of [{ width: 1920, height: 1080 }, { width: 390, height: 844 }, 
     await front(page, 'draw-wishlist');
     const state = await diagnostics(page); const object = state.objects.find(o => o.id === 'draw-wishlist')!; const bounds = (await page.locator('canvas').boundingBox())!;
     await page.mouse.click(bounds.x + object.screen.x, bounds.y + object.screen.y);
-    await expect(page.locator('.mode-panel')).toHaveAttribute('data-mode-id', 'draw-wishlist');
-    await page.screenshot({ path: `${artifactRoot}/panel-${size.width}.png`, fullPage: true });
+    await expect(page.locator('.mode-panel')).toHaveCount(0);
+    await expect(page.locator('.discovery-dots i').nth(ids.indexOf('draw-wishlist'))).toHaveClass(/discovered/);
+    await page.screenshot({ path: `${artifactRoot}/explored-${size.width}.png`, fullPage: true });
   });
 }
 
@@ -163,15 +162,22 @@ test('real touch rotates horizontally and preserves vertical page scrolling', as
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
     await expect.poll(async () => Math.abs((await diagnostics(page)).yaw)).toBeGreaterThan(1);
     await expect(page.locator('.mode-panel')).toHaveCount(0);
+    // The footer-free homepage may fit the viewport; provide scrollable content for this gesture check.
+    await page.evaluate(() => {
+      if (document.documentElement.scrollHeight - innerHeight > 210) return;
+      const spacer = document.createElement('div'); spacer.dataset.testScrollSpacer = ''; spacer.style.height = '240px'; document.body.appendChild(spacer);
+    });
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 195, y }] });
     for (let i = 1; i <= 6; i++) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: 195, y: y - i * 35 }] });
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
     await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(10);
+    await page.evaluate(() => document.querySelector('[data-test-scroll-spacer]')?.remove());
     await front(page, 'emoji'); await page.evaluate(() => scrollTo(0, 0));
     const object = (await diagnostics(page)).objects.find(o => o.id === 'emoji')!;
     const currentBounds = (await page.locator('canvas').boundingBox())!;
     await page.touchscreen.tap(currentBounds.x + object.screen.x, currentBounds.y + object.screen.y);
-    await expect(page.locator('.mode-panel')).toHaveAttribute('data-mode-id', 'emoji');
+    await expect(page.locator('.mode-panel')).toHaveCount(0);
+    await expect(page.locator('.discovery-dots i').nth(ids.indexOf('emoji'))).toHaveClass(/discovered/);
   } finally { await context.close(); }
 });
 
@@ -179,7 +185,8 @@ test('keyboard menu, resize and pointer cancellation keep interactions usable', 
   await page.emulateMedia({ reducedMotion: 'reduce' }); await ready(page);
   await page.getByRole('button', { name: '玩法一覽', exact: true }).focus(); await page.keyboard.press('Enter');
   await page.locator('.mode-menu-item').filter({ hasText: '匿名願望池' }).focus(); await page.keyboard.press('Enter');
-  await expect(page.locator('.mode-panel')).toHaveAttribute('data-mode-id', 'anonymous-wishlist');
+  await expect(page.locator('.mode-menu')).toHaveCount(0);
+  await expect(page.locator('canvas')).toBeFocused();
   await page.keyboard.press('Escape'); await expect(page.locator('.mode-panel')).toHaveCount(0);
   const yaw = (await diagnostics(page)).yaw;
   await page.setViewportSize({ width: 390, height: 844 });
@@ -189,7 +196,8 @@ test('keyboard menu, resize and pointer cancellation keep interactions usable', 
   await page.locator('canvas').dispatchEvent('pointercancel', { pointerId: 1 }); await page.mouse.up();
   const object = (await diagnostics(page)).objects.find(o => o.id === 'anonymous-wishlist')!;
   await page.mouse.click(bounds.x + object.screen.x, bounds.y + object.screen.y);
-  await expect(page.locator('.mode-panel')).toHaveAttribute('data-mode-id', 'anonymous-wishlist');
+  await expect(page.locator('.mode-panel')).toHaveCount(0);
+  await expect(page.locator('.discovery-dots i').nth(ids.indexOf('anonymous-wishlist'))).toHaveClass(/discovered/);
   expect((await diagnostics(page)).yaw).toBeCloseTo(yaw, 2);
 });
 
@@ -200,5 +208,6 @@ test('normal motion includes snow and decaying inertia without drag selection', 
   expect(after).toBeGreaterThan(first); await expect(page.locator('.mode-panel')).toHaveCount(0);
   const state = await diagnostics(page); const id = state.visibleModes[0]; const object = state.objects.find(o => o.id === id)!; const bounds = (await page.locator('canvas').boundingBox())!;
   await page.mouse.click(bounds.x + object.screen.x, bounds.y + object.screen.y);
-  await expect(page.locator('.mode-panel')).toHaveAttribute('data-mode-id', id);
+  await expect(page.locator('.mode-panel')).toHaveCount(0);
+  await expect(page.locator('.discovery-dots i').nth(ids.indexOf(id))).toHaveClass(/discovered/);
 });

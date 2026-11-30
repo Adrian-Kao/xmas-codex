@@ -2,10 +2,12 @@ import { chromium, expect } from '@playwright/test';
 import { mkdirSync, writeFileSync, readFileSync } from 'node:fs';
 
 const browser = await chromium.launch({ args: ['--enable-gpu'] });
-const artifactRoot = 'artifacts/rotation-optimization/production';
+const artifactRoot = 'artifacts/homepage-layout/production';
 try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
   const errors = [];
+  const anonymousSignups=[];
+  page.on('request',request=>{if(request.url().includes('/auth/v1/signup'))anonymousSignups.push(request.url().split('?')[0]);});
   page.on('pageerror', error => errors.push(error.message));
   page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
   await page.goto('http://127.0.0.1:4173/');
@@ -20,11 +22,28 @@ try {
   mkdirSync(artifactRoot, { recursive: true });
   await page.screenshot({ path: `${artifactRoot}/production.png`, fullPage: true });
   await page.locator('.scene-label[data-mode="heaven-hell"]').click();
-  await expect(page.locator('.mode-panel')).toHaveAttribute('data-mode-id', 'heaven-hell');
-  await page.getByRole('button', { name: '選擇此玩法', exact: true }).click();
-  await expect(page.getByRole('status')).toContainText('活動建立功能尚未開放');
+  await expect(page.locator('.mode-panel')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: '選擇此玩法', exact: true })).toHaveCount(0);
+  await expect(page.locator('.discovery-count')).toContainText('1 / 7');
+  await expect(page.locator('.globe-render')).toHaveAttribute('data-focus-mode', 'heaven-hell');
+  await expect(page.getByRole('button', { name: '返回雪景球全景' })).toBeVisible();
+  await expect(page.locator('.scene-label[data-mode="heaven-hell"]')).toBeVisible();
+  await page.screenshot({ path: `${artifactRoot}/focused-production.png`, fullPage: true });
+  await page.getByRole('button', { name: '返回雪景球全景' }).click();
+  await expect(page.locator('.globe-render')).toHaveAttribute('data-focus-mode', 'overview');
+  await expect(page.getByRole('button', { name: '加入房間', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: '創建房間', exact: true })).toBeVisible();
+  await page.getByRole('button',{name:'創建房間',exact:true}).click();
+  await expect(page).toHaveURL(/\/create\?mode=heaven-hell$/);
+  await expect(page.getByRole('heading',{name:/^(建立交換禮物房間|尚未設定後端)$/})).toBeVisible();
+  const configured=await page.getByRole('heading',{name:'建立交換禮物房間'}).count();
+  if(configured)await expect(page.getByLabel('交換方式',{exact:true})).toHaveValue('heaven-hell');
+  else await expect(page.getByRole('heading',{name:'尚未設定後端'})).toBeVisible();
+  expect(anonymousSignups).toEqual([]);
+  await page.getByRole('button',{name:'回到小村落'}).click();
+  await expect(page.locator('.globe-render')).toHaveAttribute('data-status','ready');
   expect(errors).toEqual([]);
-  const result = { status: 'passed', url: page.url(), title: await page.title(), expectedModule, debugExposed, benchmarkExposed, selected: 'heaven-hell', consoleErrors: errors, time: new Date().toISOString() };
+  const result = { status: 'passed', url: page.url(), title: await page.title(), expectedModule, debugExposed, benchmarkExposed, explored: 'heaven-hell', descriptionsEnabled: false, cameraFocusEnabled: true,roomNavigationEnabled:true,anonymousSignups:anonymousSignups.length, consoleErrors: errors, time: new Date().toISOString() };
   writeFileSync(`${artifactRoot}/production-smoke.json`, JSON.stringify(result, null, 2));
   process.stdout.write(JSON.stringify(result, null, 2) + '\n');
 } finally { await browser.close(); }

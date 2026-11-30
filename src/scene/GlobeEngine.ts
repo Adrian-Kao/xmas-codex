@@ -12,6 +12,7 @@ export interface EngineCallbacks {
   onError: (message: string) => void;
   onSelect: (id: GameModeId) => void;
   onExplore: () => void;
+  onFocusChange: (id: GameModeId | null) => void;
 }
 export class GlobeEngine {
   private renderer: THREE.WebGLRenderer;
@@ -33,6 +34,14 @@ export class GlobeEngine {
   private pointer: { id: number; x: number; y: number; lastX: number; startTime: number; time: number; dragging: boolean } | null = null;
   private hovered: GameModeId | null = null;
   private selected: GameModeId | null = null;
+  private homePosition = new THREE.Vector3();
+  private homeTarget = new THREE.Vector3(0, 3.1, 0);
+  private cameraTarget = new THREE.Vector3(0, 3.1, 0);
+  private desiredPosition = new THREE.Vector3();
+  private desiredTarget = new THREE.Vector3();
+  private focusDirection = new THREE.Vector3(0, .28, 1).normalize();
+  private focusFrames = new Map<GameModeId, { target: THREE.Vector3; size: THREE.Vector3; bounds: THREE.Box3 }>();
+  private featheredView = false;
   private animation = 0;
   private lastTime = 0;
   private lastLabels = 0;
@@ -87,7 +96,11 @@ export class GlobeEngine {
     for (const mode of gameModes) {
       const button = document.createElement('button'); button.className = 'scene-label'; button.textContent = mode.title; button.dataset.mode = mode.id;
       button.setAttribute('aria-label', `探索${mode.title}`); button.hidden = true;
-      button.addEventListener('click', () => { if (!button.hidden && this.visible(mode.id)) this.callbacks.onSelect(mode.id); });
+      button.addEventListener('click', event => {
+        if (button.hidden || !this.visible(mode.id)) return;
+        this.callbacks.onSelect(mode.id);
+        if (event.detail === 0) this.canvas.focus({ preventScroll: true });
+      });
       button.addEventListener('pointerenter', () => this.setHover(mode.id)); button.addEventListener('pointerleave', () => this.setHover(null));
       labelLayer.appendChild(button); this.labelNodes.set(mode.id, button);
     }
@@ -110,8 +123,8 @@ export class GlobeEngine {
     this.width = width; this.height = height; this.renderer.setSize(width, height, false); this.camera.aspect = width / height;
     // Frame both vertical and horizontal extents, including the ribbon and the glass crown.
     const distance = Math.max(22.3, 12.2 / (2 * Math.tan(31 * Math.PI / 360)), 12.1 / (2 * Math.tan(31 * Math.PI / 360) * this.camera.aspect));
-    this.camera.position.set(0, 3.1 + distance * 0.105, distance); this.camera.lookAt(0, 3.1, 0); this.camera.updateProjectionMatrix(); this.lastLabels = 0; this.dirty = true;
-    this.camera.updateMatrixWorld(true);
+    this.homePosition.set(0, 3.1 + distance * 0.105, distance);
+    this.camera.updateProjectionMatrix(); this.updateCamera(0, true); this.lastLabels = 0; this.dirty = true;
     const projected: THREE.Vector3[] = [];
     for (let a = 0; a < 64; a++) {
       const az = a / 64 * Math.PI * 2;
@@ -138,9 +151,10 @@ export class GlobeEngine {
       this.rotation.update(dt, this.reduced);
       if (import.meta.env.MODE === 'benchmark') window.__GLOBE_BENCH__?.record('rotation', performance.now() - rotationStart);
       this.syncWorldTransforms();
+      const cameraMoving = this.updateCamera(dt);
       if (moving) this.renderer.shadowMap.needsUpdate = true;
       if (!this.reduced) this.world.animateSnow(dt, time / 1000, this.velocity);
-      const suppressLabels = this.optimized && (!!this.pointer?.dragging || Math.abs(this.targetYaw - this.yaw) > .002 || Math.abs(this.velocity) > .02);
+      const suppressLabels = this.optimized && (cameraMoving || !!this.pointer?.dragging || Math.abs(this.targetYaw - this.yaw) > .002 || Math.abs(this.velocity) > .02);
       if (suppressLabels) this.hideLabels();
       else {
         if (this.labelsSuppressed) { this.labelsSuppressed = false; this.lastLabels = 0; }
@@ -149,10 +163,61 @@ export class GlobeEngine {
           this.pendingHover = false; this.lastHover = time; this.setHover(this.hit(this.hoverX, this.hoverY));
         }
       }
-      if (!this.reduced || this.dirty || moving) this.renderer.render(this.scene, this.camera);
+      if (!this.reduced || this.dirty || moving || cameraMoving) this.renderer.render(this.scene, this.camera);
       this.dirty = false; this.animation = requestAnimationFrame(this.frame);
     } catch { this.fail('雪景球暫時無法繪製。你仍可從玩法選單探索，或重新嘗試。'); }
   };
+  private cacheFocusFrame(id: GameModeId) {
+    if (this.focusFrames.has(id)) return;
+    this.syncWorldTransforms();
+    const station = this.world.stations.get(id)!;
+    const inverse = station.matrixWorld.clone().invert();
+    const bounds = new THREE.Box3(), part = new THREE.Box3(), relative = new THREE.Matrix4();
+    station.traverse(object => {
+      if (!(object instanceof THREE.Mesh)) return;
+      object.geometry.computeBoundingBox();
+      relative.multiplyMatrices(inverse, object.matrixWorld);
+      bounds.union(part.copy(object.geometry.boundingBox!).applyMatrix4(relative));
+    });
+    const mode = gameModes.find(m => m.id === id)!;
+    const front = new THREE.Matrix4().makeRotationY(-mode.angle).multiply(station.matrix);
+    front.premultiply(this.world.root.matrixWorld);
+    this.focusFrames.set(id, { target: bounds.getCenter(new THREE.Vector3()).applyMatrix4(front), size: bounds.getSize(new THREE.Vector3()), bounds });
+  }
+  private updateCamera(dt: number, immediate = this.reduced) {
+    const focus = this.selected ? this.focusFrames.get(this.selected) : null;
+    if (focus) {
+      const tangent = Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2));
+      // Fit both portrait and landscape viewports without entering the glass shell.
+      const distance = Math.max(6.8, focus.size.y / (2 * tangent * .5), focus.size.x / (2 * tangent * this.camera.aspect * .64)) + focus.size.z / 2;
+      this.desiredTarget.copy(focus.target);
+      this.desiredPosition.copy(focus.target).addScaledVector(this.focusDirection, distance);
+    } else {
+      this.desiredTarget.copy(this.homeTarget); this.desiredPosition.copy(this.homePosition);
+    }
+    const error = this.camera.position.distanceToSquared(this.desiredPosition) + this.cameraTarget.distanceToSquared(this.desiredTarget);
+    if (error === 0) { this.updateViewEdges(); return false; }
+    const alpha = immediate || error < .000001 ? 1 : -Math.expm1(-7 * Math.min(dt, .05));
+    this.camera.position.lerp(this.desiredPosition, alpha); this.cameraTarget.lerp(this.desiredTarget, alpha);
+    this.camera.lookAt(this.cameraTarget); this.camera.updateMatrixWorld(true);
+    this.updateViewEdges();
+    this.dirty = true;
+    return true;
+  }
+  private updateViewEdges() {
+    const feather = this.selected !== null || this.camera.position.distanceToSquared(this.homePosition) + this.cameraTarget.distanceToSquared(this.homeTarget) > .000001;
+    if (feather === this.featheredView) return;
+    this.featheredView = feather;
+    this.canvas.classList.toggle('is-closeup', feather);
+  }
+  private clearFocus() {
+    if (this.selected === null) return;
+    this.selected = null; this.pendingHover = false; this.setHover(null); this.lastLabels = 0; this.dirty = true;
+    this.world.rings.forEach(ring => { ring.visible = false; });
+    this.updateCamera(0);
+    this.callbacks.onFocusChange(null);
+  }
+  resetView() { this.rotation.cancel(); this.clearFocus(); this.dirty = true; }
   private syncWorldTransforms() {
     if (!this.optimized) { this.world.village.rotation.y = this.yaw; this.scene.updateMatrixWorld(true); return; }
     if (this.matrixYaw !== this.yaw) {
@@ -197,7 +262,7 @@ export class GlobeEngine {
     let firstDrag = false;
     if (!p.dragging && Math.hypot(dx, dy) > 8) {
       if (e.pointerType === 'touch' && Math.abs(dy) > Math.abs(dx) * 1.2) { this.pointerCancel(); return; }
-      p.dragging = true; this.callbacks.onExplore(); this.setHover(null);
+      p.dragging = true; this.clearFocus(); this.callbacks.onExplore(); this.setHover(null);
       firstDrag = true;
       if (this.optimized) this.hideLabels();
     }
@@ -211,21 +276,28 @@ export class GlobeEngine {
     const wasDrag = p.dragging; this.pointer = null;
     this.rotation.release(e.timeStamp, wasDrag, this.reduced);
     if (this.canvas.hasPointerCapture(e.pointerId)) this.canvas.releasePointerCapture(e.pointerId);
-    if (!wasDrag && Math.hypot(e.clientX - p.x, e.clientY - p.y) <= 8) { const id = this.hit(e.clientX, e.clientY); if (id) { this.velocity = 0; this.callbacks.onSelect(id); } this.setHover(id); }
+    if (!wasDrag && Math.hypot(e.clientX - p.x, e.clientY - p.y) <= 8) { const id = this.hit(e.clientX, e.clientY); if (id) { this.velocity = 0; this.callbacks.onSelect(id); } else if (this.selected) this.resetView(); this.setHover(id); }
     else if (this.optimized) { this.setHover(null); this.hoverX = e.clientX; this.hoverY = e.clientY; this.pendingHover = e.pointerType === 'mouse'; }
     else this.setHover(e.pointerType === 'mouse' ? this.hit(e.clientX, e.clientY) : null);
     this.dirty = true; this.lastLabels = 0;
   }) as EventListener;
-  private pointerCancel = () => { const p = this.pointer; if (!p) return; this.pointer = null; this.rotation.cancel(); if (this.canvas.hasPointerCapture(p.id)) this.canvas.releasePointerCapture(p.id); this.pendingHover = false; this.setHover(null); this.dirty = true; this.lastLabels = 0; };
-  private abortMotion = () => { this.pointerCancel(); this.rotation.cancel(); this.pendingHover = false; this.setHover(null); this.dirty = true; this.lastLabels = 0; };
-  private keyDown = ((e: KeyboardEvent) => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); this.step(e.key === 'ArrowRight' ? 1 : -1); } }) as EventListener;
-  step(direction: number) { this.velocity = 0; this.targetYaw -= direction * STEP; this.callbacks.onExplore(); this.dirty = true; }
-  focusMode(id: GameModeId) {
-    const mode = gameModes.find(m => m.id === id)!;
-    const desired = -mode.angle; const diff = Math.atan2(Math.sin(desired - this.targetYaw), Math.cos(desired - this.targetYaw));
-    this.targetYaw += diff; this.velocity = 0; this.selected = id; this.setHover(null);
+  private resumeFocusYaw() {
+    if (!this.selected) return;
+    const desired = -gameModes.find(m => m.id === this.selected)!.angle;
+    this.targetYaw = this.yaw + Math.atan2(Math.sin(desired - this.yaw), Math.cos(desired - this.yaw));
   }
-  select(id: GameModeId | null) { if (this.selected !== id) { this.selected = id; this.world.rings.forEach((ring, mode) => { ring.visible = mode === this.hovered || mode === id; }); this.dirty = true; } this.velocity = 0; }
+  private pointerCancel = () => { const p = this.pointer; if (!p) return; this.pointer = null; this.rotation.cancel(); this.resumeFocusYaw(); if (this.canvas.hasPointerCapture(p.id)) this.canvas.releasePointerCapture(p.id); this.pendingHover = false; this.setHover(null); this.dirty = true; this.lastLabels = 0; };
+  private abortMotion = () => { this.pointerCancel(); this.rotation.cancel(); this.resumeFocusYaw(); this.pendingHover = false; this.setHover(null); this.dirty = true; this.lastLabels = 0; };
+  private keyDown = ((e: KeyboardEvent) => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); this.step(e.key === 'ArrowRight' ? 1 : -1); } else if (e.key === 'Escape') this.resetView(); }) as EventListener;
+  step(direction: number) { if (this.selected) this.resetView(); this.velocity = 0; this.targetYaw -= direction * STEP; this.callbacks.onExplore(); this.dirty = true; }
+  focusMode(id: GameModeId) {
+    this.cacheFocusFrame(id); this.rotation.cancel();
+    const changed = this.selected !== id;
+    this.selected = id; this.resumeFocusYaw(); this.pendingHover = false; this.setHover(null); this.lastLabels = 0; this.dirty = true;
+    this.world.rings.forEach((ring, mode) => { ring.visible = mode === id; });
+    this.updateCamera(0);
+    if (changed) this.callbacks.onFocusChange(id);
+  }
   private visible(id: GameModeId) {
     if (this.optimized) this.syncWorldTransforms();
     return this.picker.visible(id, this.world.stations.get(id)!, this.camera);
@@ -245,6 +317,19 @@ export class GlobeEngine {
     }
   }
   // Read-only diagnostics are used by acceptance tests; input always follows production handlers.
+  private focusedScreenBounds() {
+    if (!this.selected) return null;
+    const bounds = this.focusFrames.get(this.selected)!.bounds;
+    const station = this.world.stations.get(this.selected)!;
+    const point = new THREE.Vector3();
+    let left = Infinity, top = Infinity, right = -Infinity, bottom = -Infinity;
+    for (let corner = 0; corner < 8; corner++) {
+      point.set(corner & 1 ? bounds.max.x : bounds.min.x, corner & 2 ? bounds.max.y : bounds.min.y, corner & 4 ? bounds.max.z : bounds.min.z).applyMatrix4(station.matrixWorld).project(this.camera);
+      const x = (point.x + 1) * this.width / 2, y = (1 - point.y) * this.height / 2;
+      left = Math.min(left, x); right = Math.max(right, x); top = Math.min(top, y); bottom = Math.max(bottom, y);
+    }
+    return { left, right, top, bottom, width: right - left, height: bottom - top };
+  }
   diagnostics() {
     this.syncWorldTransforms();
     return {
@@ -256,6 +341,7 @@ export class GlobeEngine {
       frameTimes: Array.from({ length: this.frameCount }, (_, i) => this.frameTimes[(this.frameIndex - this.frameCount + i + 600) % 600]),
       rotation: { ...this.rotation.profile, dragging: this.rotation.dragging },
       picking: this.picker.stats,
+      focus: { mode: this.selected, position: this.camera.position.toArray(), target: this.cameraTarget.toArray(), homePosition: this.homePosition.toArray(), transitioning: this.camera.position.distanceToSquared(this.desiredPosition) + this.cameraTarget.distanceToSquared(this.desiredTarget) > .000001, screenBounds: this.focusedScreenBounds() },
       objects: gameModes.map(m => {
         const g = this.world.stations.get(m.id)!; const pos = g.getWorldPosition(new THREE.Vector3());
         const projected = g.localToWorld(new THREE.Vector3(0, 0.8, 0.25)).project(this.camera);
@@ -267,6 +353,7 @@ export class GlobeEngine {
   }
   dispose() {
     this.disposed = true; cancelAnimationFrame(this.animation); this.resizeObserver.disconnect(); this.cleanups.forEach(fn => fn());
+    this.canvas.classList.remove('is-closeup');
     this.reducedQuery.removeEventListener('change', this.motionChange); this.labelLayer.replaceChildren();
     this.picker.dispose(); this.world.dispose(); this.envTarget.dispose(); this.renderer.dispose();
   }

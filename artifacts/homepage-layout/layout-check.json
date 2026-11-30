@@ -1,0 +1,47 @@
+{
+  "status": "passed",
+  "results": [
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "centerX": 720,
+      "viewportCenter": 720,
+      "stageBottom": 638,
+      "actionsTop": 713,
+      "cream": "rgb(255, 249, 233)",
+      "green": "rgb(37, 77, 59)",
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "centerX": 195,
+      "viewportCenter": 195,
+      "stageBottom": 546.875,
+      "actionsTop": 616.875,
+      "cream": "rgb(255, 249, 233)",
+      "green": "rgb(37, 77, 59)",
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 740
+      },
+      "centerX": 160,
+      "viewportCenter": 160,
+      "stageBottom": 492.796875,
+      "actionsTop": 562.796875,
+      "cream": "rgb(255, 249, 233)",
+      "green": "rgb(37, 77, 59)",
+      "overflow": false,
+      "errors": []
+    }
+  ]
+}

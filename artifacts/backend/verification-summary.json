@@ -1,0 +1,44 @@
+{
+  "completedAt": "2026-11-29T20:00:22.169Z",
+  "localOnly": true,
+  "migrations": {
+    "replayed": 7,
+    "passed": true,
+    "target": "127.0.0.1:54322"
+  },
+  "database": {
+    "passed": 20,
+    "failed": 0,
+    "evidence": "db-test.txt"
+  },
+  "api": {
+    "passed": 27,
+    "failed": 0
+  },
+  "extended": {
+    "passed": 10,
+    "failed": 0
+  },
+  "backendUI": {
+    "startTime": "2026-11-29T19:57:47.310Z",
+    "duration": 63641.732,
+    "expected": 8,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "homepage": {
+    "passed": 22,
+    "failed": 0
+  },
+  "production": {
+    "status": "passed",
+    "anonymousSignups": 0,
+    "consoleErrors": []
+  },
+  "frameCadence": {
+    "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "averageFps": 60.00448631673397,
+    "p95Ms": 16.700000000000273
+  }
+}

@@ -2,13 +2,17 @@
 
 可旋轉的聖誕微縮村首頁。七種交換禮物玩法都是位於同一座 3D 村落中的實體物件，沿完整圓周分布；初始只顯示天堂地獄、注音猜謎及你畫我猜，其餘玩法必須旋轉發現。
 
+首頁目前採置中水晶球與房間入口，已依後續需求移除左側文案、左右控制列、頁尾及點擊開啟的玩法介紹。下方效能報告記錄的是最佳化當時的版本；本次介面調整保留相同的 3D 模型、旋轉控制與遮擋判定。
+
+點選玩法物件、名稱或「玩法一覽」會鎖定視角，以最短角度轉到正面並平滑拉近鏡頭。放大依實際物件範圍與 viewport 比例構圖，使用真正 3D 相機並保留精確遮擋。拖曳、方向鍵、Esc、點擊空白處或「返回全景」可解除鎖定；不開啟介紹卡片。
+
 ## 旋轉效能更新
 
 保留原有模型、玻璃 shader、材質、光照、版面與 DPR 上限。新增精確 BVH 三角形選取、拖曳中略過原本已隱藏的標籤遮擋工作、每幀至多一次／最高 30 Hz 的 hover 查詢，以及靜態矩陣快取。控制採拖曳 damping 30、放手 damping 11，搭配有界慣性 impulse、35 ms 速度濾波與過期輸入保護。
 
 手動 A/B 可加上 `?rotation=legacy` 或 `?rotation=antigravity`，預設為 `responsive`。`?cpu=legacy` 僅用於重現未加速的 CPU 路徑。這些參數不改變場景美術；不需要 WebGPU。
 
-新的完整比較見 [ROTATION_OPTIMIZATION_REPORT.md](ROTATION_OPTIMIZATION_REPORT.md)，原始樣本、五輪數據與前後截圖位於 `artifacts/rotation-optimization/`。原本 `artifacts/` 根目錄的驗收證據保留不覆寫；現在 `npm test` 的截圖與效能回歸資料寫入 `artifacts/rotation-optimization/regression/`，正式版 smoke test 寫入 `artifacts/rotation-optimization/production/`。
+新的完整比較見 [ROTATION_OPTIMIZATION_REPORT.md](ROTATION_OPTIMIZATION_REPORT.md)，原始樣本、五輪數據與前後截圖位於 `artifacts/rotation-optimization/`。原本 `artifacts/` 根目錄及旋轉最佳化的驗收證據保留不覆寫；現在 `npm test` 的截圖與效能回歸資料寫入 `artifacts/homepage-layout/regression/`，正式版 smoke test 寫入 `artifacts/homepage-layout/production/`。
 
 ### 重跑正式版 benchmark
 
@@ -50,12 +54,12 @@ npm run preview
 ## 操作
 
 - 滑鼠／手指水平拖曳，可連續向兩側旋轉多圈；放開有短暫慣性。
-- 左右圓形按鈕每次旋轉 360/7 度。聚焦雪景球時，左右方向鍵也可操作。
-- 點選可見物件或物件下方標籤，開啟該玩法介紹。拖曳超過 8 CSS px 不會觸發選取。
-- 「選擇此玩法」更新本頁的選擇狀態，明確顯示活動建立尚未開放。重新載入不會永久保存選擇。
-- 關閉面板或按 Escape 回到探索，保留角度。手機的介紹在球體下方，選取後捲動至面板。
+- 聚焦雪景球時，左右方向鍵每次旋轉 360/7 度。
+- 點選可見物件或物件下方標籤，轉到正面並放大，同時記錄探索進度。拖曳超過 8 CSS px 不會誤觸點選。
 - 頂部「玩法一覽」是可用 Tab／Enter 操作的輔助入口，選取時球體平滑轉向對應物件。
 - 「如何開始」提供操作說明。手機仍可在球體上垂直捲動頁面。
+- 下方保留奶油白「加入房間」與深綠「創建房間」入口，目前顯示即將開放提示。
+- 放大後可用「返回全景」、Esc、方向鍵或直接拖曳解除鎖定；減少動態模式立即定位。
 - 系統開啟「減少動態效果」時，關閉雪花、慣性與非必要動畫；仍能主動旋轉及選取。
 
 ## Renderer 與 vgpu 決策
@@ -90,7 +94,7 @@ npm exec --no -- vgpu docs find picking
 - 對所有實際不透明村落幾何 raycast，只有最近命中的 mesh 可觸發。玻璃、雪花與選取光圈不加入 picking 集合。七個物件的身分與座標在旋轉中保持不變。
 - 不透明幾何按材質及 mode 合併以減少 draw calls，保留每個 mode 的獨立座標、幾何及 picking ID。
 - `src/scene/SnowGlobeCanvas.tsx`：React 與 renderer 的生命週期、初始化／context loss 錯誤、重試及 loading。
-- `src/App.tsx`：首頁、玩法面板、選擇確認、操作說明、可存取選單與探索進度。
+- `src/App.tsx`：置中水晶球首頁、房間入口、操作說明、可存取選單與探索進度；不顯示玩法介紹面板。
 - ResizeObserver 依容器比例重新構圖；DPR 桌面上限 1.75、手機上限 1.5；陰影 1024²；球內雪花桌面 210、手機 110。減少動態效果時採按需繪製，背景頁籤暫停 animation frame。
 - unmount 清理 listeners、observer、animation frame、幾何、材質、貼圖、環境圖與 renderer。開發時使用 React StrictMode 檢查重複掛載。
 
@@ -101,17 +105,18 @@ npx --no-install playwright install chromium
 npm test
 ```
 
-也可在 `npm run preview -- --port 4173` 執行時，另開終端機執行 `npm run test:production`，驗證正式 bundle 的實際 3D、玩法選擇、正常路徑的 console errors 與診斷介面未外洩。
+也可在 `npm run preview -- --port 4173` 執行時，另開終端機執行 `npm run test:production`，驗證正式 bundle 的實際 3D、探索進度、點擊不開啟介紹、房間入口、console errors 與診斷介面未外洩。
 
 預設 Chromium headless shell 可能使用 SwiftShader 軟體 GPU。Windows 如需嘗試硬體量測，可在 PowerShell 執行 `$env:SNOW_GLOBE_HARDWARE_GPU='1'`，再執行 `npm test -- --grep "measure actual"`。此時僅為測試瀏覽器加入 `--enable-gpu --use-angle=d3d11`；以輸出的實際 GPU 字串判斷是否成功，測試完成可執行 `Remove-Item Env:SNOW_GLOBE_HARDWARE_GPU`。
 
 Playwright 會啟動／沿用 5173 上的開發伺服器，操作真正的 canvas，並產生 `artifacts/` 證據；需要執行環境允許本機 HTTP 及 Chromium 子程序。診斷介面 `window.__globe` 僅存在於開發／測試環境，供測試讀取實際世界座標與可見性，沒有寫入角度的測試捷徑。
 
-- `artifacts/angle-0.png`、`angle-90.png`、`angle-180.png`、`angle-270.png`：同一場景以實際 pointer 拖曳旋轉的四角度。
-- `artifacts/angles.json`：截圖時的真實 yaw、各 mode 世界座標、可見入口。
-- `artifacts/viewport-*.png`、`panel-*.png`：1920×1080、390×844、320×740 的首頁及面板。
-- `artifacts/performance.json`：實際瀏覽器、GPU、draw calls、triangles、幀時間樣本與 P95。這是當前測試機數據，不能推論所有桌面或實體手機都達標。
-- `tests/globe.spec.ts`：七種 mesh 實際點選／確認、背面遮擋、拖曳不誤選、多圈跨零、方向鍵、減少動態、GPU 初始化失敗及 context loss 恢復、不同尺寸與效能量測。
+- `artifacts/homepage-layout/regression/angle-*.png`：同一場景以實際 pointer 拖曳旋轉的四角度。
+- `artifacts/homepage-layout/regression/angles.json`：截圖時的真實 yaw、各 mode 世界座標、可見入口。
+- `artifacts/homepage-layout/regression/viewport-*.png`、`explored-*.png`：1920×1080、390×844、320×740 的首頁及探索後畫面。
+- `artifacts/homepage-layout/regression/performance.json`：實際瀏覽器、GPU、draw calls、triangles、幀時間樣本與 P95。這是當前測試機數據，不能推論所有桌面或實體手機都達標。
+- `tests/globe.spec.ts`：七種 mesh 及標籤點擊不開啟介紹、背面遮擋、拖曳不誤點、多圈跨零、方向鍵、減少動態、GPU 初始化失敗及 context loss 恢復、不同尺寸與效能量測。
+- `tests/focus-view.spec.ts`：正面置中與放大、七個物件構圖、最短旋轉、快速切換、放大後 picking parity、返回全景、手機觸控解除及尺寸切換；截圖位於 `artifacts/focus-view/`。
 
 詳細結果見 `IMPLEMENTATION_REPORT.md`。截圖測試以 reduced motion 凍結非必要雪花及慣性，確保記錄精確角度；一般使用者預設仍有雪花及慣性。
 
@@ -124,4 +129,10 @@ Playwright 會啟動／沿用 5173 上的開發伺服器，操作真正的 canva
 
 ## 範圍與限制
 
-這一階段完成首頁的探索與玩法選擇。未實作登入、活動建立、資料庫、配對、願望提交、多人房間、交易或音效。玻璃採 Fresnel shader 與曲面反光的低成本近似，沒有昂貴的光學折射。模型為一致風格的程式化微縮物件，後續可依穩定 mode ID 替換成授權 GLB 資產。
+首頁的 3D 探索、旋轉與聚焦保留原本實作。現已串接本機 Supabase，支援 Email OTP／訪客、持久化房間、七種玩法、匿名配對、畫板、圖片上傳、即時同步與揭曉歷史。未部署遠端、未加入交易或音效。玻璃採 Fresnel shader 與曲面反光的低成本近似；模型仍為原有一致風格的程式化微縮物件。
+
+## Supabase 後端
+
+啟動 Docker Desktop 後執行 `npm run backend:start`、`npm run backend:env`，另開終端執行 `npm run backend:functions`，再啟動 Vite。首頁的加入／創建房間按鈕已連到真實活動流程，瀏覽首頁不會自動建立訪客。
+
+完整指令、身分復原及資料重建注意事項見 [BACKEND_SETUP.md](BACKEND_SETUP.md)；架構、RPC、匿名權限與實測結果見 [BACKEND_IMPLEMENTATION_REPORT.md](BACKEND_IMPLEMENTATION_REPORT.md)。

@@ -77,6 +77,6 @@ test('blur stops a drag and inertia, then the next gesture remains usable', asyn
   const yaw = await page.evaluate(() => window.__globe!.diagnostics().yaw);
   await page.waitForTimeout(350);
   expect(await page.evaluate(() => window.__globe!.diagnostics().yaw)).toBeCloseTo(yaw, 5);
-  await page.getByRole('button', { name: '向右旋轉雪景球' }).click();
+  await page.locator('canvas').focus(); await page.keyboard.press('ArrowRight');
   await expect.poll(() => page.evaluate(() => window.__globe!.diagnostics().yaw)).toBeLessThan(yaw - .5);
 });

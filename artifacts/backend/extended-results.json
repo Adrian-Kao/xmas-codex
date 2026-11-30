@@ -1,0 +1,48 @@
+{
+  "completedAt": "2026-11-29T19:50:38.157Z",
+  "realSupabase": true,
+  "passed": 10,
+  "failed": 0,
+  "results": [
+    {
+      "name": "AUTH-02 real Email OTP sign-in and separate-device recovery",
+      "passed": true
+    },
+    {
+      "name": "AUTH-03 anonymous Email upgrade preserves UUID, membership and progress",
+      "passed": true
+    },
+    {
+      "name": "AUTH-04 existing account collision never merges or transfers rooms",
+      "passed": true
+    },
+    {
+      "name": "DB-06/19 concurrent draft, pairing and reveal serialize without duplicates",
+      "passed": true
+    },
+    {
+      "name": "DB-03 lock-versus-join race preserves a complete frozen roster",
+      "passed": true
+    },
+    {
+      "name": "DB-11/12/14 host, deadlines, wishlist bounds and cross-room attacks",
+      "passed": true
+    },
+    {
+      "name": "ST-02 PNG/JPEG/WebP decode and metadata stripping, bucket size and MIME",
+      "passed": true
+    },
+    {
+      "name": "ST-03/04 cleanup uses Storage API and retains referenced committed PNG",
+      "passed": true
+    },
+    {
+      "name": "ST-02/06 blank PNG rejected and duplicate Edge validation serialized",
+      "passed": true
+    },
+    {
+      "name": "SEC-01 built browser assets and template contain no local server secret",
+      "passed": true
+    }
+  ]
+}

@@ -4,4 +4,9 @@ test-results/
 playwright-report/
 .context/
 *.local
+.env
+.env.*
+!.env.example
+supabase/functions/.env
 *.tsbuildinfo
+markdowns/
