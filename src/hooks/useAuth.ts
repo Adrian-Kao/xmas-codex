@@ -1,12 +1,7 @@
-import { useEffect,useState } from 'react';
-import type { Session } from '@supabase/supabase-js';
-import { backendConfigured,supabase } from '../lib/supabase';
+import { useSyncExternalStore } from 'react';
+import { getIdentity, subscribeIdentity } from '../lib/server';
+/** 目前瀏覽器保存的玩家身分；沒有身分時為 null。 */
 export function useAuth(){
-  const [auth,setAuth]=useState<{session:Session|null;ready:boolean}>({session:null,ready:!backendConfigured});
-  useEffect(()=>{
-    if(!supabase)return;let active=true;
-    const {data}=supabase.auth.onAuthStateChange((_event,session)=>{if(active)setAuth({session,ready:true});});
-    return()=>{active=false;data.subscription.unsubscribe();};
-  },[]);
-  return auth;
+  const identity=useSyncExternalStore(subscribeIdentity,getIdentity,()=>null);
+  return {identity,ready:true};
 }

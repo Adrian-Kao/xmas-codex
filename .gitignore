@@ -7,6 +7,6 @@ playwright-report/
 .env
 .env.*
 !.env.example
-supabase/functions/.env
+data/
 *.tsbuildinfo
 markdowns/

@@ -1,10 +1,10 @@
 {
-  "runId": "mx29id2x",
-  "completedAt": "2026-11-29T19:59:01.866Z",
+  "runId": "mxevr2fc",
+  "completedAt": "2026-12-08T15:54:51.043Z",
   "realSupabase": true,
   "localUrl": "http://127.0.0.1:54321",
   "authenticatedSessions": 54,
-  "passed": 27,
+  "passed": 28,
   "failed": 0,
   "results": [
     {
@@ -15,132 +15,137 @@
     {
       "name": "API-01 unauthenticated RPC denied",
       "passed": true,
-      "ms": 14
+      "ms": 6
     },
     {
       "name": "DB-20 concurrent idempotent create, parameter mismatch",
       "passed": true,
-      "ms": 40
+      "ms": 25
     },
     {
       "name": "DB-02/03 last place and duplicate join are atomic",
       "passed": true,
-      "ms": 115
+      "ms": 47
     },
     {
       "name": "API-02 outsider and fabricated room have identical denial",
       "passed": true,
-      "ms": 30
+      "ms": 10
     },
     {
       "name": "API-03 direct table/schema and privileged RPC denied",
       "passed": true,
-      "ms": 139
+      "ms": 38
     },
     {
       "name": "DB-05 uniform rejection algorithm invariants, N=2/3/8/50 x 100",
       "passed": true,
-      "ms": 66
+      "ms": 103
     },
     {
       "name": "DB-05 algorithm can generate multiple cycles, not only Sattolo cycles",
       "passed": true,
-      "ms": 6
+      "ms": 7
     },
     {
       "name": "GAME zhuyin: submit, assign, anonymous clue, guess, reveal, archive, restore",
       "passed": true,
-      "ms": 574
+      "ms": 303
     },
     {
       "name": "GAME emoji: submit, assign, anonymous clue, guess, reveal, archive, restore",
       "passed": true,
-      "ms": 581
+      "ms": 311
     },
     {
       "name": "GAME keyword: submit, assign, anonymous clue, guess, reveal, archive, restore",
       "passed": true,
-      "ms": 575
+      "ms": 278
     },
     {
       "name": "GAME secret-santa: submit, assign, anonymous clue, guess, reveal, archive, restore",
       "passed": true,
-      "ms": 489
+      "ms": 273
     },
     {
       "name": "GAME anonymous-wishlist: submit, assign, anonymous clue, guess, reveal, archive, restore",
       "passed": true,
-      "ms": 473
+      "ms": 308
     },
     {
       "name": "GAME draw-wishlist: submit, assign, anonymous clue, guess, reveal, archive, restore",
       "passed": true,
-      "ms": 895
+      "ms": 718
     },
     {
       "name": "DB-07/08/09 heaven-hell N=2, concurrent draw and immutable retry",
       "passed": true,
-      "ms": 168
+      "ms": 102
     },
     {
       "name": "DB-07/08/09 heaven-hell N=3, concurrent draw and immutable retry",
       "passed": true,
-      "ms": 198
+      "ms": 103
     },
     {
       "name": "DB-07/08/09 heaven-hell N=8, concurrent draw and immutable retry",
       "passed": true,
-      "ms": 300
+      "ms": 202
     },
     {
       "name": "DB-07/08/09 heaven-hell N=50, concurrent draw and immutable retry",
       "passed": true,
-      "ms": 1103
+      "ms": 749
     },
     {
       "name": "DB-17 cancelled and archived room never reveals secrets",
       "passed": true,
-      "ms": 122
+      "ms": 56
     },
     {
       "name": "DB-13 invalid clue, URL and JSON payload rejection for every mode",
       "passed": true,
-      "ms": 387
+      "ms": 193
+    },
+    {
+      "name": "DB-13b zhuyin initials normalized, matched to gift length, hint required",
+      "passed": true,
+      "ms": 59
     },
     {
       "name": "DB-12 deadlines and settings CAS",
       "passed": true,
-      "ms": 96
+      "ms": 48
     },
     {
       "name": "ST-01/02 reservation, MIME, fake image, overwrite and self-verification denied",
       "passed": true,
-      "ms": 436
+      "ms": 368
     },
     {
       "name": "ST-04/06 revision conflict keeps the saved drawing and old PNG",
       "passed": true,
-      "ms": 117
+      "ms": 89
     },
     {
       "name": "ST-07 unauthorized media stays private even with exact key and asset id",
       "passed": true,
-      "ms": 41
+      "ms": 24
     },
     {
       "name": "RT-01 only room_id/revision reaches members; outsider receives no room changes",
       "passed": true,
-      "ms": 1004
+      "ms": 982
     },
     {
       "name": "DB-04 composite scope FKs and constraints exist",
       "passed": true,
-      "ms": 9
+      "ms": 12
     },
     {
       "name": "RATE-01 failed invitation attempts are persisted and limited",
       "passed": true,
-      "ms": 306
+      "ms": 172
     }
   ]
 }

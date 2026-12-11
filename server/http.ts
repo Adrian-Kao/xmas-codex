@@ -1,0 +1,138 @@
+// HTTP 路由：身分、非房間內的函式、圖片上傳／下載。
+import { createHash, randomUUID } from 'node:crypto';
+import { readFile, unlink, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import express, { type Request, type Response } from 'express';
+import { Image } from 'imagescript';
+import * as game from './game/logic.ts';
+import { GameError, type Player } from './game/types.ts';
+import { textValue, uuid } from './game/validate.ts';
+import { callRpc } from './rpc.ts';
+import type { Store } from './store.ts';
+
+const MIME_EXT: Record<string, string> = { 'image/png': '.png', 'image/jpeg': '.jpg', 'image/webp': '.webp' };
+
+function sniff(bytes: Uint8Array): string | null {
+  if (bytes.length > 24 && [137, 80, 78, 71, 13, 10, 26, 10].every((v, i) => bytes[i] === v)) return 'image/png';
+  if (bytes.length > 4 && bytes[0] === 255 && bytes[1] === 216 && bytes[2] === 255) return 'image/jpeg';
+  const ascii = (from: number, to: number) => String.fromCharCode(...bytes.subarray(from, to));
+  if (bytes.length > 16 && ascii(0, 4) === 'RIFF' && ascii(8, 12) === 'WEBP') return 'image/webp';
+  return null;
+}
+
+function statusFor(code: string) {
+  if (code.startsWith('AUTH_')) return 401;
+  if (code === 'ROOM_NOT_FOUND_OR_FORBIDDEN') return 403;
+  if (code === 'REVISION_CONFLICT') return 409;
+  if (code === 'RATE_LIMITED') return 429;
+  if (code === 'INTERNAL_ERROR') return 500;
+  return 400;
+}
+
+function sendError(res: Response, code: string) {
+  res.status(statusFor(code)).json({ error: { code, retryable: code === 'INTERNAL_ERROR' } });
+}
+
+export function apiRouter(store: Store) {
+  const router = express.Router();
+  const auth = (req: Request): Player | null => {
+    const header = req.headers.authorization;
+    return header?.startsWith('Bearer ') ? store.playerByToken(header.slice(7)) : null;
+  };
+
+  // 建立新的訪客身分：只需要暱稱，回傳的 token 由瀏覽器保存。
+  router.post('/session', express.json({ limit: '4kb' }), (req, res) => {
+    try {
+      const name = textValue(req.body?.nickname, 1, 50)!;
+      const { player, token } = store.createPlayer(name);
+      res.json({ player_id: player.id, display_name: player.display_name, token });
+    } catch (error) {
+      sendError(res, error instanceof GameError ? error.code : 'INTERNAL_ERROR');
+    }
+  });
+
+  router.get('/me', (req, res) => {
+    const player = auth(req);
+    if (!player) return sendError(res, 'AUTH_EXPIRED');
+    res.json({ player_id: player.id, display_name: player.display_name });
+  });
+
+  router.post('/rpc/:name', express.json({ limit: '2mb' }), (req, res) => {
+    const player = auth(req);
+    if (!player) return sendError(res, req.headers.authorization ? 'AUTH_EXPIRED' : 'AUTH_REQUIRED');
+    const result = callRpc(store, player, req.params.name, req.body);
+    if (result.error) return sendError(res, result.error.code);
+    res.json(result);
+  });
+
+  // 上傳圖片：驗證格式、重新編碼（去除 EXIF 等中繼資料），通過才寫入活動。
+  const uploads = new Map<string, number[]>();
+  router.post('/media', express.raw({ type: Object.keys(MIME_EXT), limit: '5mb' }), async (req, res) => {
+    const player = auth(req);
+    if (!player) return sendError(res, 'AUTH_REQUIRED');
+    let file: string | null = null, assetId: string | null = null;
+    try {
+      const roomId = uuid(req.query.room), resourceId = uuid(req.query.resource);
+      const purpose = req.query.purpose as game.MediaPurpose;
+      if (!['drawing', 'wishlist-image', 'gift-image'].includes(purpose)) throw new GameError('VALIDATION_FAILED');
+      const expected = req.query.revision === undefined || req.query.revision === '' ? null : Number(req.query.revision);
+      if (expected !== null && (!Number.isInteger(expected) || expected < 0)) throw new GameError('VALIDATION_FAILED');
+      // 每位玩家每小時最多 30 張。
+      const hourAgo = Date.now() - 3600_000, recent = (uploads.get(player.id) ?? []).filter(t => t > hourAgo);
+      if (recent.length >= 30) throw new GameError('RATE_LIMITED');
+      uploads.set(player.id, [...recent, Date.now()]);
+
+      const { m } = store.transact(roomId, player, false, tx => game.mediaTarget(tx, purpose, resourceId, expected));
+      const bytes = req.body instanceof Buffer ? new Uint8Array(req.body) : new Uint8Array();
+      const limit = purpose === 'drawing' ? 2 * 1024 * 1024 : 5 * 1024 * 1024;
+      const mime = sniff(bytes);
+      if (!bytes.length || bytes.length > limit || !mime || mime !== req.headers['content-type'] || (purpose === 'drawing' && mime !== 'image/png')) throw new GameError('MEDIA_INVALID');
+      let image: Image;
+      try { image = await Image.decode(bytes, { maxPixels: 4194304 }); } catch { throw new GameError('MEDIA_INVALID'); }
+      if (image.width > 4096 || image.height > 4096) throw new GameError('MEDIA_INVALID');
+      if (purpose === 'drawing') {
+        if (image.width !== 800 || image.height !== 500) throw new GameError('MEDIA_INVALID');
+        let ink = false;
+        for (let i = 0; i < image.bitmap.length; i += 4) {
+          if (image.bitmap[i + 3] > 0 && (image.bitmap[i] < 250 || image.bitmap[i + 1] < 250 || image.bitmap[i + 2] < 250)) { ink = true; break; }
+        }
+        if (!ink) throw new GameError('MEDIA_INVALID');
+      }
+      const clean = new Image(image.width, image.height);
+      clean.bitmap = image.bitmap;
+      const normalized = mime === 'image/png' ? await clean.encodePNG() : mime === 'image/jpeg' ? await clean.encodeJPEG({ quality: 90 }) : await clean.encodeWebP({ quality: 90 });
+      if (normalized.byteLength > limit) throw new GameError('MEDIA_INVALID');
+
+      assetId = randomUUID();
+      file = `${assetId}${MIME_EXT[mime]}`;
+      await writeFile(join(store.mediaDir, file), normalized);
+      store.addMedia({ id: assetId, activity_id: roomId, member_id: m.id, purpose, resource_id: resourceId, mime, file, created_at: new Date().toISOString() });
+      const result = store.transact(roomId, player, true, tx => game.commitMedia(tx, purpose, resourceId, assetId!, expected, { width: clean.width, height: clean.height }));
+      res.json({ data: { ...result, sha256: createHash('sha256').update(normalized).digest('hex') } });
+    } catch (error) {
+      if (assetId) store.removeMedia(assetId);
+      if (file) await unlink(join(store.mediaDir, file)).catch(() => {});
+      if (error instanceof GameError) return sendError(res, error.code);
+      console.error('[media]', error);
+      sendError(res, 'INTERNAL_ERROR');
+    }
+  });
+
+  router.get('/media/:room/:asset', async (req, res) => {
+    const player = auth(req);
+    if (!player) return sendError(res, 'AUTH_REQUIRED');
+    try {
+      const roomId = uuid(req.params.room), asset = store.media(uuid(req.params.asset));
+      if (!asset || asset.activity_id !== roomId) throw new GameError('ROOM_NOT_FOUND_OR_FORBIDDEN');
+      const allowed = store.transact(roomId, player, false, tx => game.canReadAsset(tx, asset));
+      if (!allowed) throw new GameError('ROOM_NOT_FOUND_OR_FORBIDDEN');
+      res.set({ 'Content-Type': asset.mime, 'Cache-Control': 'private, no-store', 'X-Content-Type-Options': 'nosniff' });
+      res.send(await readFile(join(store.mediaDir, asset.file)));
+    } catch (error) {
+      sendError(res, error instanceof GameError ? error.code : 'INTERNAL_ERROR');
+    }
+  });
+
+  router.use((_req, res) => sendError(res, 'VALIDATION_FAILED'));
+  return router;
+}

@@ -1,6 +1,25 @@
-/GitHub/xmas-codex/supabase/tests/database/permissions.test.sql .. ok
+/Users/chiao/Xmas/supabase/tests/database/permissions.test.sql .. ok
 All tests successful.
-Files=1, Tests=20,  0 wallclock secs ( 0.03 usr  0.00 sys +  0.01 cusr  0.00 csys =  0.04 CPU)
+Files=1, Tests=24,  0 wallclock secs ( 0.02 usr  0.02 sys +  0.01 cusr  0.00 csys =  0.05 CPU)
 Result: PASS
 Target: local stack (127.0.0.1:54322)
-psql:/GitHub/xmas-codex/supabase/tests/database/permissions.test.sql:2: NOTICE:  extension "pgtap" already exists, skipping
+3.36: Pulling from supabase/pg_prove
+4f4fb700ef54: Pulling fs layer
+3e6df19531df: Pulling fs layer
+374d8fba6b81: Pulling fs layer
+ea429786d9b3: Pulling fs layer
+4f4fb700ef54: Already exists
+4f4fb700ef54: Pull complete
+3e6df19531df: Download complete
+ea429786d9b3: Download complete
+ea429786d9b3: Pull complete
+61199ca83d61: Download complete
+374d8fba6b81: Download complete
+3e6df19531df: Pull complete
+374d8fba6b81: Pull complete
+Digest: sha256:eda7c5e68719e9c8287e78c017118407b48df904a51c935f5ab6098b8c0bc6bc
+Status: Downloaded newer image for public.ecr.aws/supabase/pg_prove:3.36
+public.ecr.aws/supabase/pg_prove:3.36
+psql:/Users/chiao/Xmas/supabase/tests/database/permissions.test.sql:2: NOTICE:  extension "pgtap" already exists, skipping
+A new version of Supabase CLI is available: v3.5.0 (currently installed v3.4.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli

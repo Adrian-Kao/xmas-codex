@@ -33,23 +33,54 @@ npm run benchmark -- --url=http://127.0.0.1:4177 --out=artifacts/rotation-optimi
 
 ## 啟動
 
-需要 Node.js 22.12+（本次使用 Node.js 24.19.0）及 npm。
+需要 Node.js 22.18 以上（本機使用 24）。不需要 Docker、資料庫服務或環境變數。
 
 ```sh
-npm ci
+npm install
 npm run dev
 ```
 
-開啟開發伺服器顯示的 localhost 網址，預設為 `http://127.0.0.1:5173/`。
+`npm run dev` 會同時啟動遊戲伺服器（http://127.0.0.1:2567）與前端（http://127.0.0.1:5173/），打開 5173 即可使用。按 Ctrl+C 一起關閉。
+
+正式模式（一個程式同時提供網頁、API 與即時房間）：
 
 ```sh
-npm run typecheck
-npm run lint
 npm run build
-npm run preview
+npm start          # http://127.0.0.1:2567
 ```
 
-正式檔案位於 `dist/`，可以放在任何支援靜態網站的 HTTPS 主機；不需要後端或環境變數。`npm run preview` 預設使用 4173 連接埠。
+資料存在 `data/`（SQLite 檔 `giftexchange.db` 與上傳圖片 `media/`），已列入 `.gitignore`。刪掉這個資料夾就是清空所有活動。
+
+## 架構
+
+| 部分 | 做法 |
+|---|---|
+| 即時房間 | [Colyseus](https://colyseus.io) 0.18：一個活動對應一個房間；房間內所有操作走 `room.request('rpc')`，由伺服器依序處理；有變動時主動推送每個人自己能看的狀態 |
+| HTTP | Express：建立身分、建立／加入活動、我的活動列表、圖片上傳與下載 |
+| 資料 | Node 內建 `node:sqlite`；活動整份存成 JSON，筆畫另存 |
+| 身分 | 輸入暱稱即建立；瀏覽器保存身分碼，可在「我的身分」複製到其他裝置恢復 |
+| 圖片 | 伺服器檢查格式與大小，重新編碼去除 EXIF 等中繼資料；只有有權限的人能讀取 |
+
+主要程式：`server/game/logic.ts`（七種玩法規則）、`server/GiftRoom.ts`（Colyseus 房間）、`server/http.ts`（HTTP 路由）、`server/store.ts`（SQLite）、`src/lib/server.ts`（前端連線）。
+
+## 部署給朋友使用
+
+任何能跑 Node.js、而且有**永久磁碟**的平台都可以（例如 Render、Railway、Fly.io）：
+
+- Build 指令：`npm install && npm run build`
+- Start 指令：`npm start`
+- 掛一個永久磁碟，設定環境變數 `DATA_DIR` 指向它（否則重新部署會清空活動）
+- 平台會自動設定 `PORT`
+
+部署後的網址就是邀請連結的網址，朋友直接打開即可。
+
+## 測試
+
+```sh
+npm run test:server   # 伺服器端對端測試（真實伺服器 + Colyseus 連線，七種玩法完整流程）
+npm run test:ui       # 瀏覽器整合測試（獨立連接埠與暫存資料，不影響開發資料）
+npm test              # 首頁 3D 測試
+```
 
 ## 操作
 
@@ -129,10 +160,4 @@ Playwright 會啟動／沿用 5173 上的開發伺服器，操作真正的 canva
 
 ## 範圍與限制
 
-首頁的 3D 探索、旋轉與聚焦保留原本實作。現已串接本機 Supabase，支援 Email OTP／訪客、持久化房間、七種玩法、匿名配對、畫板、圖片上傳、即時同步與揭曉歷史。未部署遠端、未加入交易或音效。玻璃採 Fresnel shader 與曲面反光的低成本近似；模型仍為原有一致風格的程式化微縮物件。
-
-## Supabase 後端
-
-啟動 Docker Desktop 後執行 `npm run backend:start`、`npm run backend:env`，另開終端執行 `npm run backend:functions`，再啟動 Vite。首頁的加入／創建房間按鈕已連到真實活動流程，瀏覽首頁不會自動建立訪客。
-
-完整指令、身分復原及資料重建注意事項見 [BACKEND_SETUP.md](BACKEND_SETUP.md)；架構、RPC、匿名權限與實測結果見 [BACKEND_IMPLEMENTATION_REPORT.md](BACKEND_IMPLEMENTATION_REPORT.md)。
+首頁的 3D 探索、旋轉與聚焦保留原本實作。後端為 Colyseus + SQLite，支援暱稱身分與身分碼恢復、持久化房間、七種玩法、匿名配對、畫板、圖片上傳、即時同步與揭曉歷史。未加入交易或音效。玻璃採 Fresnel shader 與曲面反光的低成本近似；模型仍為原有一致風格的程式化微縮物件。
